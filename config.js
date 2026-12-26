@@ -2,8 +2,8 @@
 // Apps Script ka "Web app URL" (Deploy -> Manage deployments -> Web app URL), .../exec tak
 window.CFG = {
   CHECKLIST_URL: 'https://script.google.com/macros/s/AKfycbwOEUIPN5NWuvRR1IutNMq5nZn_WOfBylRg2270iV4MC0kJwp6LR0nUDi-35O6hBXFzMA/exec',
-  DISPLAY_URL: '',   // <- Display Photo app ka .../exec URL yahan paste karo (quotes ke andar)
+  DISPLAY_URL: 'https://bigmart-display.github.io/Display/index.html',
   // Admin links: neeche khali chhodo to apne aap  URL + ?page=admin  ban jayega
   CHECKLIST_ADMIN_URL: '',
-  DISPLAY_ADMIN_URL: ''
+  DISPLAY_ADMIN_URL: 'https://bigmart-display.github.io/Display/admin.html'
 };
