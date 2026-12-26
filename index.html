@@ -14,107 +14,173 @@
 <meta name="apple-mobile-web-app-title" content="BIG MART">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:#f1f2f6;color:#1d1d1f}
-#home{max-width:520px;margin:0 auto;min-height:100%;background:#f1f2f6;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-.hero{background:#B5D4F4;overflow:hidden}
-.hero svg,.hero img{width:100%;height:210px;object-fit:cover;object-position:50% 28%;display:block}
-.hero .bar{order:-1;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;background:#A32D2D;color:#fff}
-.hero .bar b{font-size:20px;letter-spacing:.5px;display:block}
-.hero .bar span{font-size:12px;opacity:.9}
-.wrap{padding:16px}
-.hi{font-size:13px;color:#666;margin:0 2px 10px}
-.card{display:block;width:100%;text-align:left;border:0;padding:0;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.12);cursor:pointer;font:inherit;color:inherit}
-.card:active{transform:scale(.985)}
-.card svg{display:block;width:100%;height:96px}
-.card .t{padding:12px 16px 14px}
-.card .t b{display:block;font-size:19px}
-.card .t span{display:block;font-size:13px;color:#666;margin-top:2px}
-.card .go{float:right;font-size:26px;color:#A32D2D;margin-top:-34px}
-#inst{display:none;background:#fff3cd;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:14px}
-#inst button{margin-top:6px;border:0;background:#A32D2D;color:#fff;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600}
-details{margin-top:10px;font-size:13px;color:#555}
-summary{padding:10px 2px;cursor:pointer}
-.adm a,.adm button{display:block;width:100%;text-align:left;border:1px solid #d5d7df;background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;font:inherit;font-size:14px;color:#333;cursor:pointer}
-.ver{text-align:center;font-size:11px;color:#999;margin-top:14px}
-#toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;display:none;z-index:50;max-width:90%;text-align:center}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:#e9e3e1;color:#1d1d1f}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{position:relative;max-width:480px;margin:0 auto;min-height:100vh;background:#f6f1ef;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.18);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* splash */
+#splash{position:fixed;inset:0;background:linear-gradient(160deg,#C62828,#7a1414);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s,visibility .5s}
+#splash.off{opacity:0;visibility:hidden}
+#splash .m{width:92px;height:92px;border-radius:26px;background:#fff;color:#A32D2D;font-weight:900;font-size:38px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pop 1s ease-out both,pulse 1.6s 1s ease-in-out infinite}
+#splash b{margin-top:18px;font-size:26px;letter-spacing:4px;animation:fadeup .8s .3s both}
+#splash span{font-size:12px;letter-spacing:2px;opacity:.8;margin-top:6px;animation:fadeup .8s .5s both}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;height:330px;overflow:hidden;background:linear-gradient(160deg,#C62828,#7a1414)}
+.hero .bg{position:absolute;inset:-6%;background:url(storefront.jpg) 50% 14%/cover no-repeat;animation:ken 18s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(-10px)}}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,8,8,.62) 0%,rgba(60,8,8,.05) 28%,rgba(40,6,6,0) 44%,rgba(40,6,6,.72) 80%,#f6f1ef 100%)}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.top{position:absolute;z-index:3;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 16px 0;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mk{width:40px;height:40px;border-radius:12px;background:#fff;color:#A32D2D;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.brand b{display:block;color:#fff;font-size:21px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.5);line-height:1}
+.brand small{display:block;color:#ffd9d9;font-size:10px;letter-spacing:1.6px;font-weight:700;margin-top:3px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.dt{background:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.6px}
+.greet{position:absolute;z-index:3;left:18px;right:18px;bottom:62px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.greet small{font-size:14px;font-weight:700}
+.greet h1{margin:2px 0 0;font-size:26px;font-weight:900;letter-spacing:.5px;line-height:1.15}
+
+/* cards */
+.cards{position:relative;z-index:4;margin-top:-62px;padding:0 16px}
+.big{position:relative;display:block;width:100%;height:172px;border:0;padding:0;border-radius:24px;overflow:hidden;margin-bottom:16px;text-align:left;color:#fff;box-shadow:0 12px 26px rgba(0,0,0,.28);animation:slide .7s cubic-bezier(.2,.8,.2,1) both;transition:transform .15s}
+.big:active{transform:scale(.97)}
+.big:nth-child(2){animation-delay:.14s}
+@keyframes slide{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.big .ph{position:absolute;inset:0;background:url(storefront.jpg) no-repeat;transition:transform 6s}
+.big:hover .ph{transform:scale(1.08)}
+.big.c1 .ph{background-size:190%;background-position:50% 47%}
+.big.c2 .ph{background-size:200%;background-position:12% 50%}
+.big .ov{position:absolute;inset:0}
+.c1 .ov{background:linear-gradient(95deg,rgba(6,78,59,.97) 0%,rgba(15,110,86,.88) 46%,rgba(15,110,86,.25) 100%)}
+.c2 .ov{background:linear-gradient(95deg,rgba(49,27,146,.97) 0%,rgba(83,74,183,.88) 46%,rgba(83,74,183,.25) 100%)}
+.big .tx{position:absolute;z-index:2;left:18px;top:16px;bottom:16px;right:130px;display:flex;flex-direction:column;justify-content:space-between}
+.big .no{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:rgba(255,255,255,.22);font-weight:900;font-size:14px}
+.big h2{margin:8px 0 0;font-size:25px;font-weight:900;letter-spacing:1.2px;line-height:1.05}
+.big p{margin:4px 0 0;font-size:12px;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.5px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);padding:4px 8px;border-radius:12px}
+.big .go{position:absolute;z-index:2;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:#fff;color:#A32D2D;font-size:26px;line-height:38px;text-align:center;font-weight:700;box-shadow:0 4px 10px rgba(0,0,0,.3);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+.art{position:absolute;z-index:2;right:10px;top:12px;width:112px;height:112px}
+
+/* art animations */
+.ck{stroke-dasharray:24;stroke-dashoffset:24;animation:draw 3.6s infinite}
+.ck:nth-of-type(2){animation-delay:.5s}.ck:nth-of-type(3){animation-delay:1s}
+@keyframes draw{0%{stroke-dashoffset:24}18%,82%{stroke-dashoffset:0}100%{stroke-dashoffset:24}}
+.ln{transform-origin:left center;transform:scaleX(0);animation:grow 3.6s infinite}
+.ln2{animation-delay:.5s}.ln3{animation-delay:1s}
+@keyframes grow{0%{transform:scaleX(0)}18%,82%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.pic{animation:flt 3.2s ease-in-out infinite}
+.pic2{animation-delay:.6s}.pic3{animation-delay:1.2s}
+@keyframes flt{50%{transform:translateY(-7px)}}
+.flash{transform-origin:center;animation:fl 3.2s infinite}
+@keyframes fl{0%,70%,100%{opacity:0;transform:scale(.3)}78%{opacity:.95;transform:scale(1.15)}90%{opacity:0;transform:scale(1.5)}}
+
+#inst{display:none;margin:0 16px 14px;background:#fff3cd;border-radius:14px;padding:11px 14px;font-size:13px}
+#inst button{margin-top:6px;border:0;background:#A32D2D;color:#fff;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700}
+.ver{text-align:center;font-size:11px;color:#a89a98;letter-spacing:.6px;margin:6px 0}
+
+/* bottom nav */
+#nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.14);border-radius:22px 22px 0 0}
+#nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;letter-spacing:.6px;color:#8d7b7b;padding:4px 0}
+#nav button .e{font-size:22px;line-height:1;transition:transform .2s}
+#nav button:active .e{transform:scale(.85)}
+#nav button.on{color:#A32D2D}
+#nav button.on .e{transform:translateY(-2px)}
+
+/* admin sheet */
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}
+#sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:480px;background:#fff;border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));z-index:31;transition:transform .3s}
+#sheet.up{transform:translate(-50%,0)}
+#sheet h3{margin:0 0 4px;font-size:17px;letter-spacing:1px;color:#A32D2D}
+#sheet p{margin:0 0 14px;font-size:12px;color:#777}
+#sheet button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#f6f1ef;border-radius:14px;padding:14px;margin-bottom:10px;text-align:left;font-size:14px;font-weight:800}
+#sheet button span{font-size:22px}
+#sheet button small{display:block;font-weight:500;color:#777;font-size:11.5px;margin-top:2px}
+
 /* viewer */
-#viewer{position:fixed;inset:0;background:#fff;display:none;flex-direction:column;z-index:20}
-#vbar{background:#A32D2D;color:#fff;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px}
-#vbar button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:8px;height:38px;min-width:42px;font-size:15px;font-weight:600;padding:0 12px}
-#vtitle{flex:1;font-size:15px;font-weight:700;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#viewer{position:fixed;inset:0;background:#fff;display:none;flex-direction:column;z-index:40;max-width:480px;margin:0 auto}
+#vbar{background:linear-gradient(135deg,#C62828,#8E1B1B);color:#fff;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px}
+#vbar button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:10px;height:38px;min-width:42px;font-size:14px;font-weight:800;padding:0 12px;letter-spacing:.4px}
+#vtitle{flex:1;font-size:15px;font-weight:900;letter-spacing:1px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #vbody{position:relative;flex:1;background:#fff}
 #vbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
 #ld{position:absolute;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:2;padding:24px;text-align:center}
-.sp{width:38px;height:38px;border:4px solid #eee;border-top-color:#A32D2D;border-radius:50%;animation:r 0.9s linear infinite}
+.sp{width:42px;height:42px;border:4px solid #f0e3e3;border-top-color:#A32D2D;border-radius:50%;animation:r .9s linear infinite}
 @keyframes r{to{transform:rotate(360deg)}}
 #help{display:none;font-size:13px;color:#555;line-height:1.6}
-#help button{margin-top:8px;border:0;background:#A32D2D;color:#fff;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:600}
+#help button{margin-top:8px;border:0;background:#A32D2D;color:#fff;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;display:none;z-index:70;max-width:90%;text-align:center}
+@media (prefers-reduced-motion:reduce){.hero .bg,.ck,.ln,.pic,.flash,.go,#splash .m{animation:none!important}.ck{stroke-dashoffset:0}.ln{transform:none}}
 </style>
 </head>
 <body>
-<div id="home">
-  <div class="hero" id="hero" style="display:flex;flex-direction:column">
-    <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <rect width="400" height="190" fill="#B5D4F4"/>
-      <rect y="160" width="400" height="30" fill="#5E5E5E"/>
-      <rect x="40" y="58" width="320" height="104" fill="#F5C4B3"/>
-      <rect x="40" y="58" width="320" height="30" fill="#A32D2D"/>
-      <text x="200" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="sans-serif">BIG MART</text>
-      <rect x="56" y="98" width="110" height="64" fill="#E6F1FB"/>
-      <circle cx="86" cy="116" r="7" fill="#FAC775"/><rect x="79" y="124" width="14" height="30" fill="#534AB7"/>
-      <circle cx="126" cy="116" r="7" fill="#FAC775"/><rect x="119" y="124" width="14" height="30" fill="#0F6E56"/>
-      <rect x="180" y="98" width="42" height="64" fill="#444"/><rect x="185" y="103" width="32" height="55" fill="#85B7EB"/>
-      <rect x="236" y="98" width="110" height="64" fill="#E6F1FB"/>
-      <circle cx="266" cy="116" r="7" fill="#FAC775"/><rect x="259" y="124" width="14" height="30" fill="#185FA5"/>
-      <circle cx="306" cy="116" r="7" fill="#FAC775"/><rect x="299" y="124" width="14" height="30" fill="#D4537E"/>
-    </svg>
-    <div class="bar"><b>BIG MART</b><span>Staff App · स्टोर ऐप</span></div>
-  </div>
-  <div class="wrap">
-    <p class="hi">नमस्ते 👋 &nbsp;नीचे से काम चुनें</p>
-    <div id="inst"></div>
+<div id="splash"><div class="m">BM</div><b>BIG MART</b><span>STAFF APP</span></div>
 
-    <button class="card" data-app="checklist">
-      <svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="400" height="96" fill="#E1F5EE"/>
-        <rect x="160" y="8" width="80" height="84" rx="6" fill="#fff" stroke="#0F6E56" stroke-width="2"/>
-        <rect x="186" y="3" width="28" height="12" rx="4" fill="#0F6E56"/>
-        <path d="M172 34l5 5 9-11" stroke="#0F6E56" stroke-width="3" fill="none"/><rect x="194" y="32" width="36" height="5" fill="#9FE1CB"/>
-        <path d="M172 54l5 5 9-11" stroke="#0F6E56" stroke-width="3" fill="none"/><rect x="194" y="52" width="36" height="5" fill="#9FE1CB"/>
-        <path d="M172 74l5 5 9-11" stroke="#0F6E56" stroke-width="3" fill="none"/><rect x="194" y="72" width="36" height="5" fill="#9FE1CB"/>
+<div id="app">
+  <div class="hero">
+    <div class="bg"></div>
+    <canvas id="snow"></canvas>
+    <div class="top">
+      <div class="brand"><div class="mk">BM</div><div><b>BIG MART</b><small>STAFF APP · स्टोर ऐप</small></div></div>
+      <div class="dt" id="dt"></div>
+    </div>
+    <div class="greet"><small id="hi">नमस्ते 👋</small><h1>आज क्या करना है?</h1></div>
+  </div>
+
+  <div class="cards">
+    <button class="big c1" data-app="checklist" aria-label="Checklist">
+      <div class="ph"></div><div class="ov"></div>
+      <div class="tx"><div><span class="no">1</span><h2>CHECKLIST</h2><p>रोज़ का स्टोर काम</p></div>
+        <div class="chips"><i>OPENING</i><i>CLOSING</i><i>TL WALK</i><i>BIKE KM</i><i>ISSUE</i></div></div>
+      <svg class="art" viewBox="0 0 112 112" aria-hidden="true">
+        <rect x="18" y="10" width="76" height="94" rx="10" fill="#fff" opacity=".96"/>
+        <rect x="42" y="4" width="28" height="14" rx="5" fill="#0F6E56"/>
+        <g fill="none" stroke="#0F6E56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path class="ck" d="M29 40l7 7 12-14"/><path class="ck" d="M29 63l7 7 12-14"/><path class="ck" d="M29 86l7 7 12-14"/></g>
+        <g fill="#9FE1CB"><rect class="ln" x="56" y="38" width="30" height="7" rx="3"/><rect class="ln ln2" x="56" y="61" width="30" height="7" rx="3"/><rect class="ln ln3" x="56" y="84" width="30" height="7" rx="3"/></g>
       </svg>
-      <div class="t"><b>1 &nbsp;CHECKLIST</b><span>Opening · Closing · TL Walk · Bike · Issue</span><div class="go">›</div></div>
+      <div class="go">›</div>
     </button>
 
-    <button class="card" data-app="display">
-      <svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="400" height="96" fill="#EEEDFE"/>
-        <rect x="60" y="26" width="280" height="5" fill="#534AB7"/>
-        <rect x="76" y="31" width="38" height="44" rx="4" fill="#D85A30"/><rect x="128" y="31" width="38" height="44" rx="4" fill="#378ADD"/>
-        <rect x="180" y="31" width="38" height="44" rx="4" fill="#EF9F27"/><rect x="232" y="31" width="38" height="44" rx="4" fill="#1D9E75"/>
-        <rect x="284" y="31" width="38" height="44" rx="4" fill="#D4537E"/>
-        <rect x="60" y="82" width="280" height="7" fill="#AFA9EC"/>
+    <button class="big c2" data-app="display" aria-label="Display Photo">
+      <div class="ph"></div><div class="ov"></div>
+      <div class="tx"><div><span class="no">2</span><h2>DISPLAY PHOTO</h2><p>डिस्प्ले की फोटो भेजें</p></div>
+        <div class="chips"><i>WEEKLY</i><i>DEPARTMENT-WISE</i><i>MULTI PHOTO</i></div></div>
+      <svg class="art" viewBox="0 0 112 112" aria-hidden="true">
+        <g class="pic"><rect x="6" y="30" width="44" height="54" rx="7" fill="#fff"/><rect x="11" y="35" width="34" height="34" rx="4" fill="#AFA9EC"/><circle cx="22" cy="46" r="5" fill="#fff"/><path d="M11 69l12-14 9 9 6-7 7 12z" fill="#534AB7"/></g>
+        <g class="pic pic2"><rect x="60" y="14" width="46" height="58" rx="7" fill="#fff"/><rect x="65" y="19" width="36" height="38" rx="4" fill="#F5C4B3"/><circle cx="76" cy="31" r="5" fill="#fff"/><path d="M65 57l13-16 10 10 6-7 7 13z" fill="#D85A30"/></g>
+        <g class="pic pic3"><rect x="40" y="62" width="44" height="46" rx="7" fill="#fff"/><rect x="45" y="67" width="34" height="28" rx="4" fill="#9FE1CB"/><circle cx="56" cy="77" r="4" fill="#fff"/><path d="M45 95l11-12 8 8 5-5 10 9z" fill="#0F6E56"/></g>
+        <circle class="flash" cx="92" cy="22" r="14" fill="#FFF3C4"/>
       </svg>
-      <div class="t"><b>2 &nbsp;DISPLAY PHOTO</b><span>Department-wise साप्ताहिक फोटो</span><div class="go">›</div></div>
+      <div class="go">›</div>
     </button>
-
-    <details>
-      <summary>🔒 ADMIN</summary>
-      <div class="adm">
-        <button data-app="chkadm">Checklist Admin (Dashboard · Review · TL · Bike)</button>
-        <button data-app="dispadm">Display Admin (Photo review)</button>
-      </div>
-    </details>
-    <div class="ver">BIG MART App · v1</div>
   </div>
+
+  <div id="inst"></div>
+  <div class="ver">BIG MART · v2</div>
+</div>
+
+<div id="nav">
+  <button class="on" id="nHome"><span class="e">🏠</span>HOME</button>
+  <button data-app="checklist"><span class="e">✅</span>CHECKLIST</button>
+  <button data-app="display"><span class="e">🖼️</span>DISPLAY</button>
+  <button id="nAdm"><span class="e">🔒</span>ADMIN</button>
+</div>
+
+<div id="shade"></div>
+<div id="sheet">
+  <h3>🔒 ADMIN</h3><p>सिर्फ़ मैनेजमेंट के लिए (पासवर्ड लगेगा)</p>
+  <button data-app="chkadm"><span>📊</span><div>Checklist Admin<small>Dashboard · Review · TL · Bike · Issue</small></div></button>
+  <button data-app="dispadm"><span>🖼️</span><div>Display Admin<small>Photo review</small></div></button>
 </div>
 
 <div id="viewer">
-  <div id="vbar">
-    <button id="bHome" aria-label="Home">← HOME</button>
-    <div id="vtitle"></div>
-    <button id="bReload" aria-label="Reload">⟳</button>
-  </div>
+  <div id="vbar"><button id="bHome">← HOME</button><div id="vtitle"></div><button id="bReload" aria-label="Reload">⟳</button></div>
   <div id="vbody">
     <div id="ld"><div class="sp"></div><div>खुल रहा है…</div>
       <div id="help">काफी देर लग रही है?<br>नेट चेक करें, फिर <b>⟳</b> दबाएँ।<br><button id="bExt">Chrome में खोलें ↗</button></div>
@@ -136,28 +202,33 @@ summary{padding:10px 2px;cursor:pointer}
   var $ = function(id){ return document.getElementById(id); };
   var frames = {}, cur = null, hideT = null, helpT = null;
 
-  function toast(t){ var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(function(){ e.style.display = 'none'; }, 3200); }
+  // splash + greeting + date
+  setTimeout(function(){ $('splash').classList.add('off'); }, 1300);
+  try {
+    var d = new Date(), h = d.getHours();
+    $('hi').textContent = h < 12 ? 'सुप्रभात ☀️' : h < 17 ? 'नमस्ते 👋' : 'शुभ संध्या 🌙';
+    $('dt').textContent = d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
+  } catch (e) {}
 
+  function toast(t){ var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(function(){ e.style.display = 'none'; }, 3200); }
   function showLoader(on){
-    $('ld').style.display = on ? 'flex' : 'none'; $('help').style.display = 'none';
-    clearTimeout(helpT);
+    $('ld').style.display = on ? 'flex' : 'none'; $('help').style.display = 'none'; clearTimeout(helpT);
     if (on) helpT = setTimeout(function(){ $('help').style.display = 'block'; }, 12000);
   }
+  function sheet(on){ $('sheet').classList[on ? 'add' : 'remove']('up'); $('shade').style.display = on ? 'block' : 'none'; }
   function mkFrame(key){
     var f = document.createElement('iframe');
     f.setAttribute('allow', 'camera *; microphone *; geolocation *; clipboard-write *; fullscreen *');
     f.setAttribute('title', APPS[key].title);
     f.addEventListener('load', function(){ if (cur === key) showLoader(false); });
-    $('vbody').appendChild(f); frames[key] = f; f.src = APPS[key].url;
-    return f;
+    $('vbody').appendChild(f); frames[key] = f; f.src = APPS[key].url; return f;
   }
   function openApp(key, fromPop){
+    sheet(false);
     var a = APPS[key];
     if (!a || !a.url) { toast('इस ऐप का URL अभी config.js में नहीं डाला गया'); return; }
     if (!navigator.onLine) { toast('नेट नहीं है — नेट चालू करके दोबारा खोलें'); return; }
-    cur = key;
-    $('vtitle').textContent = a.title;
-    $('viewer').style.display = 'flex';
+    cur = key; $('vtitle').textContent = a.title; $('viewer').style.display = 'flex';
     Object.keys(frames).forEach(function(k){ frames[k].style.display = 'none'; });
     var f = frames[key];
     if (!f) { showLoader(true); f = mkFrame(key); } else showLoader(false);
@@ -169,6 +240,9 @@ summary{padding:10px 2px;cursor:pointer}
     if (!fromPop && history.state && history.state.app) history.back();
   }
   document.querySelectorAll('[data-app]').forEach(function(b){ b.addEventListener('click', function(){ openApp(b.getAttribute('data-app')); }); });
+  $('nHome').addEventListener('click', function(){ sheet(false); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('nAdm').addEventListener('click', function(){ sheet(!$('sheet').classList.contains('up')); });
+  $('shade').addEventListener('click', function(){ sheet(false); });
   $('bHome').addEventListener('click', function(){ closeApp(false); });
   $('bReload').addEventListener('click', function(){
     if (!cur) return; showLoader(true); var f = frames[cur]; f.src = 'about:blank';
@@ -177,17 +251,28 @@ summary{padding:10px 2px;cursor:pointer}
   $('bExt').addEventListener('click', function(){ if (cur) window.open(APPS[cur].url, '_blank'); });
   window.addEventListener('popstate', function(){ if ($('viewer').style.display === 'flex') closeApp(true); });
 
-  // store-front photo (storefront.jpg repo me daalo to drawing ki jagah wahi dikhegi)
-  var im = new Image();
-  im.onload = function(){ var h = $('hero'), s = h.querySelector('svg'); im.alt = ''; h.insertBefore(im, s); s.style.display = 'none'; };
-  im.src = 'storefront.jpg';
+  // snow
+  var cv = $('snow'), cx = cv.getContext('2d'), fl = [], W = 0, H = 0;
+  function size(){ W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; }
+  size(); window.addEventListener('resize', size);
+  for (var i = 0; i < 46; i++) fl.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, v: .25 + Math.random() * .7, w: Math.random() * 6 });
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function snow(t){
+    if (document.hidden || $('viewer').style.display === 'flex') { requestAnimationFrame(snow); return; }
+    cx.clearRect(0, 0, W, H); cx.fillStyle = 'rgba(255,255,255,.85)';
+    fl.forEach(function(f){
+      f.y += f.v / 260 * 3; f.w += .02; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+      cx.beginPath(); cx.arc((f.x + Math.sin(f.w) * .015) * W, f.y * H, f.r, 0, 6.3); cx.fill();
+    });
+    requestAnimationFrame(snow);
+  }
+  if (!reduce) requestAnimationFrame(snow);
 
   // install
-  var dp = null, box = $('inst');
-  var ua = navigator.userAgent, standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  var dp = null, box = $('inst'), ua = navigator.userAgent;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault(); dp = e;
-    if (standalone) return;
+    e.preventDefault(); dp = e; if (standalone) return;
     box.style.display = 'block'; box.innerHTML = '📲 इसे फोन में <b>ऐप</b> की तरह लगाएँ<br><button id="bIns">INSTALL KARO</button>';
     $('bIns').addEventListener('click', function(){ dp.prompt(); dp.userChoice.then(function(){ box.style.display = 'none'; dp = null; }); });
   });
