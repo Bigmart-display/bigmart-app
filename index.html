@@ -1,200 +1,879 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BIG MART</title>
-<link rel="manifest" href="manifest.json">
+<script src="config.js"></script>
+<script src="gas-shim.js"></script>
+<meta name="theme-color" content="#C8102E">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#A32D2D">
-<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="BIG MART">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BM Display">
+<link rel="manifest" href="manifest.json">
+<title>BIG MART DISPLAY</title>
+
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <style>
+:root{--bg:#eef0f3;--card:#fff;--ink:#1f2933;--mute:#5f6b76;--line:#cfd4da;--slate:#37474f;--g:#16a34a;--r:#dc2626;--b:#2563eb;--a:#d97706}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:#f1f2f6;color:#1d1d1f}
-#home{max-width:520px;margin:0 auto;min-height:100%;background:#f1f2f6;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-.hero{background:#B5D4F4;overflow:hidden}
-.hero svg,.hero img{width:100%;height:150px;object-fit:cover;display:block}
-.hero .bar{order:-1;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;background:#A32D2D;color:#fff}
-.hero .bar b{font-size:20px;letter-spacing:.5px;display:block}
-.hero .bar span{font-size:12px;opacity:.9}
-.wrap{padding:16px}
-.hi{font-size:13px;color:#666;margin:0 2px 10px}
-.card{display:block;width:100%;text-align:left;border:0;padding:0;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.12);cursor:pointer;font:inherit;color:inherit}
-.card:active{transform:scale(.985)}
-.card svg{display:block;width:100%;height:96px}
-.card .t{padding:12px 16px 14px}
-.card .t b{display:block;font-size:19px}
-.card .t span{display:block;font-size:13px;color:#666;margin-top:2px}
-.card .go{float:right;font-size:26px;color:#A32D2D;margin-top:-34px}
-#inst{display:none;background:#fff3cd;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:14px}
-#inst button{margin-top:6px;border:0;background:#A32D2D;color:#fff;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600}
-details{margin-top:10px;font-size:13px;color:#555}
-summary{padding:10px 2px;cursor:pointer}
-.adm a,.adm button{display:block;width:100%;text-align:left;border:1px solid #d5d7df;background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;font:inherit;font-size:14px;color:#333;cursor:pointer}
-.ver{text-align:center;font-size:11px;color:#999;margin-top:14px}
-#toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;display:none;z-index:50;max-width:90%;text-align:center}
-/* viewer */
-#viewer{position:fixed;inset:0;background:#fff;display:none;flex-direction:column;z-index:20}
-#vbar{background:#A32D2D;color:#fff;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px}
-#vbar button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:8px;height:38px;min-width:42px;font-size:15px;font-weight:600;padding:0 12px}
-#vtitle{flex:1;font-size:15px;font-weight:700;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#vbody{position:relative;flex:1;background:#fff}
-#vbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
-#ld{position:absolute;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:2;padding:24px;text-align:center}
-.sp{width:38px;height:38px;border:4px solid #eee;border-top-color:#A32D2D;border-radius:50%;animation:r 0.9s linear infinite}
-@keyframes r{to{transform:rotate(360deg)}}
-#help{display:none;font-size:13px;color:#555;line-height:1.6}
-#help button{margin-top:8px;border:0;background:#A32D2D;color:#fff;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:600}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;font-size:15px}
+.hide{display:none!important}
+.hb{background:var(--slate);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.hb .t{flex:1;min-width:0}.hb b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb small{opacity:.8;font-size:12px}
+.hb button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:8px 10px;font-size:13px}
+.view{max-width:560px;margin:0 auto;padding:16px 14px 60px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+label.f{display:block;font-size:13px;font-weight:700;color:#4b5563;margin:14px 0 6px}
+label.f:first-child{margin-top:0}
+input[type=text],input[type=password],input[type=search],select{width:100%;padding:13px 12px;border:1px solid var(--line);border-radius:10px;font-size:17px;background:#fff;color:var(--ink);font-family:inherit}
+select:disabled{background:#f3f4f6;color:#9ca3af}
+.chk{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-weight:700;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--b)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:0;border-radius:12px;font-size:18px;font-weight:800;color:#fff;background:var(--slate);margin-top:14px;cursor:pointer;text-align:center}
+.btn.g{background:var(--g);font-size:20px;padding:18px}.btn.lt{background:#fff;color:var(--ink);border:1px solid var(--line);font-size:15px;font-weight:700}
+.err{color:var(--r);font-size:14px;margin-top:10px;min-height:18px;font-weight:600}
+.hint{color:var(--mute);font-size:14px;margin:4px 4px 0}
+h2{font-size:18px;margin:0 0 4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.big{font-size:26px;font-weight:800}.mute{color:var(--mute);font-size:13px}
+.bar{height:10px;background:#e5e7eb;border-radius:8px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--g)}
+.up{border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.up.run{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}.up.off{background:#fffbeb;border:1px solid #fde68a;color:#92400e}.up.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.up button{margin-left:auto;background:var(--a);color:#fff;border:0;border-radius:8px;padding:7px 10px;font-weight:700}
+.mini{width:16px;height:16px;border:3px solid #bfdbfe;border-top-color:#1e40af;border-radius:50%;animation:s 1s linear infinite;flex:0 0 auto}
+.alert{background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:12px;margin-bottom:8px}
+.alert b{color:var(--r)}
+.chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:12px;white-space:nowrap;display:inline-block}
+.c-gray{background:#f3f4f6;color:#4b5563}.c-blue{background:#dbeafe;color:#1d4ed8}.c-green{background:#dcfce7;color:#15803d}
+.c-red{background:#fee2e2;color:#b91c1c}.c-amber{background:#fef3c7;color:#b45309}
+.info{margin-top:14px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e5e7eb;font-size:14px}
+.info .p{font-size:13px;color:var(--mute);margin-top:4px}
+.ref{width:100%;border-radius:10px;margin-top:8px;display:block;background:#e5e7eb;min-height:80px}
+.grp{font-size:12px;font-weight:800;color:var(--mute);margin:14px 2px 6px}
+.it{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:12px;margin-bottom:6px;border:1px solid #e5e7eb}
+.it .n{flex:1;min-width:0}.it .n b{display:block;font-size:14px}.it .n small{color:var(--mute);font-size:12px}
+.lnk{background:none;border:0;color:var(--b);font-weight:700;padding:6px 0;font-size:14px}
+#busy{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.spin{width:44px;height:44px;border:5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+#toast{position:fixed;left:12px;right:12px;bottom:16px;z-index:60;background:#111827;color:#fff;padding:14px;border-radius:12px;text-align:center;font-size:15px;font-weight:600;max-width:540px;margin:0 auto}
+#toast.bad{background:var(--r)}#toast.good{background:var(--g)}
+.empty{text-align:center;color:var(--mute);padding:24px 0}
+.srch{position:relative;margin-bottom:6px}
+.sres{margin-top:6px;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden}
+.sres div{padding:11px 12px;border-bottom:1px solid #f1f2f4;background:#fff;display:flex;align-items:center;gap:8px}
+.sres div:last-child{border-bottom:0}.sres b{display:block;font-size:15px}.sres small{color:var(--mute);font-size:12px}.sres .n{flex:1;min-width:0}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.th{position:relative;flex:0 0 auto;width:84px}
+.th img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block;background:#e5e7eb}
+.th span{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.th i{position:absolute;top:4px;left:4px;font-style:normal;font-size:11px;font-weight:700;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 5px}
+.th button{position:absolute;top:2px;right:2px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(220,38,38,.92);color:#fff;font-size:15px;font-weight:800;line-height:28px;padding:0}
+#live{position:fixed;inset:0;background:#000;z-index:70;display:flex;flex-direction:column}
+#live video{flex:1;width:100%;min-height:0;object-fit:cover;background:#000}
+#live .lt{position:absolute;top:0;left:0;right:0;padding:12px 14px;background:linear-gradient(rgba(0,0,0,.7),transparent);color:#fff;font-size:14px}
+#live .lt b{display:block;font-size:16px}
+#live .lb{display:flex;align-items:center;justify-content:space-around;padding:16px 10px 22px;background:#000}
+#live .sh{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25);padding:0}
+#live .sh:active{transform:scale(.92)}
+#live .lbtn{background:#1f2937;color:#fff;border:0;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700;min-width:92px}
+#live .cnt{position:absolute;bottom:130px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:18px;text-shadow:0 1px 3px #000}
+#live .warn{position:absolute;bottom:170px;left:12px;right:12px;background:var(--r);color:#fff;border-radius:12px;padding:10px 12px;font-weight:700;display:flex;gap:8px;align-items:center}
+#live .warn button{margin-left:auto;background:#fff;color:var(--r);border:0;border-radius:8px;padding:7px 10px;font-weight:800}
+#lbg{position:fixed;inset:0;z-index:-1;background:#1f2933 center top/cover no-repeat;opacity:0;transition:opacity .6s}
+#lbg.on{opacity:1}
+body.bgon{background:transparent}
+#lbg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(15,23,42,.30),rgba(15,23,42,.70))}
+body.bgon .hb{background:rgba(17,24,39,.55)}
+body.bgon #v-login .card{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+body.bgon #v-login .hint{color:#f1f5f9;text-shadow:0 1px 3px #000}
+body.bgon #v-login{padding-top:28vh}
+/* ideal display */
+.idl{margin-top:12px;border:2px solid #86efac;background:#f0fdf4;border-radius:14px;padding:10px}
+.idl .row b{color:#166534;font-size:15px}
+.idls{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0 2px}
+.ii{flex:0 0 82%;max-width:320px;scroll-snap-align:start;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #d1fae5}
+.ii img{width:100%;height:190px;object-fit:cover;display:block;background:#e5e7eb}
+.ii .cap{font-size:12px;font-weight:700;padding:6px 8px 0;color:#166534}
+.ii .nt{font-size:13px;padding:2px 8px 8px;color:#374151}
+.ii:only-child{flex-basis:100%;max-width:none}
+#iv{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:80;display:flex;flex-direction:column;color:#fff}
+#iv img{flex:1;min-height:0;width:100%;object-fit:contain}
+#iv .ivt{padding:12px 14px;display:flex;align-items:center;gap:10px}
+#iv .ivt b{flex:1;font-size:15px}
+#iv .ivb{padding:10px 14px 22px;font-size:15px;line-height:1.5}
+#iv button{background:#374151;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:16px;font-weight:700}
+.award{background:linear-gradient(90deg,#fef3c7,#fde68a);border:1px solid #f59e0b;border-radius:12px;padding:12px;margin-bottom:10px;font-size:14px;display:flex;gap:10px;align-items:center}
+.award span{flex:1}.award button{background:none;border:0;font-size:18px;color:#92400e}
+#lvIw{position:absolute;top:70px;right:10px;width:104px;z-index:2;text-align:center}
+#lvIw img{width:100%;border:2px solid #22c55e;border-radius:8px;display:block}
+#lvIw small{display:block;background:#16a34a;color:#fff;font-size:11px;font-weight:700;border-radius:0 0 6px 6px;padding:1px 0}
+#lvIw.big{width:62vw}
+.rmb{margin-top:14px;border:1px dashed #cbd5e1;border-radius:14px;padding:12px;background:#f8fafc}
+.rmb h3{margin:0 0 2px;font-size:15px}
+.tgs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tg{border:1px solid #cbd5e1;background:#fff;border-radius:18px;padding:8px 11px;font-size:14px;color:var(--ink)}
+.tg.on{background:#fef3c7;border-color:#f59e0b;color:#92400e;font-weight:700}
+.rmb textarea{width:100%;min-height:64px;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit}
+.rmrow{display:flex;gap:8px;margin-top:8px}.rmrow .btn{margin-top:0;padding:12px;font-size:15px}
+.rply{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;margin-bottom:8px;font-size:14px}
+.rply b{color:#1d4ed8}
+.nbox{background:#fff;border:2px solid #fca5a5;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.nbox .nh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}.nbox .nh span{flex:1}
+.nbox .nh button{background:#111827;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-weight:700;font-size:12px}
+.nt{border-top:1px solid #f3f4f6;padding:8px 2px;font-size:14px;cursor:pointer}.nt .r{color:#b91c1c;font-weight:700}.nt .a{color:#b45309;font-weight:700}
+.mkb{display:inline-block;margin-top:6px;background:#dc2626;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:800;font-size:13px}
+.nt img.mki{width:64px;height:64px;object-fit:cover;border-radius:8px;float:right;margin-left:8px;border:2px solid #dc2626}
+.nok{background:#dcfce7;border:1px solid #86efac;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;display:flex;align-items:center;gap:8px}.nok span{flex:1}.nok button{background:none;border:0;font-size:18px}
+.c-yel{background:#fef9c3;color:#854d0e}
+#flash{position:fixed;inset:0;background:#fff;z-index:75;opacity:0;pointer-events:none;transition:opacity .15s}
 </style>
 </head>
 <body>
-<div id="home">
-  <div class="hero" id="hero" style="display:flex;flex-direction:column">
-    <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <rect width="400" height="190" fill="#B5D4F4"/>
-      <rect y="160" width="400" height="30" fill="#5E5E5E"/>
-      <rect x="40" y="58" width="320" height="104" fill="#F5C4B3"/>
-      <rect x="40" y="58" width="320" height="30" fill="#A32D2D"/>
-      <text x="200" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="sans-serif">BIG MART</text>
-      <rect x="56" y="98" width="110" height="64" fill="#E6F1FB"/>
-      <circle cx="86" cy="116" r="7" fill="#FAC775"/><rect x="79" y="124" width="14" height="30" fill="#534AB7"/>
-      <circle cx="126" cy="116" r="7" fill="#FAC775"/><rect x="119" y="124" width="14" height="30" fill="#0F6E56"/>
-      <rect x="180" y="98" width="42" height="64" fill="#444"/><rect x="185" y="103" width="32" height="55" fill="#85B7EB"/>
-      <rect x="236" y="98" width="110" height="64" fill="#E6F1FB"/>
-      <circle cx="266" cy="116" r="7" fill="#FAC775"/><rect x="259" y="124" width="14" height="30" fill="#185FA5"/>
-      <circle cx="306" cy="116" r="7" fill="#FAC775"/><rect x="299" y="124" width="14" height="30" fill="#D4537E"/>
-    </svg>
-    <div class="bar"><b>BIG MART</b><span>Staff App · स्टोर ऐप</span></div>
+
+<div id="lbg"></div>
+<header class="hb">
+  <div class="t"><b id="hTitle">BIG MART · डिस्प्ले फोटो</b><small id="hSub"></small></div>
+  <button id="hRef" class="hide">↻</button><button id="hOut" class="hide">लॉगआउट</button>
+</header>
+
+<!-- LOGIN -->
+<section id="v-login" class="view hide">
+  <div class="card">
+    <label class="f">STORE ID / स्टोर चुनें</label>
+    <select id="lStore"><option value="">-- स्टोर चुनें --</option></select>
+    <label class="f">PASSWORD / पासवर्ड</label>
+    <input type="password" id="lPw" placeholder="स्टोर का पासवर्ड" autocomplete="current-password">
+    <label class="f">EMPLOYEE NAME / आपका नाम</label>
+    <input type="text" id="lName" maxlength="30" placeholder="जैसे: RAHUL KUMAR" autocapitalize="characters">
+    <label class="f">EMPLOYEE ID / कर्मचारी आईडी</label>
+    <input type="text" id="lEid" maxlength="15" placeholder="जैसे: BM1023" autocapitalize="characters">
+    <label class="chk"><input type="checkbox" id="lRem" checked> याद रखो — रोज़ लॉगिन नहीं पूछेगा / Remember me</label>
+    <button class="btn" id="lBtn">LOGIN / लॉगिन</button>
+    <div class="err" id="lErr"></div>
   </div>
-  <div class="wrap">
-    <p class="hi">नमस्ते 👋 &nbsp;नीचे से काम चुनें</p>
-    <div id="inst"></div>
+  <p class="hint">पासवर्ड नहीं पता? अपने एरिया मैनेजर / HO से लें।</p>
+</section>
 
-    <button class="card" data-app="checklist">
-      <svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="400" height="96" fill="#E1F5EE"/>
-        <rect x="160" y="8" width="80" height="84" rx="6" fill="#fff" stroke="#0F6E56" stroke-width="2"/>
-        <rect x="186" y="3" width="28" height="12" rx="4" fill="#0F6E56"/>
-        <path d="M172 34l5 5 9-11" stroke="#0F6E56" stroke-width="3" fill="none"/><rect x="194" y="32" width="36" height="5" fill="#9FE1CB"/>
-        <path d="M172 54l5 5 9-11" stroke="#0F6E56" stroke-width="3" fill="none"/><rect x="194" y="52" width="36" height="5" fill="#9FE1CB"/>
-        <path d="M172 74l5 5 9-11" stroke="#0F6E56" stroke-width="3" fill="none"/><rect x="194" y="72" width="36" height="5" fill="#9FE1CB"/>
-      </svg>
-      <div class="t"><b>1 &nbsp;CHECKLIST</b><span>Opening · Closing · TL Walk · Bike · Issue</span><div class="go">›</div></div>
-    </button>
+<!-- HOME -->
+<section id="v-home" class="view hide">
+  <div class="card" id="hCycle"></div>
+  <div id="hUp"></div>
+  <div id="hAward"></div>
+  <div id="hAlerts"></div>
+  <div class="card hide" id="today"><div class="row"><h2 id="todayT">📷 आज की फोटो</h2><span class="mute">✕ = गलत फोटो हटाएं</span></div><div class="strip" id="todayS"></div></div>
 
-    <button class="card" data-app="display">
-      <svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="400" height="96" fill="#EEEDFE"/>
-        <rect x="60" y="26" width="280" height="5" fill="#534AB7"/>
-        <rect x="76" y="31" width="38" height="44" rx="4" fill="#D85A30"/><rect x="128" y="31" width="38" height="44" rx="4" fill="#378ADD"/>
-        <rect x="180" y="31" width="38" height="44" rx="4" fill="#EF9F27"/><rect x="232" y="31" width="38" height="44" rx="4" fill="#1D9E75"/>
-        <rect x="284" y="31" width="38" height="44" rx="4" fill="#D4537E"/>
-        <rect x="60" y="82" width="280" height="7" fill="#AFA9EC"/>
-      </svg>
-      <div class="t"><b>2 &nbsp;DISPLAY PHOTO</b><span>Department-wise साप्ताहिक फोटो</span><div class="go">›</div></div>
-    </button>
-
-    <details>
-      <summary>🔒 ADMIN</summary>
-      <div class="adm">
-        <button data-app="chkadm">Checklist Admin (Dashboard · Review · TL · Bike)</button>
-        <button data-app="dispadm">Display Admin (Photo review)</button>
-      </div>
-    </details>
-    <div class="ver">BIG MART App · v1</div>
+  <div class="card" id="pick">
+    <h2>📸 नई फोटो</h2>
+    <div class="mute" style="margin-bottom:8px">डिपार्टमेंट खोजें या ऊपर से नीचे चुनें — फोटो अपने आप सेव होगी</div>
+    <div class="srch"><input type="search" id="q" placeholder="🔍 खोजें — जैसे JEANS, KURTI, TOYS" autocomplete="off"><div id="qres"></div></div>
+    <label class="f">SEGMENT / सेगमेंट</label><select id="sSeg"></select>
+    <label class="f">DIVISION / डिवीज़न</label><select id="sDiv" disabled></select>
+    <label class="f">SECTION / सेक्शन</label><select id="sSect" disabled></select>
+    <div id="wDep"><label class="f">DEPARTMENT / डिपार्टमेंट</label><select id="sDep" disabled></select></div>
+    <div id="sInfo" class="hide"></div>
+    <div id="uPh" class="strip" style="margin-top:10px"></div>
+    <button class="btn g hide" id="shoot">📸 फोटो लो</button>
+    <button class="btn lt hide" id="nextBtn" onclick="goNext()">➡ अगला डिपार्टमेंट</button>
+    <div id="rmBox" class="rmb hide"></div>
   </div>
+
+  <button class="btn lt" id="listBtn">📋 बाकी लिस्ट देखें</button>
+  <div id="hList" class="hide" style="margin-top:8px"></div>
+</section>
+
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<div id="live" class="hide">
+  <video id="lv" autoplay playsinline muted></video>
+  <div class="lt"><b id="lvT"></b><span id="lvP"></span></div>
+  <div id="lvIw" class="hide" onclick="this.classList.toggle('big')"><img id="lvI" alt=""><small>आदर्श · टैप = बड़ा</small></div>
+  <div class="warn hide" id="lvW">⚠ <span id="lvWt"></span><button id="lvWs">फिर भी सेव</button></div>
+  <div class="cnt" id="lvC"></div>
+  <div class="lb"><button class="lbtn" id="lvX">✕ बंद</button><button class="sh" id="lvS" aria-label="photo"></button><button class="lbtn" id="lvN">अगला ➡</button></div>
 </div>
-
-<div id="viewer">
-  <div id="vbar">
-    <button id="bHome" aria-label="Home">← HOME</button>
-    <div id="vtitle"></div>
-    <button id="bReload" aria-label="Reload">⟳</button>
-  </div>
-  <div id="vbody">
-    <div id="ld"><div class="sp"></div><div>खुल रहा है…</div>
-      <div id="help">काफी देर लग रही है?<br>नेट चेक करें, फिर <b>⟳</b> दबाएँ।<br><button id="bExt">Chrome में खोलें ↗</button></div>
-    </div>
-  </div>
+<div id="flash"></div>
+<div id="iv" class="hide">
+  <div class="ivt"><b id="ivT">✅ आदर्श डिस्प्ले</b><span id="ivN"></span><button onclick="closeIv()">✕</button></div>
+  <img id="ivI" alt="">
+  <div class="ivb"><div id="ivC"></div><div id="ivNote"></div>
+    <div style="display:flex;gap:10px;margin-top:10px"><button onclick="ivGo(-1)">‹ पिछला</button><button onclick="ivGo(1)">अगला ›</button></div></div>
 </div>
-<div id="toast"></div>
+<div id="busy" class="hide"><div class="spin"></div><p id="busyT"></p></div>
+<div id="toast" class="hide"></div>
 
-<script src="config.js"></script>
 <script>
-(function(){
-  var C = window.CFG || {};
-  var APPS = {
-    checklist: { title: 'CHECKLIST', url: C.CHECKLIST_URL },
-    display:   { title: 'DISPLAY PHOTO', url: C.DISPLAY_URL },
-    chkadm:    { title: 'CHECKLIST ADMIN', url: C.CHECKLIST_ADMIN_URL || (C.CHECKLIST_URL ? C.CHECKLIST_URL + '?page=admin' : '') },
-    dispadm:   { title: 'DISPLAY ADMIN', url: C.DISPLAY_ADMIN_URL || (C.DISPLAY_URL ? C.DISPLAY_URL + '?page=admin' : '') }
+/* ===== BIG MART DISPLAY CHECK - STORE APP v2.8 (weekly Wed-Tue, store remarks, ideal display, safe queue, undo, live camera, search, blur check) ===== */
+var $ = function (s) { return document.querySelector(s); };
+function store(k, v, perm) {
+  try {
+    if (v === undefined) { var x = localStorage.getItem('bmd_' + k) || sessionStorage.getItem('bmd_' + k); return x ? JSON.parse(x) : null; }
+    localStorage.removeItem('bmd_' + k); sessionStorage.removeItem('bmd_' + k);
+    if (v !== null) (perm ? localStorage : sessionStorage).setItem('bmd_' + k, JSON.stringify(v));
+  } catch (e) { return null; }
+}
+function call(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (res, rej) { var r = google.script.run.withSuccessHandler(res).withFailureHandler(rej); r[fn].apply(r, args); });
+}
+var SESS = store('sess'), HOME = null, CUR = null, Q = [], MEMQ = [], LAST_POS = null, SHOW_LIST = false;
+var THUMBS = store('thumbs') || {}, NEXT_TRY = {}, TRIES = {}, LIVE = null, BAD = null;
+var DARK_MIN = 38, BLUR_MIN = 30;
+var SEEN = store('seenIdeal') || {}, IVL = [], IVI = 0;   // photo quality warning limits
+var CHIP = {'': ['बाकी', 'c-gray'], 'REVIEW PENDING': ['सेव ✔', 'c-blue'], 'OK': ['OK ✔', 'c-green'], 'FIX': ['सुधार करें', 'c-red'],
+  'REJECT': ['दोबारा लें', 'c-red'], 'FIXED - REVIEW': ['सुधार भेजा', 'c-amber'], 'QUEUE': ['सेव हो रही ⏫', 'c-amber'], 'REMARK': ['📝 टिप्पणी', 'c-yel']};
+var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+function rawMsg(e) { return String((e && e.message) || e || ''); }
+function errMsg(e) { var m = rawMsg(e).replace(/^(Error|Exception|ScriptError):\s*/i, ''); var i = m.indexOf('X:'); if (i >= 0) m = m.slice(i + 2);
+  return /BUSY|Lock|too many|Service|timed? ?out|Exceeded/i.test(m) && i < 0 ? 'सर्वर व्यस्त है — फोटो फ़ोन में सुरक्षित है, अपने आप जाएगी' : m; }
+function isPerm(e) { return rawMsg(e).indexOf('X:') >= 0; }          // server said: this photo can never be accepted
+function isNet(e) { return !navigator.onLine || /NetworkError|HTTP 0|network|Failed to fetch/i.test(rawMsg(e)); }
+function saveThumbs() { var k = Object.keys(THUMBS); if (k.length > 80) k.slice(0, k.length - 80).forEach(function (x) { delete THUMBS[x]; }); store('thumbs', THUMBS, true); }
+function show(id) { ['login', 'home'].forEach(function (v) { $('#v-' + v).classList.toggle('hide', v !== id); }); window.scrollTo(0, 0); }
+function busy(t) { if (t) { $('#busyT').textContent = t; $('#busy').classList.remove('hide'); } else $('#busy').classList.add('hide'); }
+function toast(t, kind) { var e = $('#toast'); e.textContent = t; e.className = kind || ''; clearTimeout(e._t); e._t = setTimeout(function () { e.className = 'hide'; }, 3500); }
+function uid() { return 'C' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function lbl(u) { return u.depart || u.sect; }
+function path(u) { return [u.seg, u.div, u.sect, u.depart].filter(Boolean).join(' › '); }
+function dLabel(s) { if (!s) return ''; var p = s.split('-'); return +p[2] + ' ' + MON[+p[1] - 1]; }
+function dayDiff(a, b) { var A = a.split('-'), B = b.split('-'); return Math.round((Date.UTC(+B[0], +B[1] - 1, +B[2]) - Date.UTC(+A[0], +A[1] - 1, +A[2])) / 864e5); }
+function thumb(id) { return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w600'; }
+function imgFb(el) { if (el.dataset.fb) return; el.dataset.fb = 1; call('getPhoto', SESS.token, el.dataset.id, true).then(function (d) { if (d) el.src = d; }); }
+function qn(u) { return Q.filter(function (q) { return q.key === u.key; }).length; }
+function nTot(u) { return (u.n || 0) + qn(u); }
+function stat(u) { var s = u.status || ''; if (qn(u) && (!s || s === 'FIX' || s === 'REJECT')) return 'QUEUE'; return !s && u.rm ? 'REMARK' : s; }
+function isDone(u) { var s = stat(u); return s && s !== 'REJECT' && s !== 'REMARK'; }                  // remark alone is NOT done
+function needs(u) { var s = stat(u); return !s || s === 'FIX' || s === 'REJECT' || s === 'REMARK'; }
+function uniq(a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }).sort(); }
+function sortU(a) { return a.slice().sort(function (x, y) { return (x.seg + x.div + x.sect + x.depart).localeCompare(y.seg + y.div + y.sect + y.depart); }); }
+
+/* ---------- GPS (pre-warmed so capture never waits) ---------- */
+function getPos() {
+  return new Promise(function (res) {
+    if (!navigator.geolocation) return res(null);
+    var done = false, t = setTimeout(function () { if (!done) { done = true; res(null); } }, 12000);
+    navigator.geolocation.getCurrentPosition(function (p) { if (done) return; done = true; clearTimeout(t); res({lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy), t: Date.now()}); },
+      function () { if (done) return; done = true; clearTimeout(t); res(null); }, {enableHighAccuracy: true, timeout: 11000, maximumAge: 60000});
+  });
+}
+function warmGps() { getPos().then(function (p) { if (p) LAST_POS = p; }); }
+
+/* ---------- upload queue: photo saved on phone first, sent in background ---------- */
+var IDB = null;   // one connection for the whole session (re-opening on every save was slow)
+function idb() {
+  if (!IDB) IDB = idb0().catch(function (e) { IDB = null; throw e; });
+  return IDB;
+}
+function idb0() {
+  return new Promise(function (res, rej) {
+    if (!window.indexedDB) return rej(new Error('no idb'));
+    var tm = setTimeout(function () { rej(new Error('idb timeout')); }, 1500);
+    var r = indexedDB.open('bmd', 1);
+    r.onsuccess = function () { clearTimeout(tm); res(r.result); };
+    r.onupgradeneeded = function () { r.result.createObjectStore('q', {keyPath: 'clientId'}); };
+    r.onerror = function () { clearTimeout(tm); rej(r.error); };
+  });
+}
+function qOp(mode, fn) {
+  return idb().then(function (db) {
+    return new Promise(function (res, rej) {
+      var t = db.transaction('q', mode), req = fn(t.objectStore('q'));
+      t.oncomplete = function () { res(req && req.result); }; t.onerror = function () { rej(t.error); };
+    });
+  });
+}
+function qAdd(it) { return qOp('readwrite', function (s) { return s.put(it); }).catch(function () { MEMQ.push(it); }); }
+function qDel(id) { MEMQ = MEMQ.filter(function (i) { return i.clientId !== id; }); return qOp('readwrite', function (s) { return s.delete(id); }).catch(function () {}); }
+function qLoad() {
+  return qOp('readonly', function (s) { return s.getAll(); }).catch(function () { return []; }).then(function (a) {
+    var all = (a || []).concat(MEMQ.filter(function (m) { return !(a || []).some(function (x) { return x.clientId === m.clientId; }); }));
+    Q = all.filter(function (i) { return SESS && i.code === SESS.code; }).sort(function (x, y) { return x.clientId.localeCompare(y.clientId); });
+  });
+}
+var pumping = false;
+function pump() {
+  if (pumping || !SESS) return;
+  pumping = true; step();
+}
+/* Photo leaves the phone queue ONLY when the server saved it, or when the server says it can never be accepted (X: error).
+   Busy / timeout / unknown errors -> stays on phone, retried later (15s, 30s, 60s, 120s max). Nothing is lost at deadline rush. */
+var CURUP = '';
+function step() {
+  qLoad().then(function () {
+    renderUp();
+    if (!Q.length) { pumping = false; CURUP = ''; renderUp(true); return; }
+    if (!navigator.onLine) { pumping = false; CURUP = ''; renderUp(); return; }
+    var now = Date.now(), it = Q.filter(function (x) { return !(NEXT_TRY[x.clientId] > now); })[0];
+    if (!it) {
+      var wait = Math.min.apply(null, Q.map(function (x) { return NEXT_TRY[x.clientId] || now; })) - now;
+      pumping = false; CURUP = ''; setTimeout(pump, Math.max(wait, 3000)); return;
+    }
+    CURUP = it.clientId;
+    return call('uploadPhoto', SESS.token, it).then(function (r) {
+      delete NEXT_TRY[it.clientId]; delete TRIES[it.clientId]; delete ERR[it.clientId];
+      if (r && r.id && it.thumb) { THUMBS[r.id] = it.thumb; saveThumbs(); }
+      return qDel(it.clientId).then(function () {
+        Q = Q.filter(function (x) { return x.clientId !== it.clientId; });
+        setStatus(it.key, (r && r.status) || 'REVIEW PENDING', r && r.n, r && r.id ? {id: r.id, fileId: r.fileId, time: r.time, undo: r.undo} : null);
+      }).then(step);
+    }).catch(function (e) {
+      CURUP = '';
+      if (/LOGIN_REQUIRED/.test(rawMsg(e))) { pumping = false; toast('दोबारा लॉगिन करें — फोटो फ़ोन में सेव हैं', 'bad'); return logout(); }
+      if (isNet(e)) { pumping = false; renderUp(); setTimeout(pump, 15000); return; }
+      if (isPerm(e)) { toast(lbl(it) + ': ' + errMsg(e), 'bad'); return qDel(it.clientId).then(step); }
+      TRIES[it.clientId] = (TRIES[it.clientId] || 0) + 1;
+      NEXT_TRY[it.clientId] = Date.now() + Math.min(120000, 15000 * Math.pow(2, TRIES[it.clientId] - 1));
+      ERR[it.clientId] = errMsg(e); renderUp();
+      return step();
+    });
+  });
+}
+var ERR = {};
+function setStatus(key, st, n, ph) {
+  if (!HOME) return;
+  HOME.units.forEach(function (u) {
+    if (u.key !== key) return;
+    u.status = st; u.date = HOME.today; u.n = n != null ? n : (u.n || 0) + 1;
+    if (st !== 'FIX' && st !== 'REJECT') { u.reason = ''; u.remark = ''; }
+    if (ph) { u.ph = (u.ph || []).filter(function (p) { return p.id !== ph.id; }); u.ph.push(ph); }
+  });
+  store('home', HOME, true);
+  renderTop(); refreshPick(); renderToday(); if (SHOW_LIST) renderList();
+}
+function renderUp(justDone) {
+  var e = $('#hUp');
+  var stuck = Q.filter(function (x) { return ERR[x.clientId]; }).length;
+  if (Q.length && navigator.onLine && stuck === Q.length) e.innerHTML = '<div class="up off">⏳ ' + Q.length + ' फोटो फ़ोन में सुरक्षित — सर्वर व्यस्त है, अपने आप दोबारा भेजेंगे<button onclick="retryNow()">अभी भेजें</button></div>';
+  else if (Q.length && !navigator.onLine) e.innerHTML = '<div class="up off">📶 नेट नहीं है — ' + Q.length + ' फोटो फ़ोन में सेव हैं, नेट आते ही अपने आप जाएंगी</div>';
+  else if (Q.length) e.innerHTML = '<div class="up run"><div class="mini"></div>' + Q.length + ' फोटो सेव हो रही हैं… ऐप बंद न करें, अगली फोटो लेते रहें</div>';
+  else e.innerHTML = justDone && e.innerHTML ? '<div class="up ok">✔ सब फोटो सेव हो गईं</div>' : (e.innerHTML.indexOf('up ok') > 0 ? e.innerHTML : '');
+  if (HOME) renderTop();
+}
+function retryNow() { NEXT_TRY = {}; ERR = {}; pump(); }
+
+/* ---------- login background photo (Admin > SETTINGS > LOGIN PAGE PHOTO) ---------- */
+function onLoginPage() { return !$('#v-login').classList.contains('hide'); }
+function bgOff() { $('#lbg').classList.remove('on'); document.body.classList.remove('bgon'); }
+function setBg(u) {
+  if (!u) { $('#lbg').style.backgroundImage = ''; bgOff(); return; }
+  var i = new Image();
+  i.onload = function () { $('#lbg').style.backgroundImage = 'url("' + u + '")'; if (onLoginPage()) { $('#lbg').classList.add('on'); document.body.classList.add('bgon'); } };
+  i.onerror = function () { if (u.indexOf('data:') === 0) return; call('loginBgData').then(function (d) { if (d) setBg(d); }).catch(function () {}); };
+  i.src = u;
+}
+function loadBg() {
+  var c = store('bg'); if (c) setBg(c);
+  call('loginBg').then(function (r) { if ((r.url || '') !== (c || '')) { store('bg', r.url || null, true); setBg(r.url); } }).catch(function () {});
+}
+
+/* ---------- login ---------- */
+function initLogin() {
+  $('#hTitle').textContent = 'BIG MART · डिस्प्ले फोटो'; $('#hSub').textContent = '';
+  $('#hRef').classList.add('hide'); $('#hOut').classList.add('hide');
+  show('login'); loadBg();
+  var me = store('me') || {};
+  $('#lName').value = me.name || ''; $('#lEid').value = me.eid || '';
+  var fill = function (r) {
+    var last = $('#lStore').value || store('lastStore');
+    $('#lStore').innerHTML = '<option value="">-- स्टोर चुनें --</option>' + r.map(function (s) {
+      return '<option value="' + esc(s.code) + '"' + (s.code === last ? ' selected' : '') + '>' + esc(s.name) + '</option>';
+    }).join('');
   };
-  var $ = function(id){ return document.getElementById(id); };
-  var frames = {}, cur = null, hideT = null, helpT = null;
+  var cached = store('stores');
+  if (cached) fill(cached); else busy('स्टोर लिस्ट लोड हो रही है...');
+  call('storeList').then(function (r) { store('stores', r, true); fill(r); })
+    .catch(function (e) { if (!cached) $('#lErr').textContent = 'नेट चेक करें: ' + errMsg(e); }).then(function () { busy(); });
+}
+function doLogin() {
+  var code = $('#lStore').value, pw = $('#lPw').value, name = $('#lName').value.trim().toUpperCase(), eid = $('#lEid').value.trim().toUpperCase(), er = $('#lErr');
+  er.textContent = '';
+  if (!code) return er.textContent = 'स्टोर चुनें';
+  if (!pw) return er.textContent = 'पासवर्ड लिखें';
+  if (name.length < 2) return er.textContent = 'अपना नाम लिखें';
+  if (!eid) return er.textContent = 'अपनी कर्मचारी आईडी लिखें';
+  var staff = name + ' | ' + eid, rem = $('#lRem').checked;
+  busy('लॉगिन...');
+  call('storeLogin', code, pw, staff).then(function (r) {
+    HOME = r.home; delete r.home;
+    SESS = r; store('sess', r, rem); store('me', {name: name, eid: eid}, true); store('lastStore', code, true); store('home', HOME, true);
+    $('#lPw').value = ''; busy();
+    enterHome();
+    qLoad().then(function () { renderUp(); pump(); });
+  }).catch(function (e) { busy(); er.textContent = isNet(e) ? 'नेट चेक करें' : errMsg(e); });
+}
+function logout() { store('sess', null); store('home', null); SESS = null; HOME = null; CUR = null; initLogin(); }
 
-  function toast(t){ var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(function(){ e.style.display = 'none'; }, 3200); }
+/* ---------- home ---------- */
+function loadHome(quiet) {
+  if (!quiet) busy('लोड हो रहा है...');
+  return call('getStoreHome', SESS.token).then(function (h) {
+    HOME = h; store('home', h, true);
+    if (quiet && !$('#v-home').classList.contains('hide')) { renderTop(); refreshPick(); renderToday(); if (SHOW_LIST) renderList(); }
+    else enterHome();
+  })
+    .catch(function (e) {
+      if (/LOGIN_REQUIRED/.test(rawMsg(e))) { toast('दोबारा लॉगिन करें', 'bad'); return logout(); }
+      var c = store('home');
+      if (c && c.code === SESS.code) { HOME = c; enterHome(); toast('नेट नहीं है — पुराना डेटा', 'bad'); }
+      else toast(errMsg(e), 'bad');
+    }).then(function () { if (!quiet) busy(); });
+}
+function enterHome() {
+  bgOff();
+  $('#hTitle').textContent = HOME.store + ' (' + HOME.code + ')';
+  $('#hSub').textContent = '👤 ' + SESS.staff;
+  $('#hRef').classList.remove('hide'); $('#hOut').classList.remove('hide');
+  renderTop(); fillSeg(); renderUp(); renderToday();
+  if (SHOW_LIST) renderList();
+  show('home'); warmGps();
+}
+function renderTop() {
+  renderAward();
+  var h = HOME, u = h.units, cy = h.cycle, req = u.length, done = u.filter(isDone).length, pct = req ? Math.round(done * 100 / req) : 0;
+  var left = dayDiff(h.today, cy.deadline);
+  var dl = left > 0 ? '<b style="color:var(--a)">' + left + ' दिन बाकी</b>' : left === 0 ? '<b style="color:var(--r)">आज आखिरी दिन!</b>' : '<b style="color:var(--r)">डेडलाइन निकल गई</b>';
+  $('#hCycle').innerHTML = '<div class="row"><div><div class="mute">' + esc(cy.label) + '</div><div class="big">' + done + ' / ' + req + '</div></div>' +
+    '<div style="text-align:right"><div class="mute">आखिरी तारीख</div><b>' + dLabel(cy.deadline) + '</b><div style="font-size:13px">' + dl + '</div></div></div>' +
+    '<div class="bar"><i style="width:' + pct + '%"></i></div><div class="mute">' + pct + '% पूरा · ' + (req - done) + ' फोटो बाकी' + (h.cfg && h.cfg.weekly ? ' · हर बुधवार नई लिस्ट' : '') + '</div>';
+  var al = u.filter(function (x) { var s = stat(x); return s === 'FIX' || s === 'REJECT'; });
+  $('#hAlerts').innerHTML = al.map(function (x) {
+    return '<div class="alert" onclick="pickUnit(\'' + encodeURIComponent(x.key) + '\')"><b>⚠ ' + (x.status === 'FIX' ? 'सुधार करें' : 'दोबारा फोटो लें') + ': ' + esc(lbl(x)) + '</b>' +
+      '<div style="font-size:13px;margin-top:4px">' + esc(x.reason) + (x.remark ? ' — ' + esc(x.remark) : '') + '</div>' +
+      (x.mark ? '<button class="mkb" onclick="event.stopPropagation();markIv(\'' + esc(x.mark) + '\',\'' + encodeURIComponent(lbl(x)) + '\',\'' + encodeURIComponent(x.reason || '') + '\')">👁 HO का निशान देखें</button>' : '') +
+      '<div class="mute">' + esc(path(x)) + ' · यहाँ दबाएं</div></div>';
+  }).join('');
+  $('#listBtn').textContent = SHOW_LIST ? '✕ लिस्ट बंद करें' : '📋 बाकी लिस्ट देखें (' + u.filter(needs).length + ')';
+}
 
-  function showLoader(on){
-    $('ld').style.display = on ? 'flex' : 'none'; $('help').style.display = 'none';
-    clearTimeout(helpT);
-    if (on) helpT = setTimeout(function(){ $('help').style.display = 'block'; }, 12000);
-  }
-  function mkFrame(key){
-    var f = document.createElement('iframe');
-    f.setAttribute('allow', 'camera *; microphone *; geolocation *; clipboard-write *; fullscreen *');
-    f.setAttribute('title', APPS[key].title);
-    f.addEventListener('load', function(){ if (cur === key) showLoader(false); });
-    $('vbody').appendChild(f); frames[key] = f; f.src = APPS[key].url;
-    return f;
-  }
-  function openApp(key, fromPop){
-    var a = APPS[key];
-    if (!a || !a.url) { toast('इस ऐप का URL अभी config.js में नहीं डाला गया'); return; }
-    if (!navigator.onLine) { toast('नेट नहीं है — नेट चालू करके दोबारा खोलें'); return; }
-    cur = key;
-    $('vtitle').textContent = a.title;
-    $('viewer').style.display = 'flex';
-    Object.keys(frames).forEach(function(k){ frames[k].style.display = 'none'; });
-    var f = frames[key];
-    if (!f) { showLoader(true); f = mkFrame(key); } else showLoader(false);
-    f.style.display = 'block';
-    if (!fromPop) history.pushState({ app: key }, '');
-  }
-  function closeApp(fromPop){
-    $('viewer').style.display = 'none'; cur = null; showLoader(false);
-    if (!fromPop && history.state && history.state.app) history.back();
-  }
-  document.querySelectorAll('[data-app]').forEach(function(b){ b.addEventListener('click', function(){ openApp(b.getAttribute('data-app')); }); });
-  $('bHome').addEventListener('click', function(){ closeApp(false); });
-  $('bReload').addEventListener('click', function(){
-    if (!cur) return; showLoader(true); var f = frames[cur]; f.src = 'about:blank';
-    setTimeout(function(){ f.src = APPS[cur].url; }, 60);
+/* ---------- SEG > DIV > SECTION > DEPARTMENT dropdowns ---------- */
+function tag(list) { var n = list.filter(needs).length; return (n ? '  (' + n + ' बाकी)' : '  ✔') + (list.some(newIdeal) ? '  ✨' : ''); }
+function setOpts(el, items, ph, keep) {
+  var cur = keep ? el.value : '';
+  el.innerHTML = '<option value="">-- ' + ph + ' --</option>' + items.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('');
+  el.disabled = false;
+  if (cur && items.some(function (o) { return o[0] === cur; })) el.value = cur;
+  else if (items.length === 1) el.value = items[0][0];          // only one choice -> auto select (e.g. GM > GENERAL)
+}
+function clearSel(el, ph) { el.innerHTML = '<option value="">-- ' + ph + ' --</option>'; el.disabled = true; }
+function inSeg() { return HOME.units.filter(function (u) { return u.seg === $('#sSeg').value; }); }
+function inDiv() { return inSeg().filter(function (u) { return u.div === $('#sDiv').value; }); }
+function inSect() { return inDiv().filter(function (u) { return u.sect === $('#sSect').value; }); }
+function fillSeg(keep) {
+  setOpts($('#sSeg'), uniq(HOME.units.map(function (u) { return u.seg; })).map(function (s) {
+    return [s, s + tag(HOME.units.filter(function (u) { return u.seg === s; }))];
+  }), 'सेगमेंट चुनें', keep);
+  fillDiv(keep);
+}
+function fillDiv(keep) {
+  if (!$('#sSeg').value) { clearSel($('#sDiv'), 'डिवीज़न चुनें'); return fillSect(); }
+  var l = inSeg();
+  setOpts($('#sDiv'), uniq(l.map(function (u) { return u.div; })).map(function (d) { return [d, d + tag(l.filter(function (u) { return u.div === d; }))]; }), 'डिवीज़न चुनें', keep);
+  fillSect(keep);
+}
+function fillSect(keep) {
+  if (!$('#sDiv').value) { clearSel($('#sSect'), 'सेक्शन चुनें'); return fillDep(); }
+  var l = inDiv();
+  setOpts($('#sSect'), uniq(l.map(function (u) { return u.sect; })).map(function (s) { return [s, s + tag(l.filter(function (u) { return u.sect === s; }))]; }), 'सेक्शन चुनें', keep);
+  fillDep(keep);
+}
+function depLabel(u) {
+  var s = stat(u);
+  var n = nTot(u);
+  return (s === 'FIX' || s === 'REJECT' ? '⚠ ' : isDone(u) ? '✔ ' : s === 'REMARK' ? '📝 ' : '') + u.depart + (s === 'FIX' ? '  (सुधार)' : s === 'REJECT' ? '  (दोबारा)' : '') + (n ? '  (' + n + ' फोटो)' : '') + (newIdeal(u) ? '  ✨नया आदर्श' : '');
+}
+function fillDep(keep) {
+  CUR = null;
+  if (!$('#sSect').value) { clearSel($('#sDep'), 'डिपार्टमेंट चुनें'); $('#wDep').classList.remove('hide'); return showUnit(); }
+  var l = inSect(), whole = l.filter(function (u) { return !u.depart; })[0];
+  if (whole) { $('#wDep').classList.add('hide'); CUR = whole; return showUnit(); }   // section-level photo
+  $('#wDep').classList.remove('hide');
+  setOpts($('#sDep'), sortU(l).map(function (u) { return [u.depart, depLabel(u)]; }), 'डिपार्टमेंट चुनें', keep);
+  CUR = l.filter(function (u) { return u.depart === $('#sDep').value; })[0] || null;
+  showUnit();
+}
+function refreshPick() { if (HOME) fillSeg(true); }
+function showUnit() {
+  var info = $('#sInfo'), btn = $('#shoot');
+  $('#nextBtn').classList.add('hide');
+  if (!CUR) { info.classList.add('hide'); btn.classList.add('hide'); $('#uPh').innerHTML = ''; $('#rmBox').classList.add('hide'); return; }
+  var s = stat(CUR), ch = CHIP[s] || CHIP[''], h = '<div class="row"><b>' + esc(lbl(CUR)) + '</b><span class="chip ' + ch[1] + '">' + ch[0] + '</span></div><div class="p">' + esc(path(CUR)) + '</div>';
+  if (s === 'FIX' || s === 'REJECT') h += '<div class="alert" style="margin:10px 0 0"><b>HO: ' + esc(CUR.reason) + '</b>' + (CUR.remark ? '<div>' + esc(CUR.remark) + '</div>' : '') + '</div>';
+  var n = nTot(CUR), mx = (HOME.cfg && HOME.cfg.maxPhotos) || 10;
+  h += '<div style="margin-top:10px;font-size:15px"><b>📷 इस डिपार्टमेंट की फोटो: ' + n + '</b> <span class="mute">(max ' + mx + ')</span></div>';
+  if (n) h += '<div class="p">डिपार्टमेंट पूरा गिना गया ✔ — जितनी चाहिए उतनी और फोटो ले सकते हैं।</div>';
+  h += idealCard(CUR);
+  info.innerHTML = h; info.classList.remove('hide');
+  btn.textContent = s === 'FIX' || s === 'REJECT' ? '📸 सुधार के बाद फोटो लो' : (n ? '📸 और फोटो लो (' + n + ')' : '📸 फोटो लो');
+  btn.classList.toggle('hide', n >= mx);
+  if (n >= mx) h += '<div class="alert" style="margin:10px 0 0"><b>इस डिपार्टमेंट की ' + mx + ' फोटो पूरी हो गईं</b></div>';
+  $('#nextBtn').classList.toggle('hide', !n);
+  info.innerHTML = h;
+  $('#uPh').innerHTML = thumbsOf(CUR).map(thumbHtml).join('');
+  renderRm();
+}
+/* ---------- IDEAL DISPLAY (आदर्श): HO/VM standard + best store photos, shown in every store ---------- */
+function idealsOf(u) { return (u && u.ideal) || []; }
+function newIdeal(u) { return !!HOME && idealsOf(u).some(function (x) { return !SEEN[x.id] && x.date && dayDiff(x.date, HOME.today) <= 15; }); }
+function shortStore(n) { return String(n || '').replace(/BIG MART-?/i, '').trim(); }
+function idealCap(x) { return x.from ? '🏆 ' + esc(shortStore(x.from)) + ' स्टोर का डिस्प्ले' : '⭐ HO / VM स्टैंडर्ड'; }
+function idealCard(u) {
+  var l = idealsOf(u);
+  if (!l.length) return '';
+  var isNew = newIdeal(u);
+  IVL = l;
+  var h = '<div class="idl"><div class="row"><b>✅ आदर्श डिस्प्ले — ऐसा लगाएं</b>' + (isNew ? '<span class="chip c-amber">नया</span>' : '<span class="mute">' + l.length + ' फोटो</span>') + '</div><div class="idls">' +
+    l.map(function (x, i) {
+      return '<div class="ii" onclick="openIv(' + i + ')"><img src="' + thumb(x.fileId) + '" data-id="' + esc(x.fileId) + '" onerror="imgFb(this)" alt="">' +
+        '<div class="cap">' + idealCap(x) + '</div>' + (x.note ? '<div class="nt">📝 ' + esc(x.note) + '</div>' : '<div class="nt"></div>') + '</div>';
+    }).join('') + '</div><div class="mute" style="margin-top:4px">फोटो पर टैप करें = बड़ा देखें</div></div>';
+  l.forEach(function (x) { SEEN[x.id] = 1; }); store('seenIdeal', SEEN, true);
+  return h;
+}
+/* ✏ HO marked photo in the big viewer (keeps the ideal-photo list aside) */
+var IVB = null;
+function markIv(id, name, reason) {
+  if (!IVB) IVB = {l: IVL, i: IVI};
+  IVL = [{fileId: id, mk: '✏ ' + decodeURIComponent(name), note: decodeURIComponent(reason) ? 'कारण: ' + decodeURIComponent(reason) : ''}]; IVI = 0;
+  renderIv(); $('#iv').classList.remove('hide');
+}
+function openIv(i) { if (!IVL.length) return; IVI = i; renderIv(); $('#iv').classList.remove('hide'); }
+function closeIv() { $('#iv').classList.add('hide'); if (IVB) { IVL = IVB.l; IVI = IVB.i; IVB = null; } }
+function ivGo(d) { IVI = (IVI + d + IVL.length) % IVL.length; renderIv(); }
+function renderIv() {
+  var x = IVL[IVI], im = $('#ivI');
+  im.removeAttribute('data-fb'); im.dataset.id = x.fileId; im.onerror = function () { imgFb(im); };
+  im.src = thumb(x.fileId).replace('w600', 'w1400');
+  $('#ivN').textContent = (IVI + 1) + ' / ' + IVL.length;
+  $('#ivT').textContent = x.mk ? '✏ HO ने गलती पर निशान लगाया' : '✅ आदर्श डिस्प्ले';
+  $('#ivC').innerHTML = x.mk ? '<b>' + esc(x.mk) + '</b>' : '<b>' + idealCap(x) + '</b>' + (x.date ? ' <span style="opacity:.7">· ' + dLabel(x.date) + '</span>' : '');
+  $('#ivNote').textContent = x.note ? '📝 ' + x.note : '';
+}
+(function () {
+  var sx = 0, el = document.getElementById('iv');
+  el.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, {passive: true});
+  el.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60 && IVL.length > 1) ivGo(dx < 0 ? 1 : -1); }, {passive: true});
+})();
+/* 🏆 banner: this store's display was chosen as ideal for all stores */
+function renderAward() {
+  var seen = store('seenAward') || {}, l = (HOME.awards || []).filter(function (a) { return !seen[a.key + a.date]; });
+  var sr = store('seenReply') || {};
+  var rp = HOME.units.filter(function (u) { return u.rm && u.rm.reply && !sr[u.rm.id + u.rm.replyAt]; });
+  $('#hAward').innerHTML = noteHtml() + l.slice(0, 3).map(function (a) {
+    return '<div class="award">🏆 <span><b>बधाई!</b> आपका <b>' + esc(a.label) + '</b> डिस्प्ले सब stores के लिए <b>आदर्श</b> चुना गया</span><button onclick="hideAward(\'' + encodeURIComponent(a.key + a.date) + '\')">✕</button></div>';
+  }).join('') + rp.slice(0, 5).map(function (u) {
+    return '<div class="rply" onclick="pickUnit(\'' + encodeURIComponent(u.key) + '\')"><b>💬 HO का जवाब — ' + esc(lbl(u)) + ':</b> ' + esc(u.rm.reply) + '<div class="mute">यहाँ दबाएं</div></div>';
+  }).join('');
+}
+/* ---------- 📝 STORE REMARK (optional, per department, this cycle) + HO reply ---------- */
+var RMSEL = [], RMKEY = null;
+function renderRm() {
+  var box = $('#rmBox'), u = CUR;
+  if (!u) { box.classList.add('hide'); RMKEY = null; return; }
+  var rm = u.rm, tags = HOME.rmTags || ['स्टॉक नहीं है', 'साइज़ कम है', 'फिक्स्चर / रैक खराब', 'जगह कम है', 'लाइट खराब', 'अन्य'];
+  var keepTxt = null;
+  if (RMKEY === u.key && $('#rmTxt')) keepTxt = $('#rmTxt').value;        // background refresh: don't wipe what staff is typing
+  else RMSEL = rm ? rm.tags.slice() : [];
+  RMKEY = u.key;
+  var h = '';
+  if (rm && rm.reply) { h += '<div class="rply"><b>💬 HO का जवाब:</b> ' + esc(rm.reply) + '<div class="mute">' + esc(rm.replyBy) + ' · ' + esc(rm.replyAt) + '</div></div>'; seenReply(rm); }
+  h += '<h3>📝 टिप्पणी <span class="mute" style="font-weight:400">(वैकल्पिक)</span></h3><div class="mute">डिस्प्ले सही नहीं हो पा रहा? कारण चुनें या लिखें — HO देखेगा</div>' +
+    '<div class="tgs">' + tags.map(function (t) { return '<button class="tg' + (RMSEL.indexOf(t) >= 0 ? ' on' : '') + '" onclick="tgRm(this)">' + esc(t) + '</button>'; }).join('') + '</div>' +
+    '<textarea id="rmTxt" maxlength="200" placeholder="जैसे: Jeans 32-34 साइज़ 10 दिन से नहीं आया">' + esc(keepTxt !== null ? keepTxt : (rm ? rm.text : '')) + '</textarea>' +
+    '<div class="rmrow"><button class="btn" onclick="saveRm()">💾 टिप्पणी सेव करें</button>' + (rm ? '<button class="btn lt" style="flex:0 0 auto;width:auto" onclick="clearRm()">🗑 हटाएं</button>' : '') + '</div>' +
+    (rm ? '<div class="mute" style="margin-top:6px">✔ सेव — ' + esc(rm.date) + (u.n ? '' : ' · फोटो फिर भी लेनी है (बिना फोटो डिपार्टमेंट पूरा नहीं गिना जाएगा)') + '</div>' : '');
+  box.innerHTML = h; box.classList.remove('hide');
+}
+function tgRm(b) { var t = b.textContent, i = RMSEL.indexOf(t); if (i >= 0) RMSEL.splice(i, 1); else RMSEL.push(t); b.classList.toggle('on', i < 0); }
+function saveRm(clear) {
+  var u = CUR; if (!u) return;
+  var tags = clear ? [] : RMSEL.slice(), text = clear ? '' : $('#rmTxt').value.trim();
+  if (!clear && !tags.length && !text) return toast('कारण चुनें या लिखें', 'bad');
+  busy(clear ? 'हटा रहे हैं...' : 'सेव हो रही है...');
+  call('saveRemark', SESS.token, u.key, tags, text, SESS.staff).then(function (r) {
+    busy(); u.rm = r.rm; store('home', HOME, true); RMKEY = null;
+    toast(clear ? 'टिप्पणी हटा दी ✔' : (u.n ? 'टिप्पणी सेव ✔' : 'टिप्पणी सेव ✔ — फोटो फिर भी लेनी है'), 'good');
+    afterChange(); showUnit();
+  }).catch(function (e) { busy(); toast(isNet(e) ? 'नेट नहीं है — बाद में सेव करें' : errMsg(e), 'bad'); });
+}
+function clearRm() { if (confirm('टिप्पणी हटाएं?')) saveRm(true); }
+function seenReply(rm) { var s = store('seenReply') || {}; if (!s[rm.id + rm.replyAt]) { s[rm.id + rm.replyAt] = 1; store('seenReply', s, true); } }
+/* 🔔 HO notifications: photos OK / FIX / REJECT / deleted by HO this week. Seen = stored on this phone. */
+function nKey(n) { return n.id + '|' + n.status + '|' + n.at; }
+function noteHtml() {
+  var seen = store('seenNote') || {}, l = (HOME.notes || []).filter(function (n) { return !seen[nKey(n)]; });
+  if (!l.length) return '';
+  var bad = l.filter(function (n) { return n.status !== 'OK'; }), okN = l.length - bad.length;
+  var name = function (k) { var u = HOME.units.filter(function (x) { return x.key === k; })[0]; return u ? lbl(u) : String(k).split('|').filter(Boolean).pop(); };
+  var h = '';
+  if (bad.length) h += '<div class="nbox"><div class="nh">🔔 <span>HO की सूचना (' + bad.length + ')</span><button onclick="seenNotes(0)">पढ़ लिया ✓</button></div>' +
+    bad.slice(0, 12).map(function (n) {
+      var t = (n.old ? '<span style="background:#e5e7eb;border-radius:6px;padding:1px 6px;font-size:12px">🕘 पिछला हफ्ता</span> ' : '') +
+        (n.del ? '<span class="r">🗑 HO ने फोटो हटा दी</span>' : n.status === 'FIX' ? '<span class="a">⚠ सुधार करें</span>' : '<span class="r">✕ फोटो REJECT</span>');
+      var mk = n.mark ? '<img class="mki" src="' + thumb(n.mark) + '" data-id="' + esc(n.mark) + '" onerror="imgFb(this)" onclick="event.stopPropagation();markIv(\'' + esc(n.mark) + '\',\'' + encodeURIComponent(name(n.key)) + '\',\'' + encodeURIComponent(n.reason || '') + '\')" alt="">' : '';
+      return '<div class="nt" onclick="seenNotes(\'' + encodeURIComponent(nKey(n)) + '\');pickUnit(\'' + encodeURIComponent(n.key) + '\')">' + mk + t + ' — <b>' + esc(name(n.key)) + '</b><br>कारण: ' + esc(n.reason || '-') +
+        (n.remark ? ' — ' + esc(n.remark) : '') + (n.mark ? '<div style="color:#b91c1c;font-weight:700">✏ फोटो पर HO ने निशान लगाया है — फोटो पर टैप करें</div>' : '') +
+        '<div class="mute" style="clear:both">' + esc(n.at) + (n.old ? ' · इस हफ्ते सही फोटो डालें' : ' · दोबारा फोटो लें') + ' · यहाँ दबाएं</div></div>';
+    }).join('') + (bad.length > 12 ? '<div class="mute">+ ' + (bad.length - 12) + ' और</div>' : '') + '</div>';
+  if (okN) h += '<div class="nok">✔ <span>HO ने आपकी <b>' + okN + '</b> फोटो OK की 👍</span><button onclick="seenNotes(1)">✕</button></div>';
+  return h;
+}
+/* k = one key, 0 = all FIX/REJECT/DELETE, 1 = all OK */
+function seenNotes(k) {
+  var seen = store('seenNote') || {};
+  (HOME.notes || []).forEach(function (n) {
+    if (typeof k === 'string' ? nKey(n) === decodeURIComponent(k) : (k === 1 ? n.status === 'OK' : n.status !== 'OK')) seen[nKey(n)] = 1;
   });
-  $('bExt').addEventListener('click', function(){ if (cur) window.open(APPS[cur].url, '_blank'); });
-  window.addEventListener('popstate', function(){ if ($('viewer').style.display === 'flex') closeApp(true); });
+  var keep = {}; (HOME.notes || []).forEach(function (n) { if (seen[nKey(n)]) keep[nKey(n)] = 1; });   // forget old weeks
+  store('seenNote', keep, true); renderAward();
+}
+function hideAward(k) { var seen = store('seenAward') || {}; seen[decodeURIComponent(k)] = 1; store('seenAward', seen, true); renderAward(); }
+function pickUnit(k) {
+  k = decodeURIComponent(k);
+  var u = HOME.units.filter(function (x) { return x.key === k; })[0]; if (!u) return;
+  $('#sSeg').value = u.seg; fillDiv(); $('#sDiv').value = u.div; fillSect(); $('#sSect').value = u.sect; fillDep();
+  if (u.depart) { $('#sDep').value = u.depart; CUR = u; showUnit(); }
+  $('#pick').scrollIntoView({behavior: 'smooth', block: 'start'});
+  warmGps();
+}
+/* after a photo: jump to next pending department in the same section, else same division */
+function nextAfter(u) {
+  var same = sortU(inSect()).filter(function (x) { return x !== u && needs(x); });
+  if (same.length && same[0].depart) { $('#sDep').value = same[0].depart; CUR = same[0]; showUnit(); return 'dep'; }
+  var div = sortU(inDiv()).filter(function (x) { return x.sect !== u.sect && needs(x); });
+  if (div.length) { $('#sSect').value = div[0].sect; fillDep(); return 'sect'; }
+  $('#sSect').value = ''; fillDep(); return '';
+}
 
-  // store-front photo (storefront.jpg repo me daalo to drawing ki jagah wahi dikhegi)
-  var im = new Image();
-  im.onload = function(){ var h = $('hero'), s = h.querySelector('svg'); im.alt = ''; h.insertBefore(im, s); s.style.display = 'none'; };
-  im.src = 'storefront.jpg';
-
-  // install
-  var dp = null, box = $('inst');
-  var ua = navigator.userAgent, standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault(); dp = e;
-    if (standalone) return;
-    box.style.display = 'block'; box.innerHTML = '📲 इसे फोन में <b>ऐप</b> की तरह लगाएँ<br><button id="bIns">INSTALL KARO</button>';
-    $('bIns').addEventListener('click', function(){ dp.prompt(); dp.userChoice.then(function(){ box.style.display = 'none'; dp = null; }); });
+function goNext() {
+  if (!CUR) return;
+  var r = nextAfter(CUR);
+  toast(r ? '➡ ' + lbl(CUR) : 'इस डिवीज़न की सब हो गईं ✔ — अगला डिवीज़न चुनें', r ? '' : 'good');
+  refreshPick(); $('#pick').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+/* ---------- today's photos (server + still on phone) with ✕ delete ---------- */
+function thumbsOf(u) {
+  var a = (u.ph || []).map(function (p) { return {id: p.id, src: THUMBS[p.id] || '', fileId: p.fileId, time: p.time, undo: p.undo, key: u.key, label: lbl(u)}; });
+  Q.filter(function (q) { return q.key === u.key; }).forEach(function (q) {
+    var d = new Date(q.capturedAt);
+    a.push({cid: q.clientId, src: q.thumb || '', time: ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2), undo: true, key: u.key, label: lbl(u), queued: true});
   });
-  if (/iPhone|iPad|iPod/.test(ua) && !standalone) {
-    box.style.display = 'block'; box.innerHTML = '📲 iPhone में: नीचे <b>Share ⬆</b> दबाएँ → <b>Add to Home Screen</b>';
+  return a;
+}
+function thumbHtml(p) {
+  var img = p.src ? '<img src="' + p.src + '" alt="">' : (p.fileId ? '<img src="' + thumb(p.fileId).replace('w600', 'w200') + '" data-id="' + esc(p.fileId) + '" onerror="imgFb(this)" alt="">' : '<img alt="">');
+  var del = p.undo ? '<button onclick="askDel(\'' + (p.queued ? 'q:' + p.cid : p.id) + '\',\'' + encodeURIComponent(p.label + ' · ' + p.time) + '\')">✕</button>' : '';
+  return '<div class="th">' + img + (p.queued ? '<i>⏫ ' + esc(p.time) + '</i>' : '<i>' + esc(p.time) + '</i>') + del + '<span>' + esc(p.label) + '</span></div>';
+}
+function renderToday() {
+  if (!HOME) return;
+  var all = [];
+  HOME.units.forEach(function (u) { all = all.concat(thumbsOf(u)); });
+  all.sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); });
+  $('#today').classList.toggle('hide', !all.length);
+  $('#todayT').textContent = '📷 आज की फोटो (' + all.length + ')';
+  $('#todayS').innerHTML = all.slice(0, 40).map(thumbHtml).join('');
+}
+function askDel(id, label) {
+  if (!confirm('यह फोटो हटाएं?\n' + decodeURIComponent(label))) return;
+  if (id.indexOf('q:') === 0) {
+    var cid = id.slice(2);
+    if (CURUP === cid) { toast('यह फोटो अभी जा रही है — 10 सेकंड बाद हटाएं', 'bad'); return; }
+    qDel(cid).then(qLoad).then(function () { toast('फोटो हटा दी ✔', 'good'); afterChange(); });
+    return;
   }
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+  busy('हटा रहे हैं...');
+  call('deletePhoto', SESS.token, id).then(function (r) {
+    busy();
+    HOME.units.forEach(function (u) {
+      if (u.key !== r.key) return;
+      u.ph = (u.ph || []).filter(function (p) { return p.id !== id; }); u.n = r.n; u.status = r.status;
+    });
+    delete THUMBS[id]; saveThumbs(); store('home', HOME, true);
+    toast('फोटो हटा दी ✔', 'good'); afterChange();
+  }).catch(function (e) { busy(); toast(isNet(e) ? 'नेट नहीं है — बाद में हटाएं' : errMsg(e), 'bad'); });
+}
+function afterChange() { renderTop(); refreshPick(); renderUp(); renderToday(); if (SHOW_LIST) renderList(); }
+
+function doSearch() {
+  var q = $('#q').value.trim().toUpperCase(), box = $('#qres');
+  if (q.length < 2 || !HOME) { box.innerHTML = ''; return; }
+  var words = q.split(/\s+/);
+  var hit = sortU(HOME.units.filter(function (u) { var p = path(u).toUpperCase(); return words.every(function (w) { return p.indexOf(w) >= 0; }); })).slice(0, 8);
+  box.innerHTML = hit.length ? '<div class="sres">' + hit.map(function (u) {
+    var s = stat(u), ch = CHIP[s] || CHIP[''];
+    return '<div onclick="pickFromSearch(\'' + encodeURIComponent(u.key) + '\')"><span class="n"><b>' + esc(lbl(u)) + '</b><small>' + esc([u.seg, u.div, u.sect].join(' › ')) + '</small></span><span class="chip ' + ch[1] + '">' + (nTot(u) ? nTot(u) + ' फोटो' : ch[0]) + '</span></div>';
+  }).join('') + '</div>' : '<div class="mute" style="padding:8px 4px">कुछ नहीं मिला</div>';
+}
+function pickFromSearch(k) { $('#q').value = ''; $('#qres').innerHTML = ''; pickUnit(k); }
+
+/* ---------- list (optional) ---------- */
+function renderList() {
+  var list = sortU(HOME.units.filter(needs));
+  if (!list.length) { $('#hList').innerHTML = '<div class="empty">🎉 इस साइकिल की सब फोटो हो गईं!</div>'; return; }
+  var html = '', g = '';
+  list.forEach(function (x) {
+    var gk = x.seg + ' › ' + x.div + ' › ' + x.sect;
+    if (gk !== g) { g = gk; html += '<div class="grp">' + esc(gk) + '</div>'; }
+    var s = stat(x), ch = CHIP[s] || CHIP[''];
+    html += '<div class="it" onclick="pickUnit(\'' + encodeURIComponent(x.key) + '\')"><div class="n"><b>' + esc(lbl(x)) + '</b></div><span class="chip ' + ch[1] + '">' + ch[0] + '</span></div>';
+  });
+  $('#hList').innerHTML = html;
+}
+
+/* ---------- camera: click -> stamp -> save on phone -> background upload ---------- */
+function loadImg(f) {
+  var viaImg = function () {
+    return new Promise(function (res, rej) { var u = URL.createObjectURL(f), i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { rej(new Error('photo नहीं खुली')); }; i.src = u; });
+  };
+  if (window.createImageBitmap) return createImageBitmap(f, {imageOrientation: 'from-image'}).catch(viaImg);
+  return viaImg();
+}
+/* quality: mean brightness + variance of Laplacian on a 160px grey copy (before the stamp bar) */
+function quality(im) {
+  try {
+    var IW = im.width || im.videoWidth, IH = im.height || im.videoHeight;
+    var w = 160, h = Math.max(40, Math.round(160 * IH / IW));
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+    var d = x.getImageData(0, 0, w, h).data, g = new Float32Array(w * h), sum = 0, i;
+    for (i = 0; i < w * h; i++) { g[i] = d[i * 4] * 0.299 + d[i * 4 + 1] * 0.587 + d[i * 4 + 2] * 0.114; sum += g[i]; }
+    var mean = sum / (w * h), n = 0, m = 0, m2 = 0;
+    for (var yy = 1; yy < h - 1; yy++) for (var xx = 1; xx < w - 1; xx++) {
+      var k = yy * w + xx, l = g[k - 1] + g[k + 1] + g[k - w] + g[k + w] - 4 * g[k];
+      n++; var dl = l - m; m += dl / n; m2 += dl * (l - m);
+    }
+    var v = n ? m2 / n : 999;
+    return {dark: mean < DARK_MIN, blur: v < BLUR_MIN, mean: Math.round(mean), sharp: Math.round(v)};
+  } catch (e) { return {dark: false, blur: false}; }
+}
+function qText(q) { return q.dark && q.blur ? 'फोटो अंधेरी और धुंधली लग रही है' : q.dark ? 'फोटो बहुत अंधेरी है — लाइट में लें' : 'फोटो धुंधली लग रही है — फ़ोन स्थिर रखें'; }
+function smallThumb(c) { var t = document.createElement('canvas'), w = 168, h = Math.round(168 * c.height / c.width); t.width = w; t.height = h; t.getContext('2d').drawImage(c, 0, 0, w, h); return t.toDataURL('image/jpeg', 0.6); }
+function stamp(f, u, when) { return loadImg(f).then(function (im) { return stampImg(im, u, when); }); }
+function stampImg(im, u, when) {
+  return Promise.resolve().then(function () {
+    var q = quality(im);
+    var IW = im.width || im.videoWidth, IH = im.height || im.videoHeight;
+    var mx = Math.min((HOME.cfg && HOME.cfg.maxPx) || 1024, 1024), k = Math.min(1, mx / Math.max(IW, IH));
+    var W = Math.round(IW * k), H = Math.round(IH * k);
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d'); x.drawImage(im, 0, 0, W, H);
+    var s = Math.min(W, H) / 768, pad = 12 * s, gap = 8 * s, n = new Date(when);
+    var l1 = '📅 ' + ('0' + n.getDate()).slice(-2) + ' ' + MON[n.getMonth()] + ' ' + n.getFullYear() + '  ' + ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2);
+    var l2 = '🏪 ' + HOME.store + ' (' + HOME.code + ') · ' + SESS.staff;
+    var l3 = '📂 ' + path(u);
+    var fit = function (t, sz, bold) { var z = Math.round(sz * s); do { x.font = (bold ? 'bold ' : '') + z + 'px sans-serif'; z--; } while (x.measureText(t).width > W - pad * 2 && z > 9); return z + 1; };
+    var f1 = fit(l1, 28, true), f23 = Math.min(fit(l2, 20), fit(l3, 20));
+    x.fillStyle = 'rgba(0,0,0,.62)'; x.fillRect(0, 0, W, pad * 2 + f1 + f23 * 2 + gap * 2);
+    x.fillStyle = '#fff'; x.textBaseline = 'top';
+    x.font = 'bold ' + f1 + 'px sans-serif'; x.fillText(l1, pad, pad);
+    x.font = f23 + 'px sans-serif'; x.fillText(l2, pad, pad + f1 + gap); x.fillText(l3, pad, pad + f1 + gap * 2 + f23);
+    return {data: c.toDataURL('image/jpeg', 0.62), thumb: smallThumb(c), q: q};
+  });
+}
+/* save one stamped photo to the phone queue, then upload in background */
+function keep(u, when, out, pos) {
+  var it = {clientId: uid(), key: u.key, data: out.data, thumb: out.thumb, capturedAt: when, lat: pos ? pos.lat : null, lng: pos ? pos.lng : null, acc: pos ? pos.acc : null,
+    staff: SESS.staff, code: SESS.code, depart: u.depart, sect: u.sect};
+  return qAdd(it).then(function () { Q.push(it); afterChange(); pump(); warmGps(); return it; });
+}
+function curPos() { return LAST_POS && Date.now() - LAST_POS.t < 5 * 60000 ? LAST_POS : null; }
+function full(u) { return nTot(u) >= ((HOME.cfg && HOME.cfg.maxPhotos) || 10); }
+
+/* ---- 📸 button: in-app live camera if the phone + Google frame allow it, else the phone's camera app ---- */
+function shoot() {
+  if (!CUR) return;
+  if (full(CUR)) { toast('इस डिपार्टमेंट की फोटो पूरी हो गईं', 'bad'); return; }
+  warmGps();
+  if (store('nolive') || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return $('#cam').click();
+  navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1280}, height: {ideal: 960}}, audio: false})
+    .then(openLive)
+    .catch(function () { store('nolive', 1, true); $('#cam').click(); });
+}
+function openLive(st) {
+  LIVE = st; BAD = null;
+  var v = $('#lv'); v.srcObject = st; if (v.play) v.play();
+  $('#live').classList.remove('hide'); $('#lvW').classList.add('hide');
+  liveTitle();
+}
+function liveTitle() {
+  if (!CUR) return closeLive();
+  $('#lvT').textContent = lbl(CUR);
+  var ii = idealsOf(CUR)[0];
+  $('#lvIw').classList.toggle('hide', !ii); $('#lvIw').classList.remove('big');
+  if (ii) { var li = $('#lvI'); li.removeAttribute('data-fb'); li.dataset.id = ii.fileId; li.onerror = function () { imgFb(li); }; li.src = thumb(ii.fileId).replace('w600', 'w800'); }
+  $('#lvP').textContent = [CUR.seg, CUR.div, CUR.sect].join(' › ');
+  $('#lvC').textContent = '📷 ' + nTot(CUR) + ' फोटो' + (full(CUR) ? ' — पूरी हो गईं, अगला ➡ दबाएं' : '');
+}
+function closeLive() {
+  if (LIVE) LIVE.getTracks().forEach(function (t) { t.stop(); });
+  LIVE = null; BAD = null; $('#live').classList.add('hide'); $('#lv').srcObject = null;
+}
+function liveShot() {
+  var v = $('#lv'), u = CUR;
+  if (!u || !v.videoWidth) return;
+  if (full(u)) { toast('इस डिपार्टमेंट की फोटो पूरी हो गईं', 'bad'); return; }
+  var fl = $('#flash'); fl.style.opacity = 0.8; setTimeout(function () { fl.style.opacity = 0; }, 120);
+  var c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
+  var when = Date.now(), pos = curPos();
+  stampImg(c, u, when).then(function (out) {
+    if (out.q.dark || out.q.blur) { BAD = {u: u, when: when, out: out, pos: pos}; $('#lvWt').textContent = qText(out.q); $('#lvW').classList.remove('hide'); return; }
+    $('#lvW').classList.add('hide'); BAD = null;
+    return keep(u, when, out, pos).then(liveTitle);
+  });
+}
+
+$('#cam').addEventListener('change', function (e) {
+  var f = e.target.files && e.target.files[0], u = CUR;
+  e.target.value = '';
+  if (!f || !u) return;
+  if (full(u)) { toast('इस डिपार्टमेंट की फोटो पूरी हो गईं', 'bad'); return; }
+  var lm = (HOME.cfg && HOME.cfg.liveMin) || 0;
+  if (lm > 0 && f.lastModified && Date.now() - f.lastModified > lm * 60000) { toast('गैलरी / पुरानी फोटो नहीं चलेगी — अभी कैमरा से लें', 'bad'); return; }
+  var when = Date.now(), pos = curPos();
+  busy('सेव हो रही है...');
+  stamp(f, u, when).then(function (out) {
+    busy();
+    if ((out.q.dark || out.q.blur) && !confirm('⚠ ' + qText(out.q) + '\n\nOK = फिर भी सेव करें\nCancel = दोबारा फोटो लें')) return;
+    return keep(u, when, out, pos).then(function () { toast('✔ फोटो ' + nTot(u) + ' सेव — और लो या ➡ अगला डिपार्टमेंट', 'good'); });
+  }).catch(function (err) { busy(); toast('फोटो नहीं बनी: ' + errMsg(err), 'bad'); });
+});
+
+/* ---------- wire up ---------- */
+$('#lBtn').addEventListener('click', doLogin);
+$('#lPw').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
+$('#hOut').addEventListener('click', function () {
+  if (Q.length && !confirm(Q.length + ' फोटो अभी सेव हो रही हैं। फिर भी लॉगआउट करें?')) return;
+  if (!Q.length && !confirm('लॉगआउट करें?')) return;
+  logout();
+});
+$('#hRef').addEventListener('click', function () { pump(); loadHome(); });
+$('#sSeg').addEventListener('change', function () { fillDiv(); });
+$('#sDiv').addEventListener('change', function () { fillSect(); });
+$('#sSect').addEventListener('change', function () { fillDep(); warmGps(); });
+$('#sDep').addEventListener('change', function () { CUR = inSect().filter(function (u) { return u.depart === $('#sDep').value; })[0] || null; showUnit(); warmGps(); });
+$('#shoot').addEventListener('click', shoot);
+$('#q').addEventListener('input', doSearch);
+$('#lvS').addEventListener('click', liveShot);
+$('#lvX').addEventListener('click', closeLive);
+$('#lvN').addEventListener('click', function () {
+  if (CUR) { nextAfter(CUR); refreshPick(); }
+  if (!CUR) { closeLive(); toast('इस डिवीज़न की सब हो गईं ✔ — अगला चुनें', 'good'); } else liveTitle();
+});
+$('#lvWs').addEventListener('click', function () { if (!BAD) return; var b = BAD; BAD = null; $('#lvW').classList.add('hide'); keep(b.u, b.when, b.out, b.pos).then(liveTitle); });
+$('#listBtn').addEventListener('click', function () { SHOW_LIST = !SHOW_LIST; $('#hList').classList.toggle('hide', !SHOW_LIST); if (SHOW_LIST) renderList(); renderTop(); });
+window.addEventListener('online', function () { renderUp(); pump(); });
+window.addEventListener('offline', function () { renderUp(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden && LIVE) closeLive(); });
+window.addEventListener('beforeunload', function (e) { if (Q.length) { e.preventDefault(); e.returnValue = ''; } });
+setInterval(function () { if (Q.length) pump(); }, 30000);
+
+(function start() {
+  if (!(SESS && SESS.token)) return initLogin();
+  var c = store('home');
+  if (c && c.code === SESS.code) { HOME = c; enterHome(); qLoad().then(function () { renderUp(); refreshPick(); pump(); }); loadHome(true); }
+  else qLoad().then(function () { return loadHome(); }).then(pump);
 })();
 </script>
 </body>

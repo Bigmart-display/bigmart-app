@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIG MART – Connection Test</title>
+<script src="config.js"></script>
+<script src="gas-shim.js"></script>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#F4F5F7;color:#1A1A1A;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.c{background:#fff;border-radius:16px;padding:28px;max-width:440px;width:90%;box-shadow:0 6px 18px rgba(0,0,0,.08);text-align:center}
+h1{font-size:20px;margin:0 0 12px;color:#C8102E}#r{font-size:18px;font-weight:700;margin:16px 0}
+.ok{color:#157F3B}.no{color:#C8102E}a{display:inline-block;margin:6px;padding:12px 18px;border-radius:10px;background:#C8102E;color:#fff;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="c">
+  <h1>BIG MART DISPLAY – CONNECTION TEST</h1>
+  <div id="r">Check ho raha hai…</div>
+  <div id="d" style="font-size:13px;color:#5B6270;word-break:break-all"></div>
+  <div style="margin-top:14px"><a href="index.html">STORE APP</a><a href="admin.html">ADMIN</a></div>
+</div>
+<script>
+document.getElementById('d').textContent = 'API: ' + (window.BM_API || '-');
+BM_PING().then(function (x) {
+  var r = document.getElementById('r'); r.className = 'ok'; r.textContent = '✔ JUD GAYA – Google se connection theek hai (' + x.time + ')';
+}).catch(function (e) {
+  var r = document.getElementById('r'); r.className = 'no'; r.textContent = '✕ NAHI JUDA: ' + e.message;
+});
+</script>
+</body>
+</html>

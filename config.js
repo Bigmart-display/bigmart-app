@@ -1,9 +1,4 @@
-// ===== BIG MART APP — SIRF YAHI FILE BADLNI HE =====
-// Apps Script ka "Web app URL" (Deploy -> Manage deployments -> Web app URL), .../exec tak
-window.CFG = {
-  CHECKLIST_URL: 'https://script.google.com/macros/s/AKfycbwOEUIPN5NWuvRR1IutNMq5nZn_WOfBylRg2270iV4MC0kJwp6LR0nUDi-35O6hBXFzMA/exec',
-  DISPLAY_URL: '',   // <- Display Photo app ka .../exec URL yahan paste karo (quotes ke andar)
-  // Admin links: neeche khali chhodo to apne aap  URL + ?page=admin  ban jayega
-  CHECKLIST_ADMIN_URL: '',
-  DISPLAY_ADMIN_URL: ''
-};
+/* ===== BIG MART DISPLAY CHECK – SETTING (sirf ek baar badalna hai) =====
+   Neeche ' ' ke beech apna Apps Script ka /exec link paste karo
+   (Apps Script › Deploy › Manage deployments › Web app URL)               */
+window.BM_API = 'PASTE_EXEC_URL_HERE';

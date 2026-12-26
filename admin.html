@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="config.js"></script>
+<script src="gas-shim.js"></script>
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BM Display">
+<title>BIG MART DISPLAY ADMIN</title>
+
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#111827;--mute:#6b7280;--line:#e5e7eb;--g:#16a34a;--r:#dc2626;--b:#2563eb;--a:#d97706;--dark:#111827}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:20;background:var(--dark);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header b{font-size:16px;letter-spacing:.3px}
+header select,header button{background:#1f2937;color:#fff;border:1px solid #374151;border-radius:8px;padding:7px 10px;font-size:13px}
+.sp{flex:1}
+nav{display:flex;gap:4px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:52px;z-index:19}
+nav button{border:0;background:none;padding:9px 14px;border-radius:8px;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--dark);color:#fff}
+main{padding:16px;max-width:1500px;margin:0 auto}
+.card{background:var(--card);border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+h3{margin:0 0 10px;font-size:14px;letter-spacing:.4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.kpi small{color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.4px}.kpi div{font-size:26px;font-weight:800;margin-top:4px}.kpi span{font-size:12px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f9fafb;text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.3px;color:#374151;position:sticky;top:0}
+td{padding:7px 8px;border-bottom:1px solid #f1f2f4;vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover{background:#f9fafb}
+.scroll{overflow:auto;max-height:560px}
+.pb{height:8px;background:#e5e7eb;border-radius:6px;overflow:hidden;min-width:70px}.pb i{display:block;height:100%}
+.hm{text-align:center;font-weight:700;font-size:12px;color:#111;border-radius:4px;padding:6px 2px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;white-space:nowrap}
+.c-gray{background:#f3f4f6;color:#4b5563}.c-blue{background:#dbeafe;color:#1d4ed8}.c-green{background:#dcfce7;color:#15803d}.c-red{background:#fee2e2;color:#b91c1c}.c-amber{background:#fef3c7;color:#b45309}
+.btn{border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:13px;background:#e5e7eb;color:var(--ink)}
+.btn.g{background:var(--g);color:#fff}.btn.r{background:var(--r);color:#fff}.btn.a{background:var(--a);color:#fff}.btn.b{background:var(--b);color:#fff}.btn.d{background:var(--dark);color:#fff}
+input,select,textarea{padding:8px;border:1px solid #d1d5db;border-radius:8px;font-size:13px;background:#fff;font-family:inherit}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ph{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08);cursor:pointer}
+.ph img{width:100%;height:200px;object-fit:cover;display:block;background:#e5e7eb}
+.ph{position:relative}.ph.sel{outline:4px solid #2563eb;outline-offset:-4px}.ph .ck{position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.95);border:2px solid #9ca3af;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:18px}.ph.sel .ck{background:#2563eb;border-color:#2563eb}
+.selbar{position:sticky;top:0;z-index:4;background:#111827;color:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.selbar b{font-size:15px}.selbar select,.selbar input{max-width:260px}
+#mk{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:300;display:flex;flex-direction:column}
+#mk .mkt{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;align-items:center;color:#fff}#mk .mkt b{font-size:15px;margin-right:6px}
+#mk .mkt .btn.on{outline:3px solid #fff}#mk .dot{width:28px;height:28px;border-radius:50%;border:3px solid #fff;cursor:pointer}#mk .dot.on{box-shadow:0 0 0 3px #60a5fa}
+#mk .mkw{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px}
+#mkC{max-width:100%;max-height:100%;touch-action:none;cursor:crosshair;background:#222;border-radius:6px}
+.mkinfo{margin-top:10px}.mkok{display:flex;gap:8px;align-items:center;background:#fef2f2;border:2px solid #fca5a5;border-radius:10px;padding:6px;font-size:12px;font-weight:700}.mkok img{width:90px!important;height:90px!important;min-height:0!important;flex:0 0 90px;object-fit:cover;border-radius:6px;cursor:pointer;background:none!important}.mkok span{flex:1}
+#fv{position:fixed;inset:0;background:#000;z-index:400;display:flex;flex-direction:column;color:#fff}
+#fv .fvt{display:flex;gap:8px;align-items:center;padding:8px 12px;font-size:14px}#fv .fvt span{flex:1;font-weight:700}
+#fv .fvw{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;position:relative}
+#fv .fvw img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}#fv .fvw.big{display:block}#fv .fvw.big img{max-width:none;max-height:none;cursor:zoom-out}
+#fv .fvn{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:0;font-size:34px;width:56px;height:80px;border-radius:10px;cursor:pointer}#fv .fvn:hover{background:rgba(255,255,255,.3)}
+.ph img{cursor:pointer}
+.cf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cf select,.cf input{max-width:220px}
+.cchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cchips button{border:1px solid #d1d5db;background:#fff;border-radius:20px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer}.cchips button.on{background:#111827;color:#fff;border-color:#111827}
+.crow{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.crow .ch{display:flex;gap:8px;align-items:center;margin-bottom:8px}.crow .ch b{flex:1;font-size:14px}
+.crow .cmp h4{font-size:12px;padding:5px 10px}.crow .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.crow .g .ph img{width:100%;height:150px;object-fit:cover}.crow .g .ph .noimg{height:150px}.crow .g .ph .m{font-size:11px;padding:5px}
+.crow .none{background:#f9fafb;border:2px dashed #e5e7eb;border-radius:8px;padding:30px 8px;text-align:center;color:#9ca3af;font-weight:700;font-size:13px}
+.cst{font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px}.cst.ok{background:#dcfce7;color:#166534}.cst.miss{background:#fef3c7;color:#92400e}.cst.nw{background:#dbeafe;color:#1e40af}.cst.no{background:#fee2e2;color:#991b1b}
+.ph .m{padding:8px;font-size:12px}.ph .m b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.noimg{height:200px;display:flex;align-items:center;justify-content:center;background:#f3f4f6;color:var(--mute);font-weight:700;font-size:12px}
+.rv{display:grid;grid-template-columns:1fr 340px;gap:14px}@media(max-width:900px){.rv{grid-template-columns:1fr}}
+.rv img{width:100%;max-height:72vh;object-fit:contain;background:#111;border-radius:10px;display:block}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ba p{margin:4px 0;font-weight:700;font-size:12px}
+.pw{margin-top:10px;background:#f3f4f6;border-radius:10px;padding:8px}.pw b{font-size:12px}.pw .tt{display:flex;gap:6px;overflow-x:auto;margin-top:6px}.pw .tt img{width:84px;height:84px;object-fit:cover;border-radius:6px;cursor:pointer;flex:0 0 84px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmp h4{margin:0 0 6px;font-size:13px;padding:6px 10px;border-radius:8px}.cmp .o h4{background:#e5e7eb}.cmp .n h4{background:#dcfce7}
+.cmp .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.cmp .g .ph img{width:100%;height:180px;object-fit:cover;cursor:pointer}.cmp .g .ph .noimg{height:180px}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}}
+.meta{font-size:13px;line-height:1.7}.meta b{display:inline-block;min-width:80px;color:var(--mute);font-weight:600}
+.bars .r{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px}.bars .r span:first-child{width:190px;flex:0 0 190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bars .r .pb{flex:1;height:14px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto}
+#modal .box{background:#fff;border-radius:14px;max-width:1100px;width:100%;padding:16px}
+#busy{position:fixed;inset:0;background:rgba(255,255,255,.6);z-index:60;display:flex;align-items:center;justify-content:center}
+.spin{width:40px;height:40px;border:4px solid #d1d5db;border-top-color:var(--dark);border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+#toast{position:fixed;right:16px;bottom:16px;z-index:70;background:var(--dark);color:#fff;padding:12px 16px;border-radius:10px;max-width:420px}
+#toast.bad{background:var(--r)}
+#login{max-width:340px;margin:12vh auto;background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+#login input{width:100%;padding:12px;font-size:16px;margin:10px 0}
+.mute{color:var(--mute)}.right{text-align:right}.c{text-align:center}
+.legend{display:flex;gap:10px;font-size:11px;color:var(--mute);margin-top:8px;flex-wrap:wrap}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:3px}
+#lbg{position:fixed;inset:0;z-index:-1;background:#1f2933 center top/cover no-repeat;opacity:0;transition:opacity .6s}
+#lbg.on{opacity:1}
+body.bgon{background:transparent}
+#lbg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(15,23,42,.30),rgba(15,23,42,.70))}
+body.bgon #login{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.idt{height:120px;overflow:hidden;border-radius:8px;cursor:zoom-in}.idt img{width:100%;height:120px;object-fit:cover;display:block;background:#e5e7eb}
+.rmk{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:13px}
+.xl{background:#15803d;color:#fff}
+.who{font-size:12px;opacity:.8;margin-left:6px}
+.swipe-hint{display:none}
+@media(max-width:900px){.swipe-hint{display:block;text-align:center;color:var(--mute);font-size:12px;margin-top:6px}.rv img{max-height:55vh}}
+.stk td{padding:6px 8px}
+</style>
+</head>
+<body>
+
+<div id="lbg"></div>
+<div id="login" class="hide">
+  <h2 style="margin:0">BIG MART DISPLAY CHECK</h2>
+  <div class="mute">ADMIN / AREA MANAGER LOGIN</div>
+  <select id="who" style="width:100%;padding:12px;font-size:16px;margin-top:10px"><option value="">ADMIN / HO</option></select>
+  <input type="password" id="pin" placeholder="PIN">
+  <button class="btn d" style="width:100%;padding:12px" id="pinBtn">LOGIN</button>
+  <div id="pinErr" style="color:var(--r);margin-top:8px"></div>
+</div>
+
+<div id="app" class="hide">
+  <header>
+    <b>📸 BIG MART DISPLAY CHECK</b><span class="who" id="meName"></span><span class="sp"></span>
+    <button id="xlBtn" class="xl">⬇ EXCEL</button>
+    <select id="cySel"></select>
+    <button id="reload">↻ REFRESH</button>
+    <button id="sheetBtn">📄 SHEET</button>
+    <button id="outBtn">LOGOUT</button>
+  </header>
+  <nav id="nav">
+    <button data-t="dash" class="on">DASHBOARD</button>
+    <button data-t="review">REVIEW <span id="rvCnt"></span></button>
+    <button data-t="gallery">GALLERY</button>
+    <button data-t="stores">STORES</button>
+    <button data-t="cmp">🕘 OLD vs NEW</button>
+    <button data-t="ideal">✅ IDEAL</button>
+    <button data-t="settings">SETTINGS</button>
+  </nav>
+  <main>
+    <section id="t-dash"></section>
+    <section id="t-review" class="hide"></section>
+    <section id="t-gallery" class="hide"></section>
+    <section id="t-stores" class="hide"></section>
+    <section id="t-cmp" class="hide"></section>
+    <section id="t-ideal" class="hide"></section>
+    <section id="t-settings" class="hide"></section>
+  </main>
+</div>
+
+<div id="modal" class="hide"><div class="box" id="mBox"></div></div>
+<div id="busy" class="hide"><div class="spin"></div></div>
+<div id="toast" class="hide"></div>
+
+<script>
+/* ===== BIG MART DISPLAY CHECK - ADMIN v2.7 (WEEKLY cycle + OLD|NEW compare, store remarks + reply, ideal display, Excel + photo links, bulk OK, AM login, staff board, stock list) ===== */
+var $ = function (s) { return document.querySelector(s); };
+var LS = {
+  get: function (k) { try { return JSON.parse(localStorage.getItem('bmda_' + k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem('bmda_' + k, JSON.stringify(v)); } catch (e) {} },
+  del: function (k) { try { localStorage.removeItem('bmda_' + k); } catch (e) {} }
+};
+function call(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (res, rej) { var r = google.script.run.withSuccessHandler(res).withFailureHandler(rej); r[fn].apply(r, args); });
+}
+var TK = LS.get('tk'), D = null, S = {}, TAB = 'dash', RQ = [], RI = 0, SET = null, GF = {store: '', seg: '', div: '', status: '', q: ''};
+var STC = {'': ['NOT DONE', 'c-gray'], 'REVIEW PENDING': ['REVIEW', 'c-blue'], 'OK': ['OK', 'c-green'], 'FIX': ['FIX', 'c-red'], 'REJECT': ['REJECT', 'c-red'], 'FIXED - REVIEW': ['FIXED-REVIEW', 'c-amber'], 'FIX - RESOLVED': ['FIX ✔ RESOLVED', 'c-gray'], 'REJECT - RESOLVED': ['REJECT ✔ RESOLVED', 'c-gray'], 'REMARK': ['📝 REMARK ONLY', 'c-amber']};
+var MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+function em(e) { var m = String((e && e.message) || e || '').replace(/^(Error|Exception|ScriptError):\s*/i, ''); var i = m.indexOf('X:'); return i >= 0 ? m.slice(i + 2) : m; }
+function busy(on) { $('#busy').classList.toggle('hide', !on); }
+function toast(t, bad) { var e = $('#toast'); e.textContent = t; e.className = bad ? 'bad' : ''; clearTimeout(e._t); e._t = setTimeout(function () { e.className = 'hide'; }, 3500); }
+function fail(e) { busy(false); if (/LOGIN_REQUIRED/.test(em(e))) return showLogin(); toast(em(e), 1); }
+function lbl(x) { return x.depart || x.sect; }
+function path(x) { return [x.seg, x.div, x.sect, x.depart].filter(Boolean).join(' › '); }
+function dl(s) { if (!s) return ''; var p = s.split('-'); return +p[2] + ' ' + MON[+p[1] - 1]; }
+function chip(st) { var c = STC[st] || STC['']; return '<span class="chip ' + c[1] + '">' + c[0] + '</span>'; }
+function col(p) { return p >= 90 ? '#16a34a' : p >= 70 ? '#84cc16' : p >= 40 ? '#f59e0b' : '#ef4444'; }
+function bg(p) { return p >= 90 ? '#bbf7d0' : p >= 70 ? '#d9f99d' : p >= 40 ? '#fde68a' : p > 0 ? '#fecaca' : '#f3f4f6'; }
+function pb(p) { return '<div class="pb"><i style="width:' + Math.min(100, p) + '%;background:' + col(p) + '"></i></div>'; }
+/* ---------- FULL VIEW: double-click a photo in a grid = full screen. Single click = review window (as before). ---------- */
+var CLK = null, FVL = [], FVI = 0;
+function tap(id) { if (CLK) clearTimeout(CLK); CLK = setTimeout(function () { CLK = null; photoM(id); }, 280); }
+function dtap(fid) {
+  if (CLK) { clearTimeout(CLK); CLK = null; }
+  var i = -1; FVL.forEach(function (x, j) { if (x.fileId === fid) i = j; });
+  if (i < 0) { var x = findSub && D ? D.subs.concat((D.prev && D.prev.subs) || []).filter(function (s) { return s.fileId === fid; })[0] : null; FVL = [x || {fileId: fid}]; i = 0; }
+  fvOpen(i);
+}
+function fvSet(l) { FVL = l.filter(function (x) { return x && x.fileId; }); }
+function fvOpen(i) {
+  var o = document.getElementById('fv');
+  if (!o) { o = document.createElement('div'); o.id = 'fv'; document.body.appendChild(o); o.addEventListener('click', function (e) { if (e.target === o || e.target.classList.contains('fvw')) fvClose(); }); }
+  FVI = (i + FVL.length) % FVL.length; o.classList.remove('hide'); fvRender();
+}
+function fvRender() {
+  var x = FVL[FVI], o = document.getElementById('fv');
+  var cap = x.store ? esc(x.store.replace('BIG MART-', '')) + ' · ' + esc(lbl(x)) + ' · ' + dl(x.date) + ' ' + esc(x.time) + (x.staff ? ' · ' + esc(x.staff) : '') : '';
+  o.innerHTML = '<div class="fvt"><span>' + cap + (x.status ? ' ' + chip(x.status) : '') + '</span><span style="flex:0 0 auto;white-space:nowrap;opacity:.7">' + (FVI + 1) + ' / ' + FVL.length + '</span>' +
+    (x.id ? '<button class="btn" onclick="fvClose();photoM(\'' + x.id + '\')">✔ REVIEW</button>' : '') +
+    '<a class="btn" target="_blank" href="https://drive.google.com/file/d/' + esc(x.fileId) + '/view">Drive ↗</a><button class="btn" onclick="fvClose()">✕ CLOSE</button></div>' +
+    '<div class="fvw"><img src="' + thumb(x.fileId, 2400) + '" data-id="' + esc(x.fileId) + '" data-w="2400" onerror="imgFb(this)" onclick="this.parentNode.classList.toggle(\'big\')" title="Click = zoom" alt=""></div>' +
+    (FVL.length > 1 ? '<button class="fvn" style="left:10px" onclick="fvGo(-1)">‹</button><button class="fvn" style="right:10px" onclick="fvGo(1)">›</button>' : '');
+}
+function fvGo(d) { FVI = (FVI + d + FVL.length) % FVL.length; fvRender(); }
+function fvClose() { var o = document.getElementById('fv'); if (o) { o.classList.add('hide'); o.innerHTML = ''; } }
+function fvOn() { var o = document.getElementById('fv'); return o && !o.classList.contains('hide'); }
+document.addEventListener('keydown', function (e) {
+  if (!fvOn()) return;
+  if (e.key === 'Escape') fvClose(); else if (e.key === 'ArrowRight') fvGo(1); else if (e.key === 'ArrowLeft') fvGo(-1); else return;
+  e.preventDefault(); e.stopImmediatePropagation();
+}, true);
+function thumb(id, w) { return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 400); }
+function imgFb(el) { if (el.dataset.fb) return; el.dataset.fb = 1; call('getPhoto', TK, el.dataset.id, el.dataset.w < 800).then(function (d) { if (d) el.src = d; }); }
+function img(id, w) { return id ? '<img loading="lazy" src="' + thumb(id, w) + '" data-id="' + esc(id) + '" data-w="' + (w || 400) + '" onerror="imgFb(this)" alt="">' : '<div class="noimg">PHOTO DELETED / NONE</div>'; }
+
+/* ---------- login background photo (Admin > SETTINGS > LOGIN PAGE PHOTO) ---------- */
+function onLoginPage() { return !$('#login').classList.contains('hide'); }
+function bgOff() { $('#lbg').classList.remove('on'); document.body.classList.remove('bgon'); }
+function setBg(u) {
+  if (!u) { $('#lbg').style.backgroundImage = ''; bgOff(); return; }
+  var i = new Image();
+  i.onload = function () { $('#lbg').style.backgroundImage = 'url("' + u + '")'; if (onLoginPage()) { $('#lbg').classList.add('on'); document.body.classList.add('bgon'); } };
+  i.onerror = function () { if (u.indexOf('data:') === 0) return; call('loginBgData').then(function (d) { if (d) setBg(d); }).catch(function () {}); };
+  i.src = u;
+}
+function loadBg() {
+  var c = LS.get('bg'); if (c) setBg(c);
+  call('loginBg').then(function (r) { if ((r.url || '') !== (c || '')) { (r.url ? LS.set('bg', r.url) : LS.del('bg')); setBg(r.url); } }).catch(function () {});
+}
+
+/* ---------- login ---------- */
+function showLogin() {
+  LS.del('tk'); TK = null; $('#app').classList.add('hide'); $('#login').classList.remove('hide'); loadBg();
+  call('amList').then(function (l) {
+    var last = LS.get('who') || '';
+    $('#who').innerHTML = '<option value="">ADMIN / HO</option>' + l.map(function (a) { return '<option value="' + esc(a.id) + '"' + (a.id === last ? ' selected' : '') + '>AM · ' + esc(a.name) + '</option>'; }).join('');
+  }).catch(function () {});
+}
+function doLogin() {
+  busy(true); $('#pinErr').textContent = '';
+  var who = $('#who').value;
+  call('adminLogin', $('#pin').value, who).then(function (r) { TK = r.token; LS.set('tk', TK); LS.set('who', who); $('#pin').value = ''; $('#login').classList.add('hide'); boot(); })
+    .catch(function (e) { busy(false); $('#pinErr').textContent = em(e); });
+}
+
+/* ---------- data ---------- */
+function boot(cid) {
+  busy(true);
+  call('adminData', TK, cid || '').then(function (d) {
+    D = d; compute(); bgOff(); $('#app').classList.remove('hide'); busy(false);
+    var am = D.role !== 'A';
+    $('#meName').textContent = am ? '· AM: ' + D.me + ' (' + D.stores.length + ' stores)' : '';
+    document.querySelectorAll('#nav button[data-t=stores],#nav button[data-t=settings],#nav button[data-t=ideal]').forEach(function (b) { b.classList.toggle('hide', am); });
+    $('#sheetBtn').classList.toggle('hide', !D.sheetUrl);
+    if (am && (TAB === 'stores' || TAB === 'settings' || TAB === 'ideal')) TAB = 'dash';
+    $('#cySel').innerHTML = D.cycles.map(function (c) { return '<option value="' + c.id + '"' + (c.id === D.cycle.id ? ' selected' : '') + '>' + esc(c.label) + (c.id === D.current ? ' (CURRENT)' : '') + '</option>'; }).join('');
+    renderTab();
+  }).catch(fail);
+}
+var CLOSED = /RESOLVED/;
+function isValid(st) { return st && st !== 'REJECT' && !CLOSED.test(st); }
+/* previous week (D.prev) for OLD | NEW: PV[storeCode][deptKey] = [photos] */
+var PV = {};
+function findSub(id) { return D.subs.filter(function (s) { return s.id === id; })[0] || ((D.prev && D.prev.subs) || []).filter(function (s) { return s.id === id; })[0]; }
+function isPrev(x) { return ((D.prev && D.prev.subs) || []).indexOf(x) >= 0; }
+function pvList(code, key) { return ((PV[code] || {})[key] || []); }
+function pvN(code, key) { return pvList(code, key).filter(function (x) { return isValid(x.status); }).length; }
+function prevLbl() { return D.prev ? D.prev.label.replace(/^WEEK \| /, '') : ''; }
+function curLbl() { return D.cycle.label.replace(/^WEEK \| /, ''); }
+function unitSt(list) {
+  var st = list.map(function (x) { return x.status; }), valid = st.filter(isValid);
+  if (st.indexOf('FIX') >= 0) return 'FIX';
+  if (!valid.length) return st.indexOf('REJECT') >= 0 ? 'REJECT' : '';
+  if (valid.indexOf('FIXED - REVIEW') >= 0) return 'FIXED - REVIEW';
+  if (valid.indexOf('REVIEW PENDING') >= 0) return 'REVIEW PENDING';
+  return 'OK';
+}
+function compute() {
+  S = {}; PV = {};
+  ((D.prev && D.prev.subs) || []).forEach(function (x) { var m = PV[x.code] = PV[x.code] || {}; (m[x.key] = m[x.key] || []).push(x); });
+  Object.keys(PV).forEach(function (c) { Object.keys(PV[c]).forEach(function (k) { PV[c][k].sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); }); }); });
+  D.stores.forEach(function (s) {
+    var o = S[s.code] = {code: s.code, name: s.name, am: s.am, amEmail: s.amEmail, lat: s.lat, lng: s.lng, vs: s.vs, ls: s.ls, keys: {}, req: s.u.length, done: 0, ok: 0, fix: 0, rej: 0, pend: 0, late: 0,
+      photos: 0, okPh: 0, revPh: 0, gpsFar: 0, last: '', divs: {}, ph: {}, subs: {}, lastGps: null};
+    s.u.forEach(function (i) { var u = D.units[i], dk = u.seg + ' › ' + u.div; o.keys[u.key] = u; o.divs[dk] = o.divs[dk] || {req: 0, done: 0}; o.divs[dk].req++; });
+  });
+  D.subs.forEach(function (x) {
+    var o = S[x.code]; if (!o || !o.keys[x.key]) return;
+    (o.ph[x.key] = o.ph[x.key] || []).push(x);
+    if (isValid(x.status)) o.photos++;
+    if (x.status === 'OK') o.okPh++;
+    if (/^(OK|FIX|REJECT)/.test(x.status)) o.revPh++;
+    if (typeof x.dist === 'number' && x.dist > D.radius) o.gpsFar++;
+    var t = x.date + ' ' + x.time; if (t > o.last) o.last = t;
+    if (x.lat !== '' && x.lat != null && (!o.lastGps || t >= o.lastGps.t)) o.lastGps = {lat: x.lat, lng: x.lng, t: t};
+  });
+  Object.keys(S).forEach(function (k) {
+    var o = S[k];
+    Object.keys(o.ph).forEach(function (key) {                         // one department = one count, however many photos
+      var l = o.ph[key].sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+      var st = unitSt(l), valid = l.filter(function (x) { return isValid(x.status); }), open = l.filter(function (x) { return x.status === 'FIX' || x.status === 'REJECT'; }).pop();
+      var late = valid.length ? valid[0].late : false, last = l[l.length - 1];
+      o.subs[key] = {status: st, n: valid.length, late: late, date: last.date, time: last.time, staff: last.staff, reason: open ? open.reason : '', remark: open ? open.remark : '', photos: l};
+      var dk = o.keys[key].seg + ' › ' + o.keys[key].div;
+      if (isValid(st) || st === 'FIX') { o.done++; o.divs[dk].done++; if (late) o.late++; }
+      if (st === 'OK') o.ok++; else if (st === 'FIX') o.fix++; else if (st === 'REJECT') o.rej++; else if (st) o.pend++;
+    });
+    o.pct = o.req ? Math.round(o.done * 100 / o.req) : 0;
+    o.rmk = {}; o.rmN = 0;
+    o.ontime = o.req ? Math.round((o.done - o.late) * 100 / o.req) : 0;
+    o.okRate = o.revPh ? Math.round(o.okPh * 100 / o.revPh) : null;
+    o.score = Math.round(o.pct * 0.5 + o.ontime * 0.25 + (o.okRate == null ? o.pct : o.okRate) * 0.25);
+  });
+  (D.remarks || []).forEach(function (r) { var o = S[r.code]; if (o) { o.rmk[r.key] = r; o.rmN++; } });
+  /* queue = this week + last week's still-pending photos (so a new week does not hide last week's review) */
+  RQ = D.subs.concat((D.prev && D.prev.subs) || []).filter(function (x) { return (x.status === 'REVIEW PENDING' || x.status === 'FIXED - REVIEW') && x.fileId && S[x.code]; })
+    .sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+  $('#rvCnt').textContent = RQ.length ? '(' + RQ.length + ')' : '';
+}
+function stores() { return Object.keys(S).map(function (k) { return S[k]; }); }
+
+/* ---------- tabs ---------- */
+function setTab(t) {
+  TAB = t;
+  document.querySelectorAll('#nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); });
+  ['dash', 'review', 'gallery', 'stores', 'cmp', 'ideal', 'settings'].forEach(function (x) { $('#t-' + x).classList.toggle('hide', x !== t); });
+  renderTab();
+}
+function renderTab() { ({dash: rDash, review: rReview, gallery: rGallery, stores: rStores, cmp: rCmp, ideal: rIdeal, settings: rSettings})[TAB](); }
+
+/* ---------- DASHBOARD ---------- */
+function rDash() {
+  var st = stores(), req = 0, done = 0, late = 0, ok = 0, fix = 0, rej = 0, pend = 0, full = 0, far = 0;
+  var photos = 0;
+  st.forEach(function (o) { req += o.req; done += o.done; late += o.late; ok += o.okPh; fix += o.fix; rej += o.rej; far += o.gpsFar; photos += o.photos; if (o.req && o.done >= o.req) full++; });
+  pend = RQ.length;
+  var revd = 0; st.forEach(function (o) { revd += o.revPh; });
+  var cy = D.cycle, left = Math.round((Date.parse(cy.deadline) - Date.parse(D.today)) / 864e5);
+  var h = '<div class="kpis">' +
+    kpi('STORES 100% DONE', full + ' / ' + st.length, 'deadline ' + dl(cy.deadline) + (D.cycle.id === D.current ? (left >= 0 ? ' · ' + left + ' din baki' : ' · OVER') : '')) +
+    kpi('DEPTS DONE', (req ? Math.round(done * 100 / req) : 0) + '%', done + ' / ' + req + ' departments') +
+    kpi('PHOTOS', photos, (done ? (photos / done).toFixed(1) : 0) + ' photo per dept') +
+    kpi('LATE', (done ? Math.round(late * 100 / done) : 0) + '%', late + ' depts after deadline') +
+    kpi('REVIEW PENDING', pend, 'photos waiting for HO') +
+    kpi('OPEN FIX', fix, 'depts - store ko sudhar karna hai') +
+    kpi('REJECTED', rej, 'depts - re-shoot pending') +
+    kpi('OK RATE', (revd ? Math.round(ok * 100 / revd) : 0) + '%', ok + ' OK of ' + revd + ' photos reviewed') +
+    kpi('GPS FAR', far, '> ' + D.radius + ' m from store') + '</div>';
+
+  /* store table */
+  var sorted = st.slice().sort(function (a, b) { return a.pct - b.pct || a.name.localeCompare(b.name); });
+  h += '<div class="card"><h3>STORE STATUS · ' + esc(cy.label) + ' <span class="mute" style="font-weight:400">(worst first · click row for detail)</span></h3><div class="scroll"><table><tr><th>STORE</th><th>AM</th><th class="c">DEPTS DONE / REQ</th><th style="width:16%">%</th><th class="c">PHOTOS</th><th class="c">LATE</th><th class="c">OK</th><th class="c">IN REVIEW</th><th class="c">FIX</th><th class="c">REJ</th><th>LAST UPLOAD</th><th></th></tr>' +
+    sorted.map(function (o) {
+      return '<tr class="click" onclick="storeDetail(\'' + o.code + '\')"><td><b>' + esc(o.name) + '</b> <span class="mute">' + o.code + '</span></td><td>' + esc(o.am) + '</td><td class="c">' + o.done + ' / ' + o.req + '</td><td>' + pb(o.pct) + '<span class="mute">' + o.pct + '%</span></td><td class="c">' + (o.photos || '') + '</td><td class="c">' + (o.late || '') + '</td><td class="c">' + (o.ok || '') + '</td><td class="c">' + (o.pend || '') + '</td><td class="c" style="color:var(--r)"><b>' + (o.fix || '') + '</b></td><td class="c" style="color:var(--r)"><b>' + (o.rej || '') + '</b></td><td>' + (o.last ? dl(o.last.slice(0, 10)) + ' ' + o.last.slice(11) : '<span style="color:var(--r)">NONE</span>') + '</td><td>' +
+        (o.done < o.req || o.fix + o.rej ? '<button class="btn" onclick="event.stopPropagation();mailStore(\'' + o.code + '\')">✉ CHASE</button>' : '') + '</td></tr>';
+    }).join('') + '</table></div></div>';
+
+  /* div matrix */
+  var divs = {};
+  st.forEach(function (o) { Object.keys(o.divs).forEach(function (d) { divs[d] = 1; }); });
+  var dk = Object.keys(divs).sort();
+  h += '<div class="card"><h3>STORE × DIVISION COMPLETION %</h3><div class="scroll"><table><tr><th>STORE</th>' + dk.map(function (d) { return '<th class="c">' + esc(d.replace('APPS › ', '')) + '</th>'; }).join('') + '<th class="c">TOTAL</th></tr>' +
+    st.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (o) {
+      return '<tr class="click" onclick="storeDetail(\'' + o.code + '\')"><td><b>' + esc(o.name) + '</b></td>' + dk.map(function (d) {
+        var v = o.divs[d]; if (!v) return '<td class="c mute">-</td>';
+        var p = Math.round(v.done * 100 / v.req);
+        return '<td><div class="hm" style="background:' + bg(p) + '" title="' + v.done + ' / ' + v.req + '">' + p + '%</div></td>';
+      }).join('') + '<td><div class="hm" style="background:' + bg(o.pct) + '">' + o.pct + '%</div></td></tr>';
+    }).join('') + '</table></div>' + legend() + '</div>';
+
+  /* heatmap + leaderboard */
+  var cyc = D.cycles.slice().reverse();
+  h += '<div class="grid2"><div class="card"><h3>' + (D.weekly ? 'LAST 8 WEEKS' : 'LAST 8 CYCLES') + ' · COMPLETION %</h3><div class="scroll"><table><tr><th>STORE</th>' + cyc.map(function (c) { var p = c.id.split('-'); return '<th class="c">' + MON[+p[1] - 1] + ' ' + p[2] + '</th>'; }).join('') + '</tr>' +
+    st.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (o) {
+      return '<tr><td>' + esc(o.name.replace('BIG MART-', '')) + '</td>' + cyc.map(function (c) {
+        var n = (D.hist[o.code] || {})[c.id] || 0, p = o.req ? Math.min(100, Math.round(n * 100 / o.req)) : 0;
+        return '<td><div class="hm" style="background:' + bg(p) + '">' + (n ? p : '-') + '</div></td>';
+      }).join('') + '</tr>';
+    }).join('') + '</table></div>' + legend() + '</div>';
+
+  h += '<div class="card"><h3>LEADERBOARD · ' + esc(cy.label) + '</h3><div class="mute" style="margin-bottom:8px">SCORE = 50% completion + 25% on-time + 25% OK rate</div><div class="scroll"><table><tr><th>#</th><th>STORE</th><th class="c">DONE</th><th class="c">ON-TIME</th><th class="c">OK RATE</th><th class="c">🏆 IDEAL</th><th class="c">SCORE</th></tr>' +
+    st.slice().sort(function (a, b) { return b.score - a.score; }).map(function (o, i) {
+      return '<tr><td>' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1) + '</td><td>' + esc(o.name.replace('BIG MART-', '')) + '</td><td class="c">' + o.pct + '%</td><td class="c">' + o.ontime + '%</td><td class="c">' + (o.okRate == null ? '-' : o.okRate + '%') + '</td><td class="c">' + ((D.awards || {})[o.code] ? '🏆 ' + D.awards[o.code] : '') + '</td><td class="c"><b>' + o.score + '</b></td></tr>';
+    }).join('') + '</table></div></div></div>';
+
+  /* pareto */
+  var rc = {}, rs = {}, tot = 0;
+  D.subs.forEach(function (x) { if (!x.reason) return; rc[x.reason] = (rc[x.reason] || 0) + 1; tot++; rs[x.store] = (rs[x.store] || 0) + 1; });
+  var rk = Object.keys(rc).sort(function (a, b) { return rc[b] - rc[a]; }), sk = Object.keys(rs).sort(function (a, b) { return rs[b] - rs[a]; }).slice(0, 10);
+  var mx = rk.length ? rc[rk[0]] : 1, mxs = sk.length ? rs[sk[0]] : 1;
+  h += '<div class="grid2"><div class="card"><h3>FIX / REJECT REASONS (PARETO)</h3>' + (rk.length ? '<div class="bars">' + rk.map(function (r) {
+    return '<div class="r"><span>' + esc(r) + '</span><div class="pb"><i style="width:' + Math.round(rc[r] * 100 / mx) + '%;background:#ef4444"></i></div><b>' + rc[r] + '</b><span class="mute">' + Math.round(rc[r] * 100 / tot) + '%</span></div>';
+  }).join('') + '</div>' : '<div class="mute">Abhi koi FIX / REJECT nahi.</div>') + '</div>';
+  h += '<div class="card"><h3>STORES WITH MOST ISSUES</h3>' + (sk.length ? '<div class="bars">' + sk.map(function (s) {
+    return '<div class="r"><span>' + esc(s) + '</span><div class="pb"><i style="width:' + Math.round(rs[s] * 100 / mxs) + '%;background:#f59e0b"></i></div><b>' + rs[s] + '</b></div>';
+  }).join('') + '</div>' : '<div class="mute">-</div>') + '</div></div>';
+  h += remarkCard();
+  h += staffBoard();
+  $('#t-dash').innerHTML = h;
+}
+/* ---------- 📝 STORE REMARKS (why display could not be done) + HO reply ---------- */
+var RMF = '';
+function rmPlain(r) { return (r.tags || []).join(', ') + (r.text ? ((r.tags || []).length ? ' – ' : '') + r.text : ''); }
+function rmTxt(r) { if (!r) return ''; return (r.tags || []).map(function (t) { return '<span class="chip c-amber">' + esc(t) + '</span>'; }).join(' ') + (r.text ? ' ' + esc(r.text) : '') + (r.reply ? '<div class="mute">💬 ' + esc(r.reply) + '</div>' : ''); }
+function remarkCard() {
+  var l = (D.remarks || []).slice();
+  if (!l.length) return '<div class="card"><h3>📝 STORE REMARKS · ' + esc(D.cycle.label) + '</h3><div class="mute">Is cycle me kisi store ne remark nahi likha.</div></div>';
+  var cnt = {};
+  l.forEach(function (r) { (r.tags.length ? r.tags : ['(sirf text)']).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
+  var tk = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
+  var f = l.filter(function (r) { return !RMF || r.tags.indexOf(RMF) >= 0 || (RMF === '(sirf text)' && !r.tags.length); })
+    .sort(function (a, b) { return (a.reply ? 1 : 0) - (b.reply ? 1 : 0) || String(b.date).localeCompare(String(a.date)); });
+  var noRep = l.filter(function (r) { return !r.reply; }).length;
+  return '<div class="card"><h3>📝 STORE REMARKS · ' + esc(D.cycle.label) + ' <span class="mute" style="font-weight:400">(' + l.length + ' remarks · ' + noRep + ' bina jawab)</span></h3>' +
+    '<div class="filters"><button class="btn' + (!RMF ? ' d' : '') + '" onclick="RMF=\'\';rDash()">ALL (' + l.length + ')</button>' + tk.map(function (t) {
+      return '<button class="btn' + (RMF === t ? ' d' : '') + '" onclick="RMF=decodeURIComponent(\'' + encodeURIComponent(t) + '\');rDash()">' + esc(t) + ' (' + cnt[t] + ')</button>';
+    }).join('') + '</div><div class="scroll" style="max-height:460px"><table><tr><th>STORE</th><th>DEPARTMENT</th><th>REMARK</th><th>BY · KAB</th><th style="width:34%">HO REPLY</th></tr>' +
+    f.map(function (r) {
+      return '<tr><td><b>' + esc(r.store.replace('BIG MART-', '')) + '</b></td><td>' + esc([r.div, r.sect, r.depart].filter(Boolean).join(' › ')) + '</td><td>' + rmTxt({tags: r.tags, text: r.text}) + '</td><td class="mute">' + esc(r.staff) + '<br>' + esc(r.date) + '</td>' +
+        '<td><div style="display:flex;gap:6px"><input id="rp_' + r.id + '" value="' + esc(r.reply) + '" placeholder="jawab likho - jaise: stock 2 Dec ko bhej rahe hain" style="flex:1"><button class="btn ' + (r.reply ? '' : 'g') + '" onclick="sendReply(\'' + r.id + '\')">' + (r.reply ? 'UPDATE' : 'REPLY') + '</button></div>' +
+        (r.reply ? '<div class="mute" style="font-size:11px;margin-top:2px">✔ ' + esc(r.replyBy) + ' · ' + esc(r.replyAt) + '</div>' : '') + '</td></tr>';
+    }).join('') + '</table></div></div>';
+}
+function sendReply(id) {
+  var v = $('#rp_' + id).value.trim();
+  busy(true);
+  call('replyRemark', TK, id, v).then(function () {
+    busy(false); toast(v ? 'JAWAB BHEJA ✔ - store ko app me dikhega' : 'Jawab hataya');
+    (D.remarks || []).forEach(function (r) { if (r.id === id) { r.reply = v; r.replyBy = D.me; r.replyAt = 'abhi'; } });
+    compute(); rDash();
+  }).catch(fail);
+}
+/* staff leaderboard (by employee name | id typed at login) */
+function staffBoard() {
+  var g = {};
+  D.subs.forEach(function (x) {
+    var k = String(x.staff || '-').trim() || '-', o = g[k] = g[k] || {name: k, photos: 0, depts: {}, ok: 0, bad: 0, stores: {}};
+    if (isValid(x.status)) { o.photos++; o.depts[x.code + x.key] = 1; }
+    if (x.status === 'OK') o.ok++;
+    if (/^(FIX|REJECT)/.test(x.status)) o.bad++;
+    o.stores[x.store] = 1;
+  });
+  var l = Object.keys(g).map(function (k) { var o = g[k]; o.d = Object.keys(o.depts).length; o.s = Object.keys(o.stores).join(', ').replace(/BIG MART-/g, ''); return o; })
+    .sort(function (a, b) { return b.d - a.d || b.photos - a.photos; });
+  if (!l.length) return '';
+  return '<div class="card"><h3>STAFF LEADERBOARD · ' + esc(D.cycle.label) + '</h3><div class="mute" style="margin-bottom:8px">Login wala naam | employee ID · incentive ke liye</div><div class="scroll" style="max-height:420px"><table><tr><th>#</th><th>STAFF</th><th>STORE</th><th class="c">DEPTS</th><th class="c">PHOTOS</th><th class="c">OK</th><th class="c">FIX / REJ</th><th class="c">OK %</th></tr>' +
+    l.map(function (o, i) { var rv = o.ok + o.bad; return '<tr><td>' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1) + '</td><td><b>' + esc(o.name) + '</b></td><td>' + esc(o.s) + '</td><td class="c">' + o.d + '</td><td class="c">' + o.photos + '</td><td class="c">' + (o.ok || '') + '</td><td class="c" style="color:var(--r)">' + (o.bad || '') + '</td><td class="c">' + (rv ? Math.round(o.ok * 100 / rv) + '%' : '-') + '</td></tr>'; }).join('') +
+    '</table></div></div>';
+}
+function kpi(t, v, s) { return '<div class="kpi"><small>' + t + '</small><div>' + v + '</div><span>' + s + '</span></div>'; }
+function legend() { return '<div class="legend"><span><i style="background:#bbf7d0"></i>90%+</span><span><i style="background:#d9f99d"></i>70-89</span><span><i style="background:#fde68a"></i>40-69</span><span><i style="background:#fecaca"></i>&lt;40</span><span><i style="background:#f3f4f6"></i>0 / none</span></div>'; }
+
+function storeDetail(code) {
+  var o = S[code], keys = Object.keys(o.keys).sort();
+  var h = '<div style="display:flex;align-items:center;gap:10px"><h3 style="margin:0;flex:1">' + esc(o.name) + ' · ' + o.done + ' / ' + o.req + ' depts (' + o.pct + '%) · ' + o.photos + ' photos</h3><button class="btn" onclick="closeM()">✕ CLOSE</button></div>' +
+    '<div class="filters" style="margin-top:10px">' + (pendIds(code).length ? '<button class="btn g" onclick="bulk(\'' + code + '\')">✔ ALL OK (' + pendIds(code).length + ' pending)</button>' : '') +
+    '<button class="btn xl" onclick="exportXlsx(\'' + code + '\')">⬇ EXCEL</button><button class="btn" onclick="sdF(\'all\')">ALL</button><button class="btn" onclick="sdF(\'pend\')">NOT DONE</button><button class="btn" onclick="sdF(\'issue\')">FIX / REJECT</button></div><div class="scroll" style="max-height:65vh"><table id="sdT"><tr><th>SEG › DIV</th><th>SECT</th><th>DEPART</th><th>STATUS</th><th class="c">PHOTOS</th><th class="c" title="Pichle hafte ki photo">🕘 LAST WK</th><th>LAST</th><th>REASON</th><th>📝 STORE REMARK</th><th>VIEW</th></tr>' +
+    keys.map(function (k) {
+      var u = o.keys[k], x = o.subs[k], st = x ? x.status : '', rm = o.rmk[k];
+      if (!st && rm) st = 'REMARK';
+      var thumbs = x ? x.photos.filter(function (p) { return p.fileId; }).map(function (p, i) {
+        return '<button class="btn" style="padding:4px 8px;margin:1px" title="' + esc(p.status) + '" onclick="photoM(\'' + p.id + '\')">' + (i + 1) + (CLOSED.test(p.status) || p.status === 'REJECT' ? '×' : '') + '</button>';
+      }).join('') : '';
+      var pn = pvN(code, k), cmpB = (pn || (x && x.n)) ? '<button class="btn" style="padding:4px 8px;margin:1px" title="OLD | NEW" onclick="cmpM(\'' + code + '\',\'' + encodeURIComponent(k) + '\')">🕘|🆕</button>' : '';
+      return '<tr data-f=""' + (!x || st === 'REJECT' || !st || st === 'REMARK' ? 'pend' : '') + (st === 'FIX' || st === 'REJECT' ? ' issue' : '') + '"><td>' + esc(u.seg + ' › ' + u.div) + '</td><td>' + esc(u.sect) + '</td><td>' + esc(u.depart || 'ALL') + '</td><td>' + chip(st) + (x && x.late ? ' <span class="chip c-amber">LATE</span>' : '') + '</td><td class="c">' + (x ? x.n : '') + '</td><td class="c">' + (pn || '') + '</td><td>' + (x ? dl(x.date) + ' ' + esc(x.time) + ' · ' + esc(x.staff) : '') + '</td><td>' + esc(x ? x.reason : '') + '</td><td>' + rmTxt(rm) + '</td><td>' + thumbs + cmpB + '</td></tr>';
+    }).join('') + '</table></div>';
+  openM(h);
+}
+/* OLD | NEW: previous week vs this week for one store + department. Click a photo = open it to review. */
+function cmpM(code, k) {
+  k = decodeURIComponent(k);
+  var o = S[code], u = o.keys[k] || {}, nw = (o.ph[k] || []), od = pvList(code, k);
+  var g = function (l) {
+    return l.length ? '<div class="g">' + l.map(function (p) {
+      return '<div class="ph">' + (p.fileId ? '<img loading="lazy" src="' + thumb(p.fileId, 600) + '" data-id="' + esc(p.fileId) + '" data-w="600" onerror="imgFb(this)" onclick="tap(\'' + p.id + '\')" ondblclick="dtap(\'' + esc(p.fileId) + '\')" title="Click = review · Double-click = poori photo" alt="">' : '<div class="noimg">PHOTO DELETED</div>') +
+        '<div class="m">' + dl(p.date) + ' ' + esc(p.time) + ' · ' + esc(p.staff) + '<br>' + chip(p.status) + (p.reason ? ' <span class="mute">' + esc(p.reason) + '</span>' : '') + '</div></div>';
+    }).join('') + '</div>' : '<div class="card c mute">Koi photo nahi</div>';
+  };
+  fvSet(od.concat(nw));
+  openM('<div style="display:flex;align-items:center;gap:8px"><h3 style="flex:1;margin:0">' + esc(o.name) + ' · ' + esc(path(u.seg ? u : {seg: k})) + '</h3>' +
+    '<button class="btn" onclick="storeDetail(\'' + code + '\')">← STORE</button><button class="btn" onclick="closeM()">✕ CLOSE</button></div>' +
+    '<div class="mute" style="margin-top:4px">Photo pe <b>double-click</b> = poori photo · ← → = agla / pichla</div><div class="cmp" style="margin-top:8px"><div class="o"><h4>🕘 OLD · ' + esc(prevLbl()) + ' (' + od.length + ')</h4>' + g(od) + '</div><div class="n"><h4>🆕 NEW · ' + esc(curLbl()) + ' (' + nw.length + ')</h4>' + g(nw) + '</div></div>');
+}
+/* ================= 🕘 OLD vs NEW tab: one store, department-wise, last week (left) vs this week (right) ================= */
+var CF = {store: '', seg: '', div: '', sect: '', dep: '', q: '', show: 'all', lim: 20};
+function cmpUnits(o) {
+  var keys = {};
+  Object.keys(o.keys).forEach(function (k) { keys[k] = o.keys[k]; });
+  var add = function (k, p) { if (!keys[k] && p) keys[k] = {key: k, seg: p.seg, div: p.div, sect: p.sect, depart: p.depart}; };
+  Object.keys(o.ph).forEach(function (k) { add(k, o.ph[k][0]); });
+  Object.keys(PV[o.code] || {}).forEach(function (k) { add(k, PV[o.code][k][0]); });
+  return Object.keys(keys).sort().map(function (k) {
+    var u = keys[k], nw = (o.ph[k] || []), od = pvList(o.code, k);
+    var nN = nw.filter(function (x) { return isValid(x.status); }).length, oN = od.filter(function (x) { return isValid(x.status); }).length;
+    var pend = nw.concat(od).some(function (x) { return x.status === 'REVIEW PENDING' || x.status === 'FIXED - REVIEW'; });
+    return {k: k, u: u, nw: nw, od: od, nN: nN, oN: oN, pend: pend, st: nN && oN ? 'ok' : (oN ? 'miss' : (nN ? 'nw' : 'no'))};
+  });
+}
+function rCmp() {
+  var list = stores().sort(function (a, b) { return a.name.localeCompare(b.name); });
+  if (!list.length) { $('#t-cmp').innerHTML = '<div class="card mute">Koi store nahi</div>'; return; }
+  if (!CF.store || !S[CF.store]) CF.store = list[0].code;
+  var all = cmpUnits(S[CF.store]);
+  var uniq = function (f, flt) { var m = {}; all.forEach(function (r) { if (flt(r.u) && r.u[f]) m[r.u[f]] = 1; }); return Object.keys(m).sort(); };
+  var segs = uniq('seg', function () { return true; }),
+    divs = uniq('div', function (u) { return !CF.seg || u.seg === CF.seg; }),
+    sects = uniq('sect', function (u) { return (!CF.seg || u.seg === CF.seg) && (!CF.div || u.div === CF.div); }),
+    deps = uniq('depart', function (u) { return (!CF.seg || u.seg === CF.seg) && (!CF.div || u.div === CF.div) && (!CF.sect || u.sect === CF.sect); });
+  var sel = function (f, label, opts, v) { return '<select onchange="cmpF(\'' + f + '\',this.value)"><option value="">' + label + '</option>' + opts.map(function (x) { return '<option' + (x === v ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>'; };
+  $('#t-cmp').innerHTML = '<div class="card"><div class="cf">' +
+    '<select onchange="cmpF(\'store\',this.value)">' + list.map(function (o) { return '<option value="' + o.code + '"' + (o.code === CF.store ? ' selected' : '') + '>' + esc(o.name) + '</option>'; }).join('') + '</select>' +
+    sel('seg', 'ALL SEG', segs, CF.seg) + sel('div', 'ALL DIV', divs, CF.div) + sel('sect', 'ALL SECT', sects, CF.sect) + sel('dep', 'ALL DEPART', deps, CF.dep) +
+    '<input id="cmpQ" placeholder="🔍 search: jeans, shirt..." value="' + esc(CF.q) + '" oninput="CF.q=this.value;CF.lim=20;cmpList()">' +
+    '<button class="btn" onclick="CF={store:CF.store,seg:\'\',div:\'\',sect:\'\',dep:\'\',q:\'\',show:\'all\',lim:20};rCmp()">RESET</button></div>' +
+    '<div class="mute" style="margin-top:8px">🕘 OLD = <b>' + esc(prevLbl()) + '</b> · 🆕 NEW = <b>' + esc(curLbl()) + '</b> · Click = review · Double-click = poori photo</div></div>' +
+    '<div id="cmpList"></div>';
+  cmpList();
+}
+function cmpF(f, v) {
+  CF[f] = v; CF.lim = 20;
+  var order = ['store', 'seg', 'div', 'sect', 'dep'], i = order.indexOf(f);
+  if (i >= 0) order.slice(i + 1).forEach(function (x) { CF[x] = ''; });
+  rCmp();
+}
+function cmpList() {
+  var o = S[CF.store]; if (!o) return;
+  var q = CF.q.toUpperCase().trim();
+  var rows = cmpUnits(o).filter(function (r) {
+    var u = r.u;
+    return (!CF.seg || u.seg === CF.seg) && (!CF.div || u.div === CF.div) && (!CF.sect || u.sect === CF.sect) && (!CF.dep || u.depart === CF.dep) && (!q || path(u).toUpperCase().indexOf(q) >= 0);
+  });
+  var cnt = {all: rows.length, miss: 0, nw: 0, no: 0, ok: 0, pend: 0};
+  rows.forEach(function (r) { cnt[r.st]++; if (r.pend) cnt.pend++; });
+  var shown = rows.filter(function (r) { return CF.show === 'all' || (CF.show === 'pend' ? r.pend : (CF.show === 'newmiss' ? !r.nN : r.st === CF.show)); });
+  var chip2 = function (k, t, n) { return '<button class="' + (CF.show === k ? 'on' : '') + '" onclick="CF.show=\'' + k + '\';CF.lim=20;cmpList()">' + t + ' (' + n + ')</button>'; };
+  var stTxt = {ok: '<span class="cst ok">✅ DONO HAFTE</span>', miss: '<span class="cst miss">⚠ NEW NAHI AAYI</span>', nw: '<span class="cst nw">🆕 SIRF NEW</span>', no: '<span class="cst no">❌ DONO ME NAHI</span>'};
+  var ph = function (p) {
+    return '<div class="ph">' + (p.fileId ? '<img loading="lazy" src="' + thumb(p.fileId, 400) + '" data-id="' + esc(p.fileId) + '" data-w="400" onerror="imgFb(this)" onclick="tap(\'' + p.id + '\')" ondblclick="dtap(\'' + esc(p.fileId) + '\')" alt="">' : '<div class="noimg">PHOTO DELETED</div>') +
+      '<div class="m">' + dl(p.date) + ' ' + esc(p.time) + ' · ' + esc(String(p.staff || '').split('|')[0]) + '<br>' + chip(p.status) + (p.mark ? ' ✏' : '') + '</div></div>';
+  };
+  var g = function (l, none) { return l.length ? '<div class="g">' + l.map(ph).join('') + '</div>' : '<div class="none">' + none + '</div>'; };
+  var page = shown.slice(0, CF.lim), fl = [];
+  page.forEach(function (r) { fl = fl.concat(r.od, r.nw); });
+  fvSet(fl);
+  $('#cmpList').innerHTML = '<div class="cchips">' + chip2('all', 'SAB', cnt.all) + chip2('newmiss', '⚠ NEW NAHI AAYI', cnt.miss + cnt.no) + chip2('pend', '⏳ REVIEW PENDING', cnt.pend) +
+    chip2('ok', '✅ DONO HAFTE', cnt.ok) + chip2('nw', '🆕 SIRF NEW', cnt.nw) + '</div>' +
+    (page.length ? page.map(function (r) {
+      return '<div class="crow"><div class="ch"><b>' + esc(path(r.u)) + '</b>' + stTxt[r.st] + '</div>' +
+        '<div class="cmp"><div class="o"><h4>🕘 OLD · ' + esc(prevLbl()) + ' (' + r.od.length + ')</h4>' + g(r.od, 'Pichle hafte photo nahi') + '</div>' +
+        '<div class="n"><h4>🆕 NEW · ' + esc(curLbl()) + ' (' + r.nw.length + ')</h4>' + g(r.nw, 'Is hafte photo nahi aayi') + '</div></div></div>';
+    }).join('') : '<div class="card mute c">Is filter me koi department nahi</div>') +
+    (shown.length > CF.lim ? '<div class="c" style="margin:10px 0 30px"><button class="btn d" onclick="CF.lim+=20;cmpList()">AUR DIKHAO (' + (shown.length - CF.lim) + ' baaki)</button></div>' : '');
+}
+function sdF(f) { document.querySelectorAll('#sdT tr[data-f]').forEach(function (r) { r.style.display = f === 'all' || r.dataset.f.indexOf(f) >= 0 ? '' : 'none'; }); }
+function mailStore(code) {
+  var o = S[code], pend = [], iss = [];
+  Object.keys(o.keys).sort().forEach(function (k) { var x = o.subs[k], u = o.keys[k]; if (!x || !x.status || x.status === 'REJECT') pend.push(path(u)); if (x && (x.status === 'FIX' || x.status === 'REJECT')) iss.push(path(u) + ' - ' + x.reason + (x.remark ? ' (' + x.remark + ')' : '')); });
+  var body = o.name + '\n' + D.cycle.label + ' | Deadline: ' + D.cycle.deadline + '\n\nPENDING PHOTOS (' + pend.length + '):\n' + pend.join('\n') + (iss.length ? '\n\nFIX / RE-SHOOT:\n' + iss.join('\n') : '');
+  if (body.length > 1800) body = body.slice(0, 1800) + '\n... (full list app me dekhein)';
+  window.open('mailto:' + encodeURIComponent(o.amEmail || '') + '?subject=' + encodeURIComponent('DISPLAY PHOTO PENDING - ' + o.name) + '&body=' + encodeURIComponent(body), '_top');
+}
+
+/* ---------- REVIEW ---------- */
+function rReview() {
+  var fs = $('#rvStore') ? $('#rvStore').value : '';
+  var q = RQ.filter(function (x) { return !fs || x.code === fs; });
+  if (RI >= q.length) RI = 0;
+  var h = '<div class="filters"><b>REVIEW QUEUE · ' + q.length + ' photos</b><select id="rvStore" onchange="RI=0;rReview()"><option value="">ALL STORES</option>' +
+    stores().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (o) { return '<option value="' + o.code + '"' + (o.code === fs ? ' selected' : '') + '>' + esc(o.name) + '</option>'; }).join('') +
+    '</select>' + (fs && q.length ? '<button class="btn g" onclick="bulk(\'' + fs + '\')">✔ ALL OK · ' + esc(S[fs].name.replace('BIG MART-', '')) + ' (' + q.length + ')</button>' : '') +
+    '<span class="mute">Shortcut: 1 = OK · 2 = FIX · 3 = REJECT · → next · ← prev</span></div>';
+  if (!q.length) { $('#t-review').innerHTML = h + '<div class="card c mute" style="padding:40px">🎉 Koi photo review ke liye pending nahi.</div>'; return; }
+  var x = q[RI];
+  h += '<div class="card rv"><div id="swp">' + (x.beforeId ? '<div class="ba"><div><p>BEFORE (FIX diya tha)</p>' + img(x.beforeId, 1000) + '</div><div><p>AFTER</p>' + img(x.fileId, 1000) + '</div></div>' : img(x.fileId, 1400)) + '</div>' +
+    '<div>' + reviewBox(x, true) + '<div class="filters" style="margin-top:12px"><button class="btn" onclick="RI=Math.max(0,RI-1);rReview()">← PREV</button><span class="mute">' + (RI + 1) + ' / ' + q.length + '</span><button class="btn" onclick="RI++;rReview()">NEXT →</button></div><div class="swipe-hint">📱 Photo pe swipe: ➡ right = OK · ⬅ left = FIX (pehle reason chuno)</div></div></div>';
+  $('#t-review').innerHTML = h;
+  swipe($('#swp'), x);
+}
+function swipe(el, x) {
+  if (!el) return;
+  var sx = 0, sy = 0;
+  el.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
+  el.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < 80 || Math.abs(dy) > Math.abs(dx)) return;
+    if (dx > 0) return act(x.id, 'OK', true);
+    var rr = document.querySelector('#t-review #rvReason');
+    if (!rr || !rr.value) { if (rr) rr.focus(); return toast('FIX ke liye pehle REASON chuno', 1); }
+    act(x.id, 'FIX', true);
+  }, {passive: true});
+}
+function pendIds(code) { return D.subs.concat((D.prev && D.prev.subs) || []).filter(function (x) { return x.code === code && (x.status === 'REVIEW PENDING' || x.status === 'FIXED - REVIEW'); }).map(function (x) { return x.id; }); }
+function bulk(code) {
+  var ids = pendIds(code); if (!ids.length) return;
+  if (!confirm(S[code].name + ': ' + ids.length + ' photos ko OK karna hai?\n(FIX / REJECT wali photo pe asar nahi)')) return;
+  busy(true);
+  call('bulkOk', TK, ids).then(function (r) {
+    busy(false); toast(r.n + ' photos OK ✔');
+    D.subs.concat((D.prev && D.prev.subs) || []).forEach(function (x) { if (ids.indexOf(x.id) >= 0 && (x.status === 'REVIEW PENDING' || x.status === 'FIXED - REVIEW')) { x.status = 'OK'; x.reason = ''; x.remark = ''; } });
+    compute(); closeM(); RI = 0; renderTab();
+  }).catch(fail);
+}
+function prevStrip(x) {
+  return isPrev(x) ? '<div class="pw"><b>🕘 Ye PICHLE HAFTE (' + esc(prevLbl()) + ') ki photo hai</b></div>' : '';
+}
+function reviewBox(x, inQueue) {
+  var srm = (D.remarks || []).filter(function (r) { return r.code === x.code && r.key === x.key; })[0];
+  return prevStrip(x) + (srm ? '<div class="rmk">📝 <b>STORE REMARK:</b> ' + rmTxt(srm) + '</div>' : '') + '<div class="meta"><div><b>STORE</b>' + esc(x.store) + '</div><div><b>DEPT</b>' + esc(path(x)) + '</div><div><b>STATUS</b>' + chip(x.status) + (x.late ? ' <span class="chip c-amber">LATE</span>' : '') + '</div>' +
+    '<div><b>TAKEN</b>' + dl(x.date) + ' ' + esc(x.time) + ' · ' + esc(x.staff) + '</div><div><b>GPS</b>' + (x.dist === 'NO GPS' || x.dist === '' ? '<span style="color:var(--a)">NO GPS</span>' : (x.dist > D.radius ? '<span style="color:var(--r)">' + x.dist + ' m FAR</span>' : x.dist + ' m')) + '</div>' +
+    (x.reason ? '<div><b>LAST NOTE</b>' + esc(x.reason) + (x.remark ? ' - ' + esc(x.remark) : '') + '</div>' : '') + '</div>' +
+    (x.fileId ? '<div class="mkinfo" data-id="' + x.id + '">' + markInfo(x) + '</div>' : '') +
+    '<select id="rvReason" style="width:100%;margin-top:10px"><option value="">-- REASON (FIX / REJECT ke liye) --</option>' + D.reasons.map(function (r) { return '<option' + (r === x.reason ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('') + '</select>' +
+    '<textarea id="rvRemark" rows="2" style="width:100%;margin-top:8px" placeholder="Remark store ke liye (optional)"></textarea>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px"><button class="btn g" onclick="act(\'' + x.id + '\',\'OK\',' + inQueue + ')">✔ OK</button><button class="btn a" onclick="act(\'' + x.id + '\',\'FIX\',' + inQueue + ')">⚠ FIX</button><button class="btn r" onclick="act(\'' + x.id + '\',\'REJECT\',' + inQueue + ')">✕ REJECT</button></div>' +
+    (D.role === 'A' ? '<button class="btn g" style="width:100%;margin-top:6px" onclick="makeIdeal(\'' + x.id + '\')">🏆 SABKE LIYE IDEAL BANAO</button>' : '') +
+    '<button class="btn" style="width:100%;margin-top:6px" onclick="best(\'' + x.id + '\')">⭐ SAVE TO BEST LIBRARY</button>' +
+    (x.fileId ? '<button class="btn r" style="width:100%;margin-top:6px" onclick="delOne(\'' + x.id + '\',' + inQueue + ')">🗑 GALAT PHOTO – DELETE KARO</button>' : '');
+}
+/* read reason/remark from the box the button is in: photo window (gallery / store detail) or REVIEW tab.
+   (both can be on the page at once; a plain $('#rvReason') picked the hidden REVIEW one = "Reason select karo" bug) */
+function rvBox(inQueue) { var m = document.getElementById('modal'); return (!inQueue && m && !m.classList.contains('hide')) ? document.getElementById('mBox') : document.getElementById('t-review'); }
+function delOne(id, inQueue) {
+  var box = rvBox(inQueue), rs = box.querySelector('#rvReason'), rk = box.querySelector('#rvRemark');
+  doBulk('DEL', [id], rs ? rs.value : '', rk ? rk.value : '', function () { if (inQueue) rReview(); else { closeM(); renderTab(); } });
+}
+/* ================= ✏ MARKING: draw on the photo where it is wrong =================
+   Photo comes through the script (getPhoto = same origin), so photo + drawing can be saved as one JPG.
+   The marked JPG is uploaded only when HO presses FIX / REJECT / DELETE; store sees it under 🔔. */
+var MARK = null, MK = null;
+function markInfo(x) {
+  if (MARK && MARK.id === x.id) return '<div class="mkok"><img src="' + MARK.data + '" onclick="openMark(\'' + x.id + '\')"><span>✏ MARKING READY<br><small style="font-weight:400">Reason chuno › FIX / REJECT / DELETE dabao. Photo pe click = dobara edit</small></span><button class="btn" onclick="mkDrop(\'' + x.id + '\')">✕</button></div>';
+  return '<button class="btn r" style="width:100%" onclick="openMark(\'' + x.id + '\')">✏ MARK KARO – photo pe galti dikhao</button>' +
+    (x.mark ? '<div class="mute" style="margin-top:6px">Pehle ki marking: <a href="https://drive.google.com/file/d/' + esc(x.mark) + '/view" target="_blank">dekho ↗</a></div>' : '');
+}
+function mkRefresh(id) { document.querySelectorAll('.mkinfo[data-id="' + id + '"]').forEach(function (e) { var x = findSub(id); if (x) e.innerHTML = markInfo(x); }); }
+function mkDrop(id) { MARK = null; mkRefresh(id); }
+function openMark(id) {
+  var x = findSub(id); if (!x || !x.fileId) return;
+  busy(true);
+  call('getPhoto', TK, x.fileId, false).then(function (d) {
+    if (!d) { busy(false); return toast('Photo load nahi hui', 1); }
+    var im = new Image();
+    im.onload = function () { busy(false); mkStart(x, im); };
+    im.onerror = function () { busy(false); toast('Photo load nahi hui', 1); };
+    im.src = d;
+  }).catch(fail);
+}
+var MKCOL = [['#ef4444', 'LAAL'], ['#facc15', 'PEELA'], ['#22c55e', 'HARA']];
+function mkStart(x, im) {
+  var ov = document.getElementById('mk');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'mk'; document.body.appendChild(ov); }
+  ov.innerHTML = '<div class="mkt"><b>✏ ' + esc(x.store.replace('BIG MART-', '')) + ' · ' + esc(lbl(x)) + '</b>' +
+    '<button class="btn" data-t="pen" onclick="mkTool(\'pen\')">✏ PEN</button><button class="btn" data-t="o" onclick="mkTool(\'o\')">⭕ GOLA</button><button class="btn" data-t="a" onclick="mkTool(\'a\')">➜ TEER</button>' +
+    MKCOL.map(function (c) { return '<span class="dot" title="' + c[1] + '" data-c="' + c[0] + '" style="background:' + c[0] + '" onclick="mkColor(\'' + c[0] + '\')"></span>'; }).join('') +
+    '<span style="flex:1"></span><button class="btn" onclick="mkUndo()">↶ UNDO</button><button class="btn" onclick="mkClear()">🗑 CLEAR</button>' +
+    '<button class="btn g" onclick="mkDone()">✔ DONE</button><button class="btn" onclick="mkClose()">✕ CANCEL</button></div>' +
+    '<div class="mkw"><canvas id="mkC"></canvas></div>';
+  ov.classList.remove('hide');
+  var sc = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.getElementById('mkC');
+  c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+  MK = {x: x, im: im, c: c, ctx: c.getContext('2d'), strokes: [], tool: 'o', color: '#ef4444', cur: null, lw: Math.max(4, Math.round(Math.max(c.width, c.height) / 160))};
+  if (MARK && MARK.id === x.id && MARK.strokes) MK.strokes = MARK.strokes.slice();
+  var pt = function (e) { var r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+  c.addEventListener('pointerdown', function (e) { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (er) {} var p = pt(e); MK.cur = {t: MK.tool, c: MK.color, w: MK.lw, p: [p], a: p, b: p}; });
+  c.addEventListener('pointermove', function (e) { if (!MK || !MK.cur) return; var p = pt(e); if (MK.cur.t === 'pen') MK.cur.p.push(p); else MK.cur.b = p; mkDraw(); });
+  var end = function () { if (!MK || !MK.cur) return; var s = MK.cur, d = Math.abs(s.a[0] - s.b[0]) + Math.abs(s.a[1] - s.b[1]); if (s.t === 'pen' ? s.p.length > 1 : d > 8) MK.strokes.push(s); MK.cur = null; mkDraw(); };
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+  mkTool('o'); mkColor('#ef4444'); mkDraw();
+}
+function mkTool(t) { MK.tool = t; document.querySelectorAll('#mk .mkt .btn[data-t]').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); }); }
+function mkColor(c) { MK.color = c; document.querySelectorAll('#mk .dot').forEach(function (d) { d.classList.toggle('on', d.dataset.c === c); }); }
+function mkShape(g, s) {
+  g.strokeStyle = s.c; g.lineWidth = s.w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+  if (s.t === 'pen') { s.p.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke(); return; }
+  if (s.t === 'o') {
+    var cx = (s.a[0] + s.b[0]) / 2, cy = (s.a[1] + s.b[1]) / 2, rx = Math.max(2, Math.abs(s.b[0] - s.a[0]) / 2), ry = Math.max(2, Math.abs(s.b[1] - s.a[1]) / 2);
+    g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.stroke(); return;
+  }
+  var ang = Math.atan2(s.b[1] - s.a[1], s.b[0] - s.a[0]), h = s.w * 4;               // arrow, head at the end point
+  g.moveTo(s.a[0], s.a[1]); g.lineTo(s.b[0], s.b[1]);
+  g.moveTo(s.b[0], s.b[1]); g.lineTo(s.b[0] - h * Math.cos(ang - 0.45), s.b[1] - h * Math.sin(ang - 0.45));
+  g.moveTo(s.b[0], s.b[1]); g.lineTo(s.b[0] - h * Math.cos(ang + 0.45), s.b[1] - h * Math.sin(ang + 0.45));
+  g.stroke();
+}
+function mkDraw() {
+  var g = MK.ctx; g.drawImage(MK.im, 0, 0, MK.c.width, MK.c.height);
+  MK.strokes.concat(MK.cur ? [MK.cur] : []).forEach(function (s) { mkShape(g, s); });
+}
+function mkUndo() { MK.strokes.pop(); mkDraw(); }
+function mkClear() { MK.strokes = []; mkDraw(); }
+function mkClose() { var o = document.getElementById('mk'); if (o) { o.classList.add('hide'); o.innerHTML = ''; } MK = null; }
+function mkDone() {
+  if (!MK.strokes.length) return toast('Photo pe gola / teer / pen se galti dikhao', 1);
+  MK.cur = null; mkDraw();
+  var id = MK.x.id;
+  MARK = {id: id, data: MK.c.toDataURL('image/jpeg', 0.85), strokes: MK.strokes.slice()};
+  mkClose(); mkRefresh(id);
+  toast('✏ Marking ready – reason chuno aur FIX / REJECT / DELETE dabao');
+}
+/* uploads the marking (if any) for this photo before FIX / REJECT / DELETE */
+function withMark(id, st, fn) {
+  if (!(MARK && MARK.id === id)) return fn();
+  if (st === 'OK') { MARK = null; return fn(); }
+  busy(true);
+  call('saveMark', TK, id, MARK.data).then(function (r) {
+    var x = findSub(id); if (x) x.mark = r.mark;
+    MARK = null; fn();
+  }).catch(fail);
+}
+function act(id, st, inQueue) {
+  var box = rvBox(inQueue), rs = box.querySelector('#rvReason'), rk = box.querySelector('#rvRemark');
+  var reason = rs ? rs.value : '', remark = rk ? rk.value : '';
+  if (st !== 'OK' && !reason) return toast('Reason select karo', 1);
+  withMark(id, st, function () { act2(id, st, inQueue, reason, remark); });
+}
+function act2(id, st, inQueue, reason, remark) {
+  busy(true);
+  call('reviewPhoto', TK, id, st, reason, remark).then(function () {
+    busy(false); toast(st + ' ✔');
+    var x = findSub(id);
+    if (x) { x.status = st; x.reason = st === 'OK' ? '' : reason; x.remark = remark; }
+    compute();
+    if (inQueue) rReview(); else { closeM(); renderTab(); }
+  }).catch(fail);
+}
+function makeIdeal(id) {
+  var note = prompt('🏆 Ye photo SAB STORES ko is department ka IDEAL dikhegi.\n\nNote (optional) - store kya dhyan rakhe? (jaise: size S se XXL left se right)', '');
+  if (note === null) return;
+  busy(true);
+  call('idealFromPhoto', TK, id, note).then(function () {
+    busy(false); toast('🏆 IDEAL ban gayi - sab stores ko dikhegi'); IDL = null;
+    var x = findSub(id);
+    if (x) { D.awards = D.awards || {}; D.awards[x.code] = (D.awards[x.code] || 0) + 1; }
+  }).catch(fail);
+}
+function best(id) { busy(true); call('setBest', TK, id).then(function (r) { busy(false); toast(r.already ? 'Pehle se BEST me hai' : '⭐ BEST library me save'); }).catch(fail); }
+document.addEventListener('keydown', function (e) {
+  if (TAB !== 'review' || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || !$('#rvReason') || !$('#modal').classList.contains('hide') || ($('#mk') && !$('#mk').classList.contains('hide')) || fvOn()) return;
+  var q = RQ.filter(function (x) { var fs = $('#rvStore').value; return !fs || x.code === fs; }), x = q[RI];
+  if (!x) return;
+  if (e.key === '1') act(x.id, 'OK', true);
+  else if (e.key === '2') act(x.id, 'FIX', true);
+  else if (e.key === '3') act(x.id, 'REJECT', true);
+  else if (e.key === 'ArrowRight') { RI++; rReview(); }
+  else if (e.key === 'ArrowLeft') { RI = Math.max(0, RI - 1); rReview(); }
+});
+
+/* ---------- photo modal ---------- */
+function photoM(id) {
+  var x = findSub(id); if (!x) return;
+  openM('<div style="display:flex;align-items:center"><h3 style="flex:1;margin:0">' + esc(x.store) + ' · ' + esc(lbl(x)) + '</h3><button class="btn" onclick="closeM()">✕ CLOSE</button></div><div class="rv" style="margin-top:10px"><div>' +
+    (x.beforeId ? '<div class="ba"><div><p>BEFORE</p>' + img(x.beforeId, 1000) + '</div><div><p>AFTER</p>' + img(x.fileId, 1000) + '</div></div>' : oldNew(x)) + '</div><div>' + reviewBox(x, false) + '</div></div>');
+}
+/* photo window: this week's photo next to last week's latest photo of the same department */
+function oldNew(x) { return img(x.fileId, 1400); }   // OLD | NEW only in the 🕘 OLD vs NEW tab
+function openM(h) { $('#mBox').innerHTML = h; $('#modal').classList.remove('hide'); }
+function closeM() { $('#modal').classList.add('hide'); $('#mBox').innerHTML = ''; }
+$('#modal').addEventListener('click', function (e) { if (e.target.id === 'modal') closeM(); });
+
+/* ---------- GALLERY ---------- */
+function uniq(a) { return a.filter(function (v, i) { return v && a.indexOf(v) === i; }).sort(); }
+function rGallery(mode) {
+  mode = mode || GF.mode || 'grid'; GF.mode = mode;
+  if (mode !== 'grid') GSEL = null;
+  var segs = uniq(D.subs.map(function (x) { return x.seg; })), divs = uniq(D.subs.filter(function (x) { return !GF.seg || x.seg === GF.seg; }).map(function (x) { return x.div; }));
+  var h = '<div class="filters">' +
+    sel('gStore', 'ALL STORES', stores().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (o) { return [o.code, o.name]; }), GF.store) +
+    sel('gSeg', 'ALL SEG', segs.map(function (s) { return [s, s]; }), GF.seg) + sel('gDiv', 'ALL DIV', divs.map(function (s) { return [s, s]; }), GF.div) +
+    sel('gSt', 'ALL STATUS', ['REVIEW PENDING', 'OK', 'FIX', 'REJECT', 'FIXED - REVIEW', 'FIX - RESOLVED', 'REJECT - RESOLVED'].map(function (s) { return [s, s]; }), GF.status) +
+    '<input id="gQ" placeholder="search sect / depart" value="' + esc(GF.q) + '"><button class="btn d" onclick="gApply()">APPLY</button>' +
+    '<span class="sp" style="flex:1"></span><button class="btn' + (GSEL ? ' g' : '') + '" onclick="selToggle()">' + (GSEL ? '✕ SELECT BAND' : '☑ SELECT') + '</button><button class="btn' + (mode === 'grid' ? ' d' : '') + '" onclick="rGallery(\'grid\')">GRID</button><button class="btn' + (mode === 'compare' ? ' d' : '') + '" onclick="rGallery(\'compare\')">COMPARE STORES</button><button class="btn' + (mode === 'best' ? ' d' : '') + '" onclick="rGallery(\'best\')">⭐ BEST</button><button class="btn xl" onclick="exportXlsx(GF.store)">⬇ EXCEL</button><button class="btn" onclick="exportCsv()">⬇ CSV</button></div>';
+  var list = gList();
+  if (mode === 'best') {
+    $('#t-gallery').innerHTML = h + '<div id="bestBox" class="mute">Loading...</div>';
+    call('bestList', TK).then(function (b) {
+      $('#bestBox').outerHTML = b.length ? '<div class="gal">' + b.map(function (x) { return '<div class="ph">' + img(x.fileId, 400) + '<div class="m"><b>' + esc(lbl(x)) + '</b>' + esc(x.store) + '<br><span class="mute">' + esc(x.cycle) + ' · ' + dl(x.date) + '</span></div></div>'; }).join('') + '</div>' : '<div class="card c mute">BEST library khaali hai. Review me ⭐ dabao.</div>';
+    }).catch(fail);
+    return;
+  }
+  if (mode === 'compare') {
+    var keys = uniq(list.map(function (x) { return x.key; }));
+    var ck = GF.ckey && keys.indexOf(GF.ckey) >= 0 ? GF.ckey : keys[0];
+    h += '<div class="filters"><b>DEPT:</b><select id="gKey" onchange="GF.ckey=this.value;rGallery(\'compare\')">' + keys.map(function (k) { return '<option value="' + esc(k) + '"' + (k === ck ? ' selected' : '') + '>' + esc(k.split('|').filter(Boolean).join(' › ')) + '</option>'; }).join('') + '</select></div>';
+    var cl = list.filter(function (x) { return x.key === ck; });
+    h += cl.length ? '<div class="gal">' + cl.map(card).join('') + '</div>' : '<div class="card c mute">Koi photo nahi</div>';
+    $('#t-gallery').innerHTML = h; return;
+  }
+  var shown = list.slice(0, 240);
+  fvSet(shown);
+  GVIS = shown.filter(function (x) { return x.fileId && !CLOSED.test(x.status); }).map(function (x) { return x.id; });
+  if (GSEL) h += selBar();
+  h += '<div class="mute" style="margin-bottom:8px">' + list.length + ' photos' + (list.length > 240 ? ' (pehli 240 dikh rahi hain - filter lagao)' : '') + (GSEL ? ' · <b>photo pe click = select</b>' : '') + '</div>';
+  h += shown.length ? '<div class="gal">' + shown.map(card).join('') + '</div>' : '<div class="card c mute">Koi photo nahi</div>';
+  $('#t-gallery').innerHTML = h;
+}
+function sel(id, all, opts, v) { return '<select id="' + id + '"><option value="">' + all + '</option>' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>'; }
+function gApply() { GF.store = $('#gStore').value; GF.seg = $('#gSeg').value; GF.div = $('#gDiv').value; GF.status = $('#gSt').value; GF.q = $('#gQ').value.trim(); rGallery(); }
+function gList() {
+  var q = GF.q.toUpperCase();
+  /* REJECT / FIX are action items: also show last week's (HO often reviews them after the week is over) */
+  var src = (GF.status === 'REJECT' || GF.status === 'FIX') ? D.subs.concat((D.prev && D.prev.subs) || []) : D.subs;
+  return src.filter(function (x) {
+    return (!GF.store || x.code === GF.store) && (!GF.seg || x.seg === GF.seg) && (!GF.div || x.div === GF.div) && (!GF.status || x.status === GF.status) && (!q || path(x).toUpperCase().indexOf(q) >= 0);
+  }).sort(function (a, b) { return (b.date + b.time).localeCompare(a.date + a.time); });
+}
+/* ---------- GALLERY MULTI-SELECT: OK / FIX / DELETE many photos at once (store gets it under 🔔) ---------- */
+var GSEL = null, GVIS = [];
+function selToggle() { GSEL = GSEL ? null : {}; rGallery('grid'); }
+function selN() { return Object.keys(GSEL || {}).length; }
+function selBar() {
+  return '<div class="selbar" id="selBar"><b id="selCnt">' + selN() + ' selected</b>' +
+    '<button class="btn" onclick="selAll(1)">SAB SELECT (' + GVIS.length + ')</button><button class="btn" onclick="selAll(0)">CLEAR</button>' +
+    '<select id="gsReason"><option value="">-- REASON (FIX / REJECT / DELETE ke liye) --</option>' + D.reasons.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('') + '</select>' +
+    '<input id="gsRemark" placeholder="Remark store ke liye (optional)">' +
+    '<button class="btn g" onclick="doBulk(\'OK\')">✔ OK</button><button class="btn a" onclick="doBulk(\'FIX\')">⚠ FIX</button><button class="btn r" onclick="doBulk(\'REJECT\')">✕ REJECT</button><button class="btn r" style="background:#7f1d1d" onclick="doBulk(\'DEL\')">🗑 DELETE</button></div>';
+}
+function selPick(id, el) {
+  if (GSEL[id]) delete GSEL[id]; else GSEL[id] = 1;
+  el.classList.toggle('sel', !!GSEL[id]);
+  var c = $('#selCnt'); if (c) c.textContent = selN() + ' selected';
+}
+function selAll(on) {
+  GSEL = {}; if (on) GVIS.forEach(function (id) { GSEL[id] = 1; });
+  document.querySelectorAll('#t-gallery .ph[data-id]').forEach(function (e) { e.classList.toggle('sel', !!GSEL[e.dataset.id]); });
+  $('#selCnt').textContent = selN() + ' selected';
+}
+/* st = OK / FIX / REJECT / DEL (DEL = REJECT + photo deleted for ever; REJECT keeps the photo) */
+function doBulk(st, ids, reason, remark, after) {
+  ids = ids || Object.keys(GSEL || {});
+  if (!ids.length) return toast('Pehle photo select karo', 1);
+  if (reason === undefined) { reason = $('#gsReason').value; remark = $('#gsRemark').value; }
+  if (st !== 'OK' && !reason) return toast('Reason select karo', 1);
+  if (st === 'DEL' && !confirm(ids.length + ' photo HAMESHA ke liye delete hogi.\nStore ko 🔔 me reason dikhega aur use dobara photo leni hogi.\n\nPakka?')) return;
+  if (st !== 'DEL' && ids.length > 1 && !confirm(ids.length + ' photo ko ' + st + ' karna hai?')) return;
+  var status = st === 'DEL' ? 'REJECT' : st;
+  if (ids.length === 1 && MARK && MARK.id === ids[0]) return withMark(ids[0], status, function () { doBulk2(st, ids, reason, remark, after, status); });
+  doBulk2(st, ids, reason, remark, after, status);
+}
+function doBulk2(st, ids, reason, remark, after, status) {
+  busy(true);
+  call('bulkReview', TK, ids, status, reason, remark, st === 'DEL').then(function (r) {
+    busy(false);
+    D.subs.concat((D.prev && D.prev.subs) || []).forEach(function (x) {
+      if ((r.ids || []).indexOf(x.id) < 0) return;
+      x.status = status; x.reason = status === 'OK' ? '' : reason; x.remark = remark || '';
+      if (st === 'DEL') { x.fileId = ''; x.beforeId = ''; x.deleted = D.today; }
+    });
+    toast((st === 'DEL' ? '🗑 ' + r.n + ' photo delete' : '✔ ' + r.n + ' photo ' + status) + ' · store ko 🔔 notification gaya');
+    if (GSEL) GSEL = {};
+    compute();
+    if (after) after(); else rGallery('grid');
+  }).catch(fail);
+}
+function card(x) {
+  if (GSEL && x.fileId && !CLOSED.test(x.status))
+    return '<div class="ph' + (GSEL[x.id] ? ' sel' : '') + '" data-id="' + x.id + '" onclick="selPick(\'' + x.id + '\',this)"><div class="ck">✓</div>' + img(x.fileId, 400) +
+      '<div class="m"><b>' + esc(lbl(x)) + '</b>' + esc(x.store.replace('BIG MART-', '')) + ' · ' + dl(x.date) + ' ' + esc(x.time) + '<br>' + chip(x.status) + (x.late ? ' <span class="chip c-amber">LATE</span>' : '') + (isPrev(x) ? ' <span class="chip">🕘 PICHLA HAFTA</span>' : '') + '</div></div>';
+  return '<div class="ph" onclick="tap(\'' + x.id + '\')"' + (x.fileId ? ' ondblclick="dtap(\'' + esc(x.fileId) + '\')" title="Click = review · Double-click = poori photo"' : '') + '>' + img(x.fileId, 400) + '<div class="m"><b>' + esc(lbl(x)) + '</b>' + esc(x.store.replace('BIG MART-', '')) + ' · ' + dl(x.date) + ' ' + esc(x.time) + '<br>' + chip(x.status) + (x.late ? ' <span class="chip c-amber">LATE</span>' : '') + (isPrev(x) ? ' <span class="chip">🕘 PICHLA HAFTA</span>' : '') + '</div></div>';
+}
+function exportCsv() {
+  var rows = [['STORE', 'SEG', 'DIV', 'SECT', 'DEPART', 'CYCLE', 'DATE', 'TIME', 'STAFF', 'STATUS', 'REASON', 'REMARK', 'LATE', 'GPS_DIST_M', 'PHOTO']];
+  gList().forEach(function (x) { rows.push([x.store, x.seg, x.div, x.sect, x.depart || 'ALL', D.cycle.id, x.date, x.time, x.staff, x.status, x.reason, x.remark, x.late ? 'Y' : '', x.dist, x.fileId ? 'https://drive.google.com/file/d/' + x.fileId + '/view' : 'DELETED']); });
+  var csv = '﻿' + rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+  try {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'DISPLAY_' + D.cycle.id + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) { toast('Download blocked - SHEET button se SUBMISSIONS tab use karein', 1); }
+}
+
+/* ---------- EXCEL: STORE | DIV | SECT | DEPART | PICTURE COUNT | PICTURE LINK ----------
+   Link opens a page with ALL photos of that department (signed link, no login needed).
+   One row per department the store must shoot (count 0 = no photo yet). Sheet 2 = store summary. */
+var XL_HDR = ['STORE', 'DIV', 'SECT', 'DEPART', 'PICTURE COUNT', 'PICTURE LINK', 'STORE REMARK', 'HO REPLY', 'PHOTO URL', 'LAST WEEK COUNT', 'COMPARE LINK', 'COMPARE URL', 'LIVE PHOTO URL', 'LIVE COMPARE URL'];
+var XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+function loadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise(function (res, rej) {
+    var sc = document.createElement('script'); sc.src = XLSX_URL;
+    sc.onload = function () { window.XLSX ? res(window.XLSX) : rej(new Error('xlsx')); }; sc.onerror = function () { rej(new Error('xlsx')); };
+    document.head.appendChild(sc);
+  });
+}
+function viewLink(o, key, cmp) {
+  if (!D.viewBase) return '';
+  // NOTE: 'c' and 'sid' are reserved by Google Apps Script - never use them as URL parameters
+  return D.viewBase + '?page=view&st=' + encodeURIComponent(o.code) + '&cy=' + encodeURIComponent(D.cycle.id) + '&sg=' + encodeURIComponent(o.vs) + (key ? '&dk=' + encodeURIComponent(key) : '') + (cmp ? '&cm=1' : '');
+}
+/* LIVE link: no week inside -> always opens the CURRENT week (paste once in your dashboard, works every week) */
+function liveLink(o, key, cmp) {
+  if (!D.viewBase || !o.ls) return '';
+  return D.viewBase + '?page=view&st=' + encodeURIComponent(o.code) + '&sg=' + encodeURIComponent(o.ls) + (key ? '&dk=' + encodeURIComponent(key) : '') + (cmp ? '&cm=1' : '');
+}
+function xlRows(only) {
+  var rows = [], sum = [];
+  stores().filter(function (o) { return !only || o.code === only; }).sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (o) {
+    var keys = {};
+    Object.keys(o.keys).forEach(function (k) { keys[k] = o.keys[k]; });
+    Object.keys(o.ph).forEach(function (k) { if (!keys[k]) { var p = o.ph[k][0]; keys[k] = {seg: p.seg, div: p.div, sect: p.sect, depart: p.depart}; } });
+    Object.keys(o.rmk).forEach(function (k) { if (!keys[k]) { var r = o.rmk[k]; keys[k] = {seg: r.seg, div: r.div, sect: r.sect, depart: r.depart}; } });
+    var photos = 0;
+    Object.keys(keys).sort().forEach(function (k) {
+      var u = keys[k], n = (o.ph[k] || []).filter(function (x) { return isValid(x.status); }).length;
+      photos += n;
+      var rm = o.rmk[k], pn = pvN(o.code, k);
+      rows.push({store: o.name, div: u.div, sect: u.sect, depart: u.depart || 'ALL', n: n, link: n ? viewLink(o, k) : '', rm: rm ? rmPlain(rm) : '', reply: rm ? rm.reply : '',
+        pn: pn, cmp: (n || pn) ? viewLink(o, k, 1) : '', live: liveLink(o, k), livec: liveLink(o, k, 1)});
+    });
+    sum.push({store: o.name, req: o.req, done: o.done, pct: o.pct, photos: photos, link: viewLink(o, '')});
+  });
+  return {rows: rows, sum: sum};
+}
+function exportXlsx(only) {
+  if (!D.viewBase) toast('Photo link ke liye app ka deployed (/exec) link use karo', 1);
+  var d = xlRows(only), name = 'DISPLAY_PHOTOS_' + D.cycle.id + (only ? '_' + S[only].name.replace(/[^A-Z0-9]+/gi, '_') : '') + '.xlsx';
+  busy(true);
+  loadXlsx().then(function (X) {
+    // column I = plain URL text, so other workbooks can use =HYPERLINK(VLOOKUP(...)) (a cell hyperlink's address can't be read by formulas)
+    // A-I unchanged (old formulas keep working); J-L = last week + OLD|NEW compare link
+    var aoa = [XL_HDR].concat(d.rows.map(function (r) { return [r.store, r.div, r.sect, r.depart, r.n, r.link ? 'VIEW PHOTOS (' + r.n + ')' : 'NO PHOTO', r.rm, r.reply, r.link,
+      r.pn, r.cmp ? '🕘 OLD | 🆕 NEW' : '', r.cmp, r.live, r.livec]; }));
+    var ws = X.utils.aoa_to_sheet(aoa);
+    d.rows.forEach(function (r, i) {
+      if (r.link) ws['F' + (i + 2)].l = {Target: r.link, Tooltip: 'Is department ki saari photo'};
+      if (r.cmp) ws['K' + (i + 2)].l = {Target: r.cmp, Tooltip: 'Pichla hafta vs is hafta'};
+    });
+    ws['!cols'] = [{wch: 28}, {wch: 12}, {wch: 18}, {wch: 26}, {wch: 15}, {wch: 22}, {wch: 50}, {wch: 40}, {wch: 30}, {wch: 16}, {wch: 18}, {wch: 30}, {wch: 30}, {wch: 30}];
+    ws['!autofilter'] = {ref: 'A1:N' + aoa.length};
+    var aoa2 = [['STORE', 'DEPTS REQUIRED', 'DEPTS DONE', 'DONE %', 'TOTAL PICTURES', 'ALL PHOTOS LINK']].concat(d.sum.map(function (r) { return [r.store, r.req, r.done, r.pct / 100, r.photos, r.link ? 'OPEN STORE' : '']; }));
+    var ws2 = X.utils.aoa_to_sheet(aoa2);
+    d.sum.forEach(function (r, i) { if (r.link) ws2['F' + (i + 2)].l = {Target: r.link}; ws2['D' + (i + 2)].z = '0%'; });
+    ws2['!cols'] = [{wch: 28}, {wch: 15}, {wch: 12}, {wch: 9}, {wch: 15}, {wch: 18}];
+    var wb = X.utils.book_new();
+    X.utils.book_append_sheet(wb, ws, 'DEPT PHOTOS');
+    X.utils.book_append_sheet(wb, ws2, 'STORE SUMMARY');
+    var out = X.write(wb, {bookType: 'xlsx', type: 'array'});
+    download(new Blob([out], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), name);
+    busy(false); toast('EXCEL ✔ ' + d.rows.length + ' rows · ' + (D.weekly ? 'link se photo sirf 2 hafte tak dikhegi' : 'link se photo ' + (D.ret || 14) + ' din tak dikhegi'));
+  }).catch(function () {
+    busy(false);
+    var csv = '﻿' + [XL_HDR].concat(d.rows.map(function (r) {
+      return [r.store, r.div, r.sect, r.depart, r.n, r.link ? '=HYPERLINK("' + r.link + '","VIEW PHOTOS")' : 'NO PHOTO', r.rm, r.reply, r.link,
+        r.pn, r.cmp ? '=HYPERLINK("' + r.cmp + '","OLD | NEW")' : '', r.cmp, r.live, r.livec];
+    })).map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    download(new Blob([csv], {type: 'text/csv'}), name.replace('.xlsx', '.csv'));
+    toast('Excel library load nahi hui - CSV download kiya (Excel me khulega)', 1);
+  });
+}
+/* LIVE LINK MASTER: every store x every MASTER department, live links (photo or not). One time paste. */
+function exportLiveMaster() {
+  if (!D.viewBase) return toast('App ka deployed (/exec) link se kholo', 1);
+  var list = stores().sort(function (a, b) { return a.name.localeCompare(b.name); }), rows = [], sg = [];
+  list.forEach(function (o) {
+    sg.push([o.code, o.name, o.ls, liveLink(o, ''), liveLink(o, '', 1)]);
+    Object.keys(o.keys).sort().forEach(function (k) { var u = o.keys[k]; rows.push([o.code, o.name, u.seg, u.div, u.sect, u.depart || 'ALL', k, liveLink(o, k), liveLink(o, k, 1)]); });
+  });
+  busy(true);
+  loadXlsx().then(function (X) {
+    var ws = X.utils.aoa_to_sheet([['STORE CODE', 'STORE', 'SEG', 'DIV', 'SECT', 'DEPART', 'DEPT KEY', 'LIVE PHOTO URL', 'LIVE COMPARE URL']].concat(rows));
+    ws['!cols'] = [{wch: 10}, {wch: 26}, {wch: 8}, {wch: 12}, {wch: 18}, {wch: 24}, {wch: 40}, {wch: 40}, {wch: 40}];
+    ws['!autofilter'] = {ref: 'A1:I' + (rows.length + 1)};
+    var ws2 = X.utils.aoa_to_sheet([['STORE CODE', 'STORE', 'SG (store code)', 'STORE LIVE URL', 'STORE LIVE COMPARE URL'], ].concat(sg).concat([[], ['BASE URL', D.viewBase + '?page=view'], ['FORMULA', '=BASE&"&st="&STORECODE&"&sg="&SG&"&dk="&ENCODEURL(DEPT KEY)   (compare ke liye aakhir me &"&cm=1")']]));
+    ws2['!cols'] = [{wch: 12}, {wch: 26}, {wch: 24}, {wch: 50}, {wch: 50}];
+    var wb = X.utils.book_new();
+    X.utils.book_append_sheet(wb, ws, 'LIVE LINKS');
+    X.utils.book_append_sheet(wb, ws2, 'SG CODES');
+    download(new Blob([X.write(wb, {bookType: 'xlsx', type: 'array'})], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), 'LIVE_LINK_MASTER.xlsx');
+    busy(false); toast('LIVE LINK MASTER ✔ ' + rows.length + ' links · ek baar paste karo, hamesha chalega');
+  }).catch(function () { busy(false); toast('Excel library load nahi hui - internet check karo', 1); });
+}
+function resetLive() {
+  var code = $('#lvStore').value; if (!code) return;
+  if (!confirm(S[code].name + ' ke SAARE purane LIVE link band ho jayenge.\nNaya LIVE LINK MASTER download karke dashboard me dobara paste karna hoga.\n\nPakka?')) return;
+  busy(true);
+  call('resetLiveLink', TK, code).then(function (r) {
+    busy(false); S[code].ls = r.ls; D.stores.forEach(function (x) { if (x.code === code) x.ls = r.ls; });
+    toast('✔ ' + S[code].name + ' ka naya LIVE link ban gaya – LIVE LINK MASTER dobara download karo');
+  }).catch(fail);
+}
+function download(blob, name) {
+  try { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); }
+  catch (e) { toast('Download blocked - browser setting check karo', 1); }
+}
+
+/* ---------- STORES ---------- */
+function rStores() {
+  var h = '<div class="card"><h3>STORES · AM · LOCATION · PASSWORD</h3><div class="mute" style="margin-bottom:8px">LAT/LNG bharne se GPS check chalu hota hai. "LAST GPS" = is cycle me store ki aakhri photo ki location. AM email pe deadline alert jaata hai.</div><div class="scroll"><table><tr><th>CODE</th><th>STORE</th><th>AM NAME</th><th>AM EMAIL</th><th>LAT</th><th>LNG</th><th></th><th>NEW PASSWORD</th></tr>' +
+    stores().sort(function (a, b) { return a.code.localeCompare(b.code); }).map(function (o) {
+      var c = o.code;
+      return '<tr><td>' + c + '</td><td><b>' + esc(o.name) + '</b></td><td><input id="am_' + c + '" value="' + esc(o.am) + '" size="12"></td><td><input id="em_' + c + '" value="' + esc(o.amEmail) + '" size="22"></td><td><input id="la_' + c + '" value="' + (o.lat == null ? '' : o.lat) + '" size="9"></td><td><input id="ln_' + c + '" value="' + (o.lng == null ? '' : o.lng) + '" size="9"></td><td style="white-space:nowrap">' +
+        (o.lastGps ? '<button class="btn" onclick="useGps(\'' + c + '\')">📍 LAST GPS</button> ' : '') + '<button class="btn d" onclick="saveSt(\'' + c + '\')">SAVE</button></td><td style="white-space:nowrap"><input id="pw_' + c + '" size="10" placeholder="new pw"> <button class="btn a" onclick="resetPw(\'' + c + '\')">RESET</button></td></tr>';
+    }).join('') + '</table></div></div><div class="card" id="amCard"><h3>AREA MANAGER LOGIN</h3><div class="mute">Loading...</div></div><div class="card mute">Naya store / store band karna: Sheet ke STORES tab me row add karo (ACTIVE = Y/N) aur MASTER tab me us store ki rows copy karo (STORE column me naya naam).</div>';
+  $('#t-stores').innerHTML = h;
+  call('amAdminList', TK).then(renderAms).catch(fail);
+}
+function renderAms(l) {
+  var h = '<h3>AREA MANAGER LOGIN</h3><div class="mute" style="margin-bottom:8px">AM ko apna PIN do. Wo admin link pe apna naam chun ke login karega aur sirf <b>apne stores</b> (upar table me jahan uska AM EMAIL hai) dekhega aur review karega. STORES / SETTINGS use nahi dikhenge.</div>' +
+    '<div class="scroll"><table><tr><th>AM NAME</th><th>EMAIL</th><th class="c">STORES</th><th>LOGIN</th><th>NEW PIN</th><th>ACTIVE</th><th></th></tr>' +
+    l.map(function (a, i) {
+      return '<tr><td><input id="an_' + i + '" value="' + esc(a.name) + '" size="14"></td><td>' + esc(a.email) + '<input type="hidden" id="ae_' + i + '" value="' + esc(a.email) + '"></td><td class="c">' + a.stores + '</td><td>' + (a.hasPin ? '<span class="chip c-green">PIN SET</span>' : '<span class="chip c-gray">NO PIN</span>') + '</td>' +
+        '<td><input id="ap_' + i + '" size="9" placeholder="' + (a.hasPin ? 'change' : 'set PIN') + '"></td><td><select id="aa_' + i + '"><option value="Y"' + (a.active ? ' selected' : '') + '>Y</option><option value="N"' + (!a.active ? ' selected' : '') + '>N</option></select></td>' +
+        '<td><button class="btn d" onclick="amSave(' + i + ')">SAVE</button></td></tr>';
+    }).join('') +
+    '<tr><td><input id="an_new" placeholder="naam" size="14"></td><td><input id="ae_new" placeholder="email" size="22"></td><td></td><td></td><td><input id="ap_new" size="9" placeholder="PIN"></td><td></td><td><button class="btn g" onclick="amSave(\'new\')">+ ADD</button></td></tr></table></div>';
+  $('#amCard').innerHTML = h;
+}
+function amSave(i) {
+  var o = {name: $('#an_' + i).value.trim(), email: $('#ae_' + i).value.trim(), pin: $('#ap_' + i).value.trim(), active: i === 'new' ? true : $('#aa_' + i).value === 'Y'};
+  busy(true); call('amSave', TK, o).then(function () { busy(false); toast('AM SAVED ✔' + (o.pin ? ' - PIN AM ko bata do' : '')); return call('amAdminList', TK).then(renderAms); }).catch(fail);
+}
+function useGps(c) { var g = S[c].lastGps; $('#la_' + c).value = g.lat; $('#ln_' + c).value = g.lng; toast('Location bhari - SAVE dabao'); }
+function saveSt(c) {
+  var o = {code: c, am: $('#am_' + c).value.trim(), amEmail: $('#em_' + c).value.trim(), lat: $('#la_' + c).value.trim(), lng: $('#ln_' + c).value.trim(), active: true};
+  busy(true); call('saveStore', TK, o).then(function () { busy(false); toast('SAVED ✔'); S[c].am = o.am; S[c].amEmail = o.amEmail; }).catch(fail);
+}
+function resetPw(c) {
+  var pw = $('#pw_' + c).value.trim(); if (pw.length < 4) return toast('Password kam se kam 4 character', 1);
+  if (!confirm(S[c].name + ' ka password badlein? Store dobara login karega.')) return;
+  busy(true); call('resetPassword', TK, c, pw).then(function () { busy(false); $('#pw_' + c).value = ''; toast('PASSWORD RESET ✔ - store ko naya password bata do'); }).catch(fail);
+}
+
+/* ---------- IDEAL DISPLAY (आदर्श) — VM manager = admin ---------- */
+var IDL = null, IF = {f: 'all', q: '', open: ''};
+function rIdeal() {
+  if (!IDL) { $('#t-ideal').innerHTML = '<div class="mute">Loading...</div>'; busy(true); call('idealList', TK).then(function (d) { IDL = d; busy(false); rIdeal(); }).catch(fail); return; }
+  var m = IDL.ideals, all = IDL.units, has = all.filter(function (u) { return (m[u.key] || []).length; }).length;
+  var pct = all.length ? Math.round(has * 100 / all.length) : 0;
+  var q = IF.q.toUpperCase();
+  var list = all.filter(function (u) {
+    var n = (m[u.key] || []).length;
+    if (IF.f === 'none' && n) return false; if (IF.f === 'has' && !n) return false;
+    return !q || u.key.toUpperCase().indexOf(q) >= 0;
+  });
+  var h = '<div class="kpis">' + kpi('DEPTS WITH IDEAL', has + ' / ' + all.length, pct + '% coverage') + kpi('NO IDEAL YET', all.length - has, 'VM ko inki photo daalni hai') +
+    kpi('TOTAL IDEAL PHOTOS', Object.keys(m).reduce(function (a, k) { return a + m[k].length; }, 0), 'max ' + IDL.max + ' per department') + '</div>';
+  h += '<div class="card"><h3>✅ IDEAL DISPLAY — har store ko department kholte hi dikhta hai</h3><div class="mute" style="margin-bottom:8px">2 tarike: (1) yahan apni standard / planogram photo upload karo, ya (2) REVIEW me kisi store ki achhi photo pe <b>🏆 SABKE LIYE IDEAL BANAO</b>. Ideal photo kabhi auto-delete nahi hoti.</div>' +
+    '<div class="filters"><button class="btn' + (IF.f === 'all' ? ' d' : '') + '" onclick="IF.f=\'all\';rIdeal()">ALL (' + all.length + ')</button><button class="btn' + (IF.f === 'none' ? ' d' : '') + '" onclick="IF.f=\'none\';rIdeal()">⚠ NO IDEAL (' + (all.length - has) + ')</button><button class="btn' + (IF.f === 'has' ? ' d' : '') + '" onclick="IF.f=\'has\';rIdeal()">✅ HAS IDEAL (' + has + ')</button>' +
+    '<input id="iq" placeholder="search dept" value="' + esc(IF.q) + '" oninput="IF.q=this.value;rIdealList()" size="20"></div><div id="iList"></div></div>';
+  $('#t-ideal').innerHTML = h;
+  rIdealList();
+}
+function rIdealList() {
+  var m = IDL.ideals, q = IF.q.toUpperCase();
+  var list = IDL.units.filter(function (u) {
+    var n = (m[u.key] || []).length;
+    if (IF.f === 'none' && n) return false; if (IF.f === 'has' && !n) return false;
+    return !q || u.key.toUpperCase().indexOf(q) >= 0;
+  });
+  var shown = list.slice(0, 150);
+  $('#iList').innerHTML = (list.length > 150 ? '<div class="mute" style="margin-bottom:6px">Pehle 150 dikh rahe hain - search se dhundho</div>' : '') +
+    '<table><tr><th>DEPARTMENT</th><th class="c">STORES</th><th>IDEAL PHOTOS</th><th style="width:150px"></th></tr>' + shown.map(function (u) {
+      var l = m[u.key] || [], k = encodeURIComponent(u.key);
+      var row = '<tr><td><b>' + esc(u.key.split('|').filter(Boolean).join(' › ')) + '</b></td><td class="c">' + u.stores + '</td><td>' +
+        (l.length ? '<div style="display:flex;gap:10px;flex-wrap:wrap">' + l.map(function (x) {
+          return '<div style="width:170px"><div class="idt" onclick="zoomIdeal(\'' + x.fileId + '\')">' + img(x.fileId, 400) + '</div><div style="font-size:12px;margin:4px 0">' + (x.from ? '🏆 ' + esc(x.from.replace('BIG MART-', '')) : '⭐ VM STANDARD') + ' · ' + dl(x.date) + '</div>' +
+            '<input id="in_' + x.id + '" value="' + esc(x.note) + '" placeholder="note" style="width:100%;font-size:12px"><div style="display:flex;gap:4px;margin-top:4px"><button class="btn" style="flex:1;padding:5px" onclick="saveNote(\'' + x.id + '\')">SAVE NOTE</button><button class="btn r" style="padding:5px 8px" onclick="rmIdeal(\'' + x.id + '\')">✕</button></div></div>';
+        }).join('') + '</div>' : '<span class="chip c-amber">NO IDEAL</span>') + '</td><td>' +
+        (l.length < IDL.max ? '<button class="btn g" onclick="IF.open=decodeURIComponent(\'' + k + '\');rIdealList()">+ ADD PHOTO</button>' : '<span class="mute">max ' + IDL.max + '</span>') + '</td></tr>';
+      if (IF.open === u.key) row += '<tr><td colspan="4" style="background:#f0fdf4"><div class="filters"><b>➕ ' + esc(u.key.split('|').filter(Boolean).join(' › ')) + '</b><input type="file" id="iFile" accept="image/*"><input id="iNote" placeholder="Note - jaise: size S→XXL left se right, colour blocking" size="44"><button class="btn d" onclick="upIdeal()">UPLOAD</button><button class="btn" onclick="IF.open=\'\';rIdealList()">CANCEL</button></div></td></tr>';
+      return row;
+    }).join('') + '</table>';
+}
+function upIdeal() {
+  var f = $('#iFile').files[0]; if (!f) return toast('Photo chuno', 1);
+  var key = IF.open, note = $('#iNote').value.trim();
+  busy(true);
+  resizeFile(f, 1400).then(function (d) { return call('idealUpload', TK, key, d, note); })
+    .then(function () { busy(false); toast('✅ IDEAL SAVED - sab stores ko dikhegi'); IF.open = ''; IDL = null; rIdeal(); }).catch(fail);
+}
+function zoomIdeal(fid) { openM('<div style="text-align:right"><button class="btn" onclick="closeM()">✕ CLOSE</button></div><div class="rv" style="display:block;margin-top:8px">' + img(fid, 1400) + '</div>'); }
+function saveNote(id) { busy(true); call('idealNote', TK, id, $('#in_' + id).value.trim()).then(function () { busy(false); toast('NOTE SAVED ✔'); IDL = null; rIdeal(); }).catch(fail); }
+function rmIdeal(id) { if (!confirm('Ye ideal photo hatani hai? (sab stores se hat jayegi)')) return; busy(true); call('idealRemove', TK, id).then(function () { busy(false); IDL = null; rIdeal(); }).catch(fail); }
+
+/* ---------- SETTINGS ---------- */
+function rSettings() {
+  if (!SET) { $('#t-settings').innerHTML = '<div class="mute">Loading...</div>'; busy(true); call('getSettings', TK).then(function (s) { SET = s; busy(false); rSettings(); }).catch(fail); return; }
+  var h = (SET.driveApi === false ? '<div class="card" style="border:2px solid var(--r)"><b style="color:var(--r)">⚠ DRIVE API OFF</b> – purani photo abhi Drive ki TRASH me jayegi (30 din me khud khali). Hamesha ke liye turant delete ke liye: Apps Script editor › SERVICES (+) › <b>Drive API</b> › ADD › phir New version deploy.</div>' : '') +
+    '<div class="card mute" style="font-size:13px">🗓 <b>WEEKLY:</b> Wednesday se Tuesday · deadline WEEK_DEADLINE_DAYS din (3 = Friday raat) · store ko sirf is hafte ki list · admin ko pichla + is hafta · 2 hafte purani photo Tuesday raat 12 baje delete.</div>' +
+    '<div class="card"><h3>🔗 LIVE PHOTO LINK (ek baar paste karo, hamesha chale)</h3><div class="mute" style="font-size:13px;margin-bottom:8px">Link me hafte ka naam nahi hota – jab kholo, us din ka CURRENT hafta khulta hai. Har store × department ka link ek file me.</div>' +
+    '<button class="btn g" onclick="exportLiveMaster()">⬇ LIVE LINK MASTER</button> ' +
+    '<span style="margin-left:14px">Link leak hua? <select id="lvStore">' + stores().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (o) { return '<option value="' + o.code + '">' + esc(o.name) + '</option>'; }).join('') + '</select> ' +
+    '<button class="btn r" onclick="resetLive()">🔄 IS STORE KA LINK BADLO</button></span></div>' +
+    '<div class="grid2"><div class="card"><h3>RULES</h3><table>' + SET.cfg.map(function (c) {
+    return '<tr><td><b>' + c.k + '</b><div class="mute" style="font-size:11px">' + esc(c.note) + '</div></td><td>' + (c.k === 'GPS_MODE' ? '<select id="cf_' + c.k + '">' + ['FLAG', 'BLOCK', 'OFF'].map(function (v) { return '<option' + (String(c.v).toUpperCase() === v ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select>' : '<input id="cf_' + c.k + '" value="' + esc(c.v) + '" size="' + (c.k === 'ALERT_EMAILS' ? 30 : 8) + '">') + '</td></tr>';
+  }).join('') + '</table><button class="btn d" style="margin-top:10px" onclick="saveCfg()">SAVE RULES</button>' +
+    '<h3 style="margin-top:20px">CHANGE ADMIN PIN</h3><input id="newPin" type="password" placeholder="new PIN"> <button class="btn a" onclick="chPin()">CHANGE</button></div>';
+
+  h += '<div class="card"><h3>PHOTO LEVEL & REQUIRED (SEG › DIV)</h3><div class="mute" style="margin-bottom:8px">DEPART = har department ki alag photo · SECT = ek photo per section (kam photo). Cycle ke beech me badloge to us DIV ki purani photos list se hat jayengi.</div><div class="scroll" style="max-height:420px"><table><tr><th>SEG › DIV</th><th>REQUIRED</th><th>LEVEL</th><th></th></tr>' +
+    SET.levels.sort(function (a, b) { return (a.seg + a.div).localeCompare(b.seg + b.div); }).map(function (l, i) {
+      return '<tr><td><b>' + esc(l.seg + ' › ' + l.div) + '</b></td><td><select id="lr_' + i + '"><option value="Y"' + (l.req ? ' selected' : '') + '>Y</option><option value="N"' + (!l.req ? ' selected' : '') + '>N</option></select></td><td><select id="ll_' + i + '"><option' + (l.level === 'DEPART' ? ' selected' : '') + '>DEPART</option><option' + (l.level === 'SECT' ? ' selected' : '') + '>SECT</option></select></td><td><button class="btn" onclick="saveLvl(' + i + ')">APPLY</button></td></tr>';
+    }).join('') + '</table></div><div class="mute" style="margin-top:8px">Store-wise alag list chahiye to Sheet ke MASTER tab me us store ki row ka REQUIRED = N karo.</div></div></div>';
+
+  h += '<div class="card"><h3>STORE-WISE DEPT LIST (Excel se store ki photo list badlo)</h3>' +
+    '<div class="filters"><b>MODE:</b><select id="stkMode" onchange="stkHelp()"><option value="remove">➖ REMOVE LIST - file wale dept store se HATAO</option><option value="add">➕ ADD LIST - file wale dept store me WAPAS JODO</option><option value="stock">📦 STOCK FILE - Ginesys stock (stock 0 = hatao, baaki rakho)</option></select></div>' +
+    '<div class="mute" id="stkHelp" style="margin-bottom:8px"></div>' +
+    '<div class="filters"><input type="file" id="stkFile" accept=".xlsx,.xls,.csv"><button class="btn d" onclick="stkPreview()">PREVIEW</button></div><div id="stkOut"></div>' +
+    '<details style="margin-top:8px"><summary class="mute">Abhi har store ki photo list (' + SET.perStore.length + ' stores)</summary><table class="stk">' + SET.perStore.map(function (p) { return '<tr><td>' + esc(p.store) + '</td><td class="c"><b>' + p.n + '</b> depts</td></tr>'; }).join('') + '</table></details></div>';
+
+  h += '<div class="card"><h3>LOGIN PAGE PHOTO (store + admin login ke peeche)</h3><div class="filters">' +
+    (SET.bg && SET.bg.url ? '<img src="' + SET.bg.url.replace('=w1080', '=w240') + '" style="height:120px;border-radius:8px" alt="">' : '<span class="mute">Abhi koi photo nahi</span>') +
+    '<input type="file" id="bgFile" accept="image/*"><button class="btn d" onclick="upBg()">UPLOAD / BADLO</button>' + (SET.bg && SET.bg.url ? '<button class="btn r" onclick="rmBg()">HATAO</button>' : '') +
+    '</div><div class="mute">Portrait (lambi) photo best hai · festival pe yahan se badal sakte ho · stores me agli baar app kholne pe dikhegi</div></div>';
+
+  h += '<div class="card mute">✅ Ideal / reference photo ab upar <b>IDEAL</b> tab me hain.</div>';
+  $('#t-settings').innerHTML = h;
+  stkHelp();
+}
+function refOpts(q) { q = q.toUpperCase(); return SET.units.filter(function (k) { return !q || k.toUpperCase().indexOf(q) >= 0; }).map(function (k) { return '<option value="' + esc(k) + '">' + esc(k.split('|').filter(Boolean).join(' › ')) + '</option>'; }).join(''); }
+function refFilter() { $('#refKey').innerHTML = refOpts($('#refQ').value.trim()); }
+function saveCfg() {
+  var o = {}; SET.cfg.forEach(function (c) { o[c.k] = $('#cf_' + c.k).value.trim(); });
+  busy(true); call('saveSettings', TK, o).then(function () { busy(false); SET = null; toast('RULES SAVED ✔'); rSettings(); }).catch(fail);
+}
+function chPin() {
+  var p = $('#newPin').value.trim(); if (p.length < 4) return toast('PIN kam se kam 4 character', 1);
+  busy(true); call('changePin', TK, p).then(function (r) { TK = r.token; LS.set('tk', TK); busy(false); $('#newPin').value = ''; toast('PIN CHANGED ✔'); }).catch(fail);
+}
+function saveLvl(i) {
+  var l = SET.levels[i], req = $('#lr_' + i).value === 'Y', lv = $('#ll_' + i).value;
+  if (!confirm(l.seg + ' › ' + l.div + ': REQUIRED=' + (req ? 'Y' : 'N') + ', LEVEL=' + lv + ' - sab stores pe lagega. OK?')) return;
+  busy(true); call('setLevel', TK, l.seg, l.div, lv, req).then(function (r) { toast(r.rows + ' rows updated ✔'); SET = null; return boot(D.cycle.id); }).catch(fail);
+}
+function resizeFile(f, mx) {
+  return new Promise(function (res, rej) {
+    var u = URL.createObjectURL(f), i = new Image();
+    i.onload = function () { var k = Math.min(1, mx / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.75)); };
+    i.onerror = function () { rej(new Error('Image nahi khuli')); }; i.src = u;
+  });
+}
+function upRef() {
+  var f = $('#refFile').files[0], k = $('#refKey').value;
+  if (!k) return toast('Dept select karo', 1); if (!f) return toast('Photo select karo', 1);
+  busy(true);
+  resizeFile(f, 1200).then(function (d) { return call('uploadRef', TK, k, d); }).then(function () { busy(false); toast('REFERENCE SAVED ✔'); SET = null; rSettings(); }).catch(fail);
+}
+var STK = null;
+function hdrIdx(h, names) { for (var i = 0; i < h.length; i++) { var x = String(h[i] || '').toUpperCase().replace(/[^A-Z]/g, ''); if (names.some(function (n) { return x === n || x.indexOf(n) === 0; })) return i; } return -1; }
+var STKM = 'remove';
+var STK_HELP = {
+  remove: 'Excel me sirf 2 column chahiye: <b>STORE · DEPART</b> (DIV optional, QTY ki zaroorat nahi). File me jo store + department likha hai <b>sirf wahi</b> us store ki list se hatega, baaki sab waise hi rahega.',
+  add: 'Excel me <b>STORE · DEPART</b>. File wale department us store ki list me <b>wapas jud jayenge</b> (galti se hataya ho to).',
+  stock: 'Ginesys store-wise dept stock report: <b>STORE · DEPART · QTY / QNTY / STOCK</b> (DIV optional). File me jo store hai uski <b>poori list</b> badlegi: stock &gt; 0 = rahega, stock 0 / file me nahi = hatega.'
+};
+function stkHelp() { var m = $('#stkMode'); if (m) { STKM = m.value; $('#stkHelp').innerHTML = STK_HELP[STKM]; $('#stkOut').innerHTML = ''; } }
+function stkPreview() {
+  var f = $('#stkFile').files[0]; if (!f) return toast('File chuno', 1);
+  STKM = $('#stkMode').value;
+  busy(true);
+  loadXlsx().then(function (X) {
+    return f.arrayBuffer().then(function (buf) {
+      var wb = X.read(buf, {type: 'array'}), aoa = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header: 1, defval: ''});
+      var hr = 0; for (var r = 0; r < Math.min(15, aoa.length); r++) { if (hdrIdx(aoa[r], ['DEPART', 'DEPARTMENT']) >= 0) { hr = r; break; } }
+      var h = aoa[hr], iS = hdrIdx(h, ['STORE', 'SITE', 'SHOP', 'BRANCH']), iD = hdrIdx(h, ['DIV', 'DIVISION']), iSe = hdrIdx(h, ['SECT', 'SECTION']),
+        iDe = hdrIdx(h, ['DEPART', 'DEPARTMENT']), iQ = hdrIdx(h, ['QTY', 'QNTY', 'QUANTITY', 'STOCK', 'CLOSING', 'CLQTY', 'SOH', 'BALANCE', 'STK']);
+      if (iS < 0 || iDe < 0) throw new Error('Columns nahi mile - STORE aur DEPART header zaroori hain (pehli line me)');
+      if (STKM === 'stock' && iQ < 0) throw new Error('STOCK FILE mode me QTY / QNTY / STOCK column zaroori hai');
+      STK = aoa.slice(hr + 1).filter(function (r) { return r[iS] && r[iDe]; }).map(function (r) {
+        return {store: r[iS], div: iD >= 0 ? r[iD] : '', sect: iSe >= 0 ? r[iSe] : '', depart: r[iDe], qty: iQ >= 0 ? (Number(String(r[iQ]).replace(/,/g, '')) || 0) : 0};
+      });
+      if (!STK.length) throw new Error('File me koi row nahi mili');
+      return call('applyStock', TK, STK, true, STKM);
+    });
+  }).then(function (res) { busy(false); stkShow(res); }).catch(function (e) { busy(false); toast(em(e), 1); });
+}
+function stkShow(res) {
+  var m = res.mode || 'stock', h;
+  if (m === 'stock') {
+    h = '<table class="stk" style="margin-top:8px"><tr><th>STORE</th><th class="c">DEPTS WITH STOCK (rahenge)</th><th class="c">NO STOCK (hatenge)</th><th></th></tr>' + res.stores.map(function (o) {
+      return '<tr><td>' + esc(o.store) + '</td><td class="c"><b>' + o.yes + '</b></td><td class="c">' + o.no + '</td><td>' + (o.skip ? '<span class="chip c-red">SKIP - dept naam match nahi</span>' : '<span class="chip c-green">OK</span>') + '</td></tr>';
+    }).join('') + '</table>';
+  } else {
+    h = '<table class="stk" style="margin-top:8px"><tr><th>STORE</th><th class="c">' + (m === 'remove' ? 'DEPTS HATENGE' : 'DEPTS JUDENGE') + '</th><th></th></tr>' + res.stores.map(function (o) {
+      return '<tr><td>' + esc(o.store) + '</td><td class="c"><b>' + o.yes + '</b></td><td>' + (o.skip ? '<span class="chip c-red">SKIP - koi dept match nahi</span>' : '<span class="chip c-green">OK</span>') + '</td></tr>';
+    }).join('') + '</table>';
+    if (res.notFoundCount) h += '<div class="mute" style="margin-top:6px">⚠ Ye ' + res.notFoundCount + ' department naam app ki list se match nahi hue (ignore honge): ' + esc(res.notFound.join(', ')) + (res.notFoundCount > res.notFound.length ? ' …' : '') + '</div>';
+  }
+  h += (res.unknown.length ? '<div class="mute" style="margin-top:6px">⚠ Ye store naam match nahi hue (ignore honge): ' + esc(res.unknown.join(', ')) + '</div>' : '') +
+    (res.applied ? '<div class="chip c-green" style="margin-top:8px">APPLIED ✔ - stores ki list update ho gayi</div>' :
+      (res.stores.some(function (o) { return !o.skip; }) ? '<button class="btn g" style="margin-top:10px" onclick="stkApply()">✔ APPLY - ' + (m === 'remove' ? 'ye departments HATAO' : m === 'add' ? 'ye departments JODO' : 'store list update karo') + '</button>' : ''));
+  $('#stkOut').innerHTML = h;
+}
+function stkApply() {
+  if (!STK || !confirm(STKM === 'remove' ? 'File wale departments un stores ki list se HATAYEIN?' : STKM === 'add' ? 'File wale departments un stores me WAPAS JODEIN?' : 'Store-wise list update karein? (file wale stores ki poori list badlegi)')) return;
+  busy(true); call('applyStock', TK, STK, false, STKM).then(function (res) { busy(false); stkShow(res); toast('STORE LIST UPDATED ✔'); SET = null; boot(D.cycle.id); }).catch(fail);
+}
+function upBg() {
+  var f = $('#bgFile').files[0]; if (!f) return toast('Photo chuno', 1);
+  busy(true);
+  resizeFile(f, 1280).then(function (d) { return call('uploadLoginBg', TK, d); })
+    .then(function (r) { busy(false); r.url ? LS.set('bg', r.url) : LS.del('bg'); toast('LOGIN PHOTO SAVED ✔'); SET = null; rSettings(); }).catch(fail);
+}
+function rmBg() { if (!confirm('Login photo hatani hai?')) return; busy(true); call('removeLoginBg', TK).then(function () { busy(false); LS.del('bg'); SET = null; rSettings(); }).catch(fail); }
+function rmRef(k) { k = decodeURIComponent(k); if (!confirm('Reference hatana hai?')) return; busy(true); call('removeRef', TK, k).then(function () { busy(false); SET = null; rSettings(); }).catch(fail); }
+
+/* ---------- wire up ---------- */
+$('#pinBtn').addEventListener('click', doLogin);
+$('#pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
+$('#nav').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setTab(b.dataset.t); });
+$('#cySel').addEventListener('change', function () { boot(this.value); });
+$('#reload').addEventListener('click', function () { SET = null; boot(D ? D.cycle.id : ''); });
+$('#sheetBtn').addEventListener('click', function () { if (D && D.sheetUrl) window.open(D.sheetUrl, '_blank'); });
+$('#outBtn').addEventListener('click', showLogin);
+$('#xlBtn').addEventListener('click', function () { exportXlsx(''); });
+if (TK) boot(); else showLogin();
+</script>
+</body>
+</html>
