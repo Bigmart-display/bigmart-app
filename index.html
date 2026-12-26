@@ -255,7 +255,7 @@ body:not(.in) .big,body:not(.in) .ver{display:none}
   try { ME = JSON.parse(lsg('bms_me') || sessionStorage.getItem('bms_me') || 'null'); } catch(e){ ME = null; }
   function fillStores(r){
     var last = lsg('bms_last') || '';
-    $('lgStore').innerHTML = '<option value="">-- स्टोर चुनें --</option>' + (r || []).map(function(s){
+    $('lgStore').innerHTML = '<option value="">-- स्टोर चुनें --</option><option value="__ADMIN" data-n="ADMIN"' + (last === '__ADMIN' ? ' selected' : '') + '>🔑 ADMIN (सब स्टोर)</option>' + (r || []).map(function(s){
       return '<option value="' + s.code + '" data-n="' + String(s.name).replace(/"/g,'&quot;') + '"' + (s.code === last ? ' selected' : '') + '>' + String(s.name).replace(/^BIG MART-\s*/i,'').replace(/</g,'&lt;') + '</option>';
     }).join('');
   }
@@ -282,6 +282,16 @@ body:not(.in) .big,body:not(.in) .ver{display:none}
     er.textContent = '';
     if (!code) { er.textContent = 'स्टोर चुनें'; return; }
     if (!pw) { er.textContent = 'पासवर्ड लिखें'; return; }
+    if (code === '__ADMIN') {
+      ['sess','home'].forEach(function(k){ try { localStorage.removeItem('bmd_'+k); sessionStorage.removeItem('bmd_'+k); } catch(e){} });
+      ME = { code: 'ADMIN', name: 'ADMIN', staff: 'ADMIN MODE — सब स्टोर', pw: pw, rem: $('lgRem').checked };
+      lss('bms_last', '__ADMIN');
+      try { if (ME.rem) { localStorage.setItem('bms_me', JSON.stringify(ME)); sessionStorage.removeItem('bms_me'); } else { sessionStorage.setItem('bms_me', JSON.stringify(ME)); lsd('bms_me'); } } catch(e){}
+      $('lgPw').value = '';
+      Object.keys(frames).forEach(function(k){ try { frames[k].remove(); } catch(e){} delete frames[k]; });
+      applyMe(); window.scrollTo({ top: 0 }); toast('✅ ADMIN लॉगिन — Checklist खोलें');
+      return;
+    }
     if (nm.length < 2) { er.textContent = 'अपना नाम लिखें'; return; }
     if (!eid) { er.textContent = 'अपनी कर्मचारी आईडी लिखें'; return; }
     var staff = nm + ' | ' + eid, rem = $('lgRem').checked, sname = sel.options[sel.selectedIndex].getAttribute('data-n');
