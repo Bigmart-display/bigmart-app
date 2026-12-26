@@ -116,6 +116,29 @@ button{font:inherit;color:inherit;cursor:pointer}
 #help button{margin-top:8px;border:0;background:#A32D2D;color:#fff;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:700}
 #toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;display:none;z-index:70;max-width:90%;text-align:center}
 @media (prefers-reduced-motion:reduce){.hero .bg,.ck,.ln,.pic,.flash,.go,#splash .m{animation:none!important}.ck{stroke-dashoffset:0}.ln{transform:none}}
+
+/* login */
+.lg{background:#fff;border-radius:24px;padding:20px 18px 18px;box-shadow:0 12px 26px rgba(0,0,0,.22);margin-bottom:16px;animation:slide .7s cubic-bezier(.2,.8,.2,1) both}
+.lg h2{margin:0 0 2px;font-size:20px;font-weight:900;color:#A32D2D;letter-spacing:.4px}
+.lg p{margin:0 0 12px;font-size:13px;color:#7a6a6a}
+.lg label{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;color:#8d7b7b;margin:10px 0 4px}
+.lg select,.lg input[type=text],.lg input[type=password]{width:100%;box-sizing:border-box;padding:13px 12px;font-size:16px;border:1.5px solid #e2d6d6;border-radius:12px;background:#fff;color:#222;font-family:inherit}
+.lg select:focus,.lg input:focus{outline:0;border-color:#C62828;box-shadow:0 0 0 3px rgba(198,40,40,.14)}
+.lg .row{display:flex;gap:10px}.lg .row>div{flex:1;min-width:0}
+.lg .rem{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;font-weight:700;color:#5b4a4a;letter-spacing:0}
+.lg .rem input{width:18px;height:18px}
+.lg .er{color:#C62828;font-weight:800;font-size:14px;min-height:18px;margin-top:8px}
+.lg .gob{width:100%;margin-top:8px;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:900;letter-spacing:1px;color:#fff;background:linear-gradient(135deg,#d93a3a,#9c1c1c);box-shadow:0 8px 18px rgba(163,45,45,.4)}
+.lg .gob:active{transform:scale(.97)}.lg .gob[disabled]{opacity:.6}
+.me{display:none;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:10px 12px;margin-bottom:16px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.me .av{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#d93a3a,#9c1c1c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex:none}
+.me .nm{flex:1;min-width:0}.me .nm b{display:block;font-size:14px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me .nm small{display:block;font-size:12px;color:#7a6a6a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me button{border:1.5px solid #A32D2D;background:#fff;color:#A32D2D;font-weight:900;font-size:12px;letter-spacing:.6px;border-radius:12px;padding:9px 12px}
+.me button:active{background:#A32D2D;color:#fff}
+body.in .lg{display:none}body.in .me{display:flex}
+body:not(.in) .big,body:not(.in) .ver{display:none}
+.big.c2{animation-delay:.14s}
 </style>
 </head>
 <body>
@@ -133,6 +156,20 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 
   <div class="cards">
+    <div class="lg" id="lgBox">
+      <h2>🔐 LOGIN / लॉगिन</h2><p>अपना स्टोर चुनें — एक बार लॉगिन, दोनों ऐप खुल जाएँगे</p>
+      <label>STORE / स्टोर चुनें</label>
+      <select id="lgStore"><option value="">-- स्टोर चुनें --</option></select>
+      <label>PASSWORD / पासवर्ड</label>
+      <input type="password" id="lgPw" placeholder="स्टोर का पासवर्ड" autocomplete="current-password">
+      <div class="row"><div><label>आपका नाम</label><input type="text" id="lgName" maxlength="30" placeholder="RAHUL KUMAR" autocapitalize="characters"></div>
+      <div><label>EMP ID</label><input type="text" id="lgEid" maxlength="15" placeholder="BM1023" autocapitalize="characters"></div></div>
+      <label class="rem"><input type="checkbox" id="lgRem" checked> याद रखो — रोज़ लॉगिन नहीं पूछेगा</label>
+      <div class="er" id="lgErr"></div>
+      <button class="gob" id="lgGo">LOGIN / लॉगिन</button>
+    </div>
+    <div class="me" id="meBar"><div class="av" id="meAv">BM</div><div class="nm"><b id="meStore"></b><small id="meStaff"></small></div><button id="meOut">LOGOUT</button></div>
+
     <button class="big c1" data-app="checklist" aria-label="Checklist">
       <div class="ph"></div><div class="ov"></div>
       <div class="tx"><div><span class="no">1</span><h2>CHECKLIST</h2><p>रोज़ का स्टोर काम</p></div>
@@ -202,6 +239,97 @@ button{font:inherit;color:inherit;cursor:pointer}
   var $ = function(id){ return document.getElementById(id); };
   var frames = {}, cur = null, hideT = null, helpT = null;
 
+
+  // ===== LOGIN (ek login: Checklist + Display) =====
+  var API = String(C.DISPLAY_API || '');
+  function lsg(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lss(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  function lsd(k){ try { localStorage.removeItem(k); } catch(e){} }
+  function api(fn, args){
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(API)) return Promise.reject(new Error('config.js me DISPLAY_API nahi dala'));
+    return fetch(API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ fn: fn, args: args }), redirect:'follow' })
+      .then(function(r){ if (!r.ok) throw new Error('Server ' + r.status); return r.json(); })
+      .then(function(o){ if (o && o.ok) return o.data; throw new Error((o && o.error) || 'Server error'); });
+  }
+  var ME = null;
+  try { ME = JSON.parse(lsg('bms_me') || sessionStorage.getItem('bms_me') || 'null'); } catch(e){ ME = null; }
+  function fillStores(r){
+    var last = lsg('bms_last') || '';
+    $('lgStore').innerHTML = '<option value="">-- स्टोर चुनें --</option>' + (r || []).map(function(s){
+      return '<option value="' + s.code + '" data-n="' + String(s.name).replace(/"/g,'&quot;') + '"' + (s.code === last ? ' selected' : '') + '>' + String(s.name).replace(/^BIG MART-\s*/i,'').replace(/</g,'&lt;') + '</option>';
+    }).join('');
+  }
+  function loadStores(){
+    var c = null; try { c = JSON.parse(lsg('bms_stores') || 'null'); } catch(e){}
+    if (c) fillStores(c);
+    api('storeList', []).then(function(r){ lss('bms_stores', JSON.stringify(r)); fillStores(r); })
+      .catch(function(e){ if (!c) $('lgErr').textContent = 'नेट चेक करें / स्टोर लिस्ट नहीं मिली'; });
+  }
+  function applyMe(){
+    document.body.classList.toggle('in', !!ME);
+    if (ME) {
+      $('meStore').textContent = String(ME.name).replace(/^BIG MART-\s*/i,'');
+      $('meStaff').textContent = '👤 ' + ME.staff;
+      $('meAv').textContent = String(ME.name).replace(/^BIG MART-\s*/i,'').trim().charAt(0).toUpperCase() || 'B';
+    }
+  }
+  function chkUrl(){
+    var u = APPS.checklist.url; if (!u || !ME) return u;
+    try { return u + '#bm=' + btoa(unescape(encodeURIComponent(JSON.stringify({ s: ME.name, p: ME.pw })))); } catch(e){ return u; }
+  }
+  function doLogin(){
+    var sel = $('lgStore'), code = sel.value, pw = $('lgPw').value, nm = $('lgName').value.trim().toUpperCase(), eid = $('lgEid').value.trim().toUpperCase(), er = $('lgErr');
+    er.textContent = '';
+    if (!code) { er.textContent = 'स्टोर चुनें'; return; }
+    if (!pw) { er.textContent = 'पासवर्ड लिखें'; return; }
+    if (nm.length < 2) { er.textContent = 'अपना नाम लिखें'; return; }
+    if (!eid) { er.textContent = 'अपनी कर्मचारी आईडी लिखें'; return; }
+    var staff = nm + ' | ' + eid, rem = $('lgRem').checked, sname = sel.options[sel.selectedIndex].getAttribute('data-n');
+    var b = $('lgGo'); b.disabled = true; b.textContent = 'लॉगिन हो रहा है…';
+    api('storeLogin', [code, pw, staff]).then(function(r){
+      var home = r.home; delete r.home;
+      // Display app ko login de do (same origin: bmd_ keys)
+      try {
+        var st = rem ? localStorage : sessionStorage; // Display: sess perm = remember
+        ['sess','home'].forEach(function(k){ localStorage.removeItem('bmd_'+k); sessionStorage.removeItem('bmd_'+k); });
+        st.setItem('bmd_sess', JSON.stringify(r));
+        if (home) localStorage.setItem('bmd_home', JSON.stringify(home));
+        localStorage.setItem('bmd_me', JSON.stringify({ name: nm, eid: eid }));
+        localStorage.setItem('bmd_lastStore', JSON.stringify(code));
+      } catch(e){}
+      ME = { code: code, name: sname || code, staff: staff, pw: pw, rem: rem };
+      lss('bms_last', code);
+      try { (rem ? localStorage : sessionStorage).setItem('bms_me', JSON.stringify(ME)); if (!rem) lsd('bms_me'); else sessionStorage.removeItem('bms_me'); } catch(e){}
+      $('lgPw').value = '';
+      // purane khule ऐप हटाओ taaki naye login se khulein
+      Object.keys(frames).forEach(function(k){ try { frames[k].remove(); } catch(e){} delete frames[k]; });
+      applyMe(); window.scrollTo({ top: 0 });
+      toast('✅ लॉगिन हो गया — ' + String(ME.name).replace(/^BIG MART-\s*/i,''));
+    }).catch(function(e){
+      var m = String((e && e.message) || e);
+      er.textContent = /fetch|network|Failed/i.test(m) ? 'नेट चेक करें' : m.replace(/^Error:\s*/,'');
+    }).then(function(){ b.disabled = false; b.textContent = 'LOGIN / लॉगिन'; });
+  }
+  function doLogout(){
+    if (!confirm('लॉगआउट करें?')) return;
+    Object.keys(frames).forEach(function(k){ try { frames[k].remove(); } catch(e){} delete frames[k]; });
+    closeApp(false);
+    ['sess','home'].forEach(function(k){ try { localStorage.removeItem('bmd_'+k); sessionStorage.removeItem('bmd_'+k); } catch(e){} });
+    lsd('bms_me'); try { sessionStorage.removeItem('bms_me'); } catch(e){}
+    ME = null; applyMe();
+    // Checklist ke andar ka "yaad rakho" bhi saaf karo
+    if (APPS.checklist.url) {
+      var t = document.createElement('iframe'); t.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:-9px;top:-9px';
+      t.src = APPS.checklist.url + '#bmout'; document.body.appendChild(t);
+      setTimeout(function(){ try { t.remove(); } catch(e){} }, 9000);
+    }
+    window.scrollTo({ top: 0 }); toast('लॉगआउट हो गया');
+  }
+  $('lgGo').addEventListener('click', doLogin);
+  $('lgPw').addEventListener('keydown', function(e){ if (e.key === 'Enter') doLogin(); });
+  $('meOut').addEventListener('click', doLogout);
+  applyMe(); loadStores();
+
   // splash + greeting + date
   setTimeout(function(){ $('splash').classList.add('off'); }, 1300);
   try {
@@ -221,11 +349,12 @@ button{font:inherit;color:inherit;cursor:pointer}
     f.setAttribute('allow', 'camera *; microphone *; geolocation *; clipboard-write *; fullscreen *');
     f.setAttribute('title', APPS[key].title);
     f.addEventListener('load', function(){ if (cur === key) showLoader(false); });
-    $('vbody').appendChild(f); frames[key] = f; f.src = APPS[key].url; return f;
+    $('vbody').appendChild(f); frames[key] = f; f.src = (key === 'checklist' ? chkUrl() : APPS[key].url); return f;
   }
   function openApp(key, fromPop){
     sheet(false);
     var a = APPS[key];
+    if ((key === 'checklist' || key === 'display') && !ME) { toast('पहले ऊपर LOGIN करें'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (!a || !a.url) { toast('इस ऐप का URL अभी config.js में नहीं डाला गया'); return; }
     if (!navigator.onLine) { toast('नेट नहीं है — नेट चालू करके दोबारा खोलें'); return; }
     cur = key; $('vtitle').textContent = a.title; $('viewer').style.display = 'flex';
@@ -246,7 +375,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   $('bHome').addEventListener('click', function(){ closeApp(false); });
   $('bReload').addEventListener('click', function(){
     if (!cur) return; showLoader(true); var f = frames[cur]; f.src = 'about:blank';
-    setTimeout(function(){ f.src = APPS[cur].url; }, 60);
+    setTimeout(function(){ f.src = (cur === 'checklist' ? chkUrl() : APPS[cur].url); }, 60);
   });
   $('bExt').addEventListener('click', function(){ if (cur) window.open(APPS[cur].url, '_blank'); });
   window.addEventListener('popstate', function(){ if ($('viewer').style.display === 'flex') closeApp(true); });

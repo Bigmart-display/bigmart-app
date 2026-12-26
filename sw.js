@@ -1,5 +1,5 @@
 // Shell ko install-able banata he. Apps Script ke pages ko kabhi cache nahi karta.
-const V = 'bm-shell-v3';
+const V = 'bm-shell-v4';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'storefront.jpg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
