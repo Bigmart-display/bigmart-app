@@ -262,11 +262,12 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
 <script>
 (function(){
   var C = window.CFG || {};
+  function bust(u){ return u ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'v=' + Math.floor(Date.now() / 300000) : u; }   // purana cache na aaye
   var APPS = {
     checklist: { title: 'CHECKLIST', url: C.CHECKLIST_URL },
-    display:   { title: 'DISPLAY PHOTO', url: C.DISPLAY_URL },
+    display:   { title: 'DISPLAY PHOTO', url: bust(C.DISPLAY_URL) },
     chkadm:    { title: 'CHECKLIST ADMIN', url: C.CHECKLIST_ADMIN_URL || (C.CHECKLIST_URL ? C.CHECKLIST_URL + '?page=admin' : '') },
-    dispadm:   { title: 'DISPLAY ADMIN', url: C.DISPLAY_ADMIN_URL || (C.DISPLAY_URL ? C.DISPLAY_URL + '?page=admin' : '') }
+    dispadm:   { title: 'DISPLAY ADMIN', url: bust(C.DISPLAY_ADMIN_URL || (C.DISPLAY_URL ? C.DISPLAY_URL + '?page=admin' : '')) }
   };
   var $ = function(id){ return document.getElementById(id); };
   var frames = {}, cur = null, hideT = null, helpT = null;
