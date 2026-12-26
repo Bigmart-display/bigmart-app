@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIG MART</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#A32D2D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BIG MART">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:#f1f2f6;color:#1d1d1f}
+#home{max-width:520px;margin:0 auto;min-height:100%;background:#f1f2f6;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.hero{background:#B5D4F4;overflow:hidden}
+.hero svg,.hero img{width:100%;height:150px;object-fit:cover;display:block}
+.hero .bar{order:-1;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;background:#A32D2D;color:#fff}
+.hero .bar b{font-size:20px;letter-spacing:.5px;display:block}
+.hero .bar span{font-size:12px;opacity:.9}
+.wrap{padding:16px}
+.hi{font-size:13px;color:#666;margin:0 2px 10px}
+.card{display:block;width:100%;text-align:left;border:0;padding:0;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.12);cursor:pointer;font:inherit;color:inherit}
+.card:active{transform:scale(.985)}
+.card svg{display:block;width:100%;height:96px}
+.card .t{padding:12px 16px 14px}
+.card .t b{display:block;font-size:19px}
+.card .t span{display:block;font-size:13px;color:#666;margin-top:2px}
+.card .go{float:right;font-size:26px;color:#A32D2D;margin-top:-34px}
+#inst{display:none;background:#fff3cd;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+#inst button{margin-top:6px;border:0;background:#A32D2D;color:#fff;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600}
+details{margin-top:10px;font-size:13px;color:#555}
+summary{padding:10px 2px;cursor:pointer}
+.adm a,.adm button{display:block;width:100%;text-align:left;border:1px solid #d5d7df;background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;font:inherit;font-size:14px;color:#333;cursor:pointer}
+.ver{text-align:center;font-size:11px;color:#999;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;display:none;z-index:50;max-width:90%;text-align:center}
+/* viewer */
+#viewer{position:fixed;inset:0;background:#fff;display:none;flex-direction:column;z-index:20}
+#vbar{background:#A32D2D;color:#fff;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px}
+#vbar button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:8px;height:38px;min-width:42px;font-size:15px;font-weight:600;padding:0 12px}
+#vtitle{flex:1;font-size:15px;font-weight:700;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#vbody{position:relative;flex:1;background:#fff}
+#vbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
+#ld{position:absolute;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:2;padding:24px;text-align:center}
+.sp{width:38px;height:38px;border:4px solid #eee;border-top-color:#A32D2D;border-radius:50%;animation:r 0.9s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#help{display:none;font-size:13px;color:#555;line-height:1.6}
+#help button{margin-top:8px;border:0;background:#A32D2D;color:#fff;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="home">
+  <div class="hero" id="hero" style="display:flex;flex-direction:column">
+    <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <rect width="400" height="190" fill="#B5D4F4"/>
+      <rect y="160" width="400" height="30" fill="#5E5E5E"/>
+      <rect x="40" y="58" width="320" height="104" fill="#F5C4B3"/>
+      <rect x="40" y="58" width="320" height="30" fill="#A32D2D"/>
+      <text x="200" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="sans-serif">BIG MART</text>
+      <rect x="56" y="98" width="110" height="64" fill="#E6F1FB"/>
+      <circle cx="86" cy="116" r="7" fill="#FAC775"/><rect x="79" y="124" width="14" height="30" fill="#534AB7"/>
+      <circle cx="126" cy="116" r="7" fill="#FAC775"/><rect x="119" y="124" width="14" height="30" fill="#0F6E56"/>
+      <rect x="180" y="98" width="42" height="64" fill="#444"/><rect x="185" y="103" width="32" height="55" fill="#85B7EB"/>
+      <rect x="236" y="98" width="110" height="64" fill="#E6F1FB"/>
+      <circle cx="266" cy="116" r="7" fill="#FAC775"/><rect x="259" y="124" width="14" height="30" fill="#185FA5"/>
+      <circle cx="306" cy="116" r="7" fill="#FAC775"/><rect x="299" y="124" width="14" height="30" fill="#D4537E"/>
+    </svg>
+    <div class="bar"><b>BIG MART</b><span>Staff App · स्टोर ऐप</span></div>
+  </div>
+  <div class="wrap">
+    <p class="hi">नमस्ते 👋 &nbsp;नीचे से काम चुनें</p>
+    <div id="inst"></div>
+
+    <button class="card" data-app="checklist">
+      <svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="96" fill="#E1F5EE"/>
+        <rect x="160" y="8" width="80" height="84" rx="6" fill="#fff" stroke="#0F6E56" stroke-width="2"/>
+        <rect x="186" y="3" width="28" height="12" rx="4" fill="#0F6E56"/>
+        <path d="M172 34l5 5 9-11" stroke="#0F6E56" stroke-width="3" fill="none"/><rect x="194" y="32" width="36" height="5" fill="#9FE1CB"/>
+        <path d="M172 54l5 5 9-11" stroke="#0F6E56" stroke-width="3" fill="none"/><rect x="194" y="52" width="36" height="5" fill="#9FE1CB"/>
+        <path d="M172 74l5 5 9-11" stroke="#0F6E56" stroke-width="3" fill="none"/><rect x="194" y="72" width="36" height="5" fill="#9FE1CB"/>
+      </svg>
+      <div class="t"><b>1 &nbsp;CHECKLIST</b><span>Opening · Closing · TL Walk · Bike · Issue</span><div class="go">›</div></div>
+    </button>
+
+    <button class="card" data-app="display">
+      <svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="96" fill="#EEEDFE"/>
+        <rect x="60" y="26" width="280" height="5" fill="#534AB7"/>
+        <rect x="76" y="31" width="38" height="44" rx="4" fill="#D85A30"/><rect x="128" y="31" width="38" height="44" rx="4" fill="#378ADD"/>
+        <rect x="180" y="31" width="38" height="44" rx="4" fill="#EF9F27"/><rect x="232" y="31" width="38" height="44" rx="4" fill="#1D9E75"/>
+        <rect x="284" y="31" width="38" height="44" rx="4" fill="#D4537E"/>
+        <rect x="60" y="82" width="280" height="7" fill="#AFA9EC"/>
+      </svg>
+      <div class="t"><b>2 &nbsp;DISPLAY PHOTO</b><span>Department-wise साप्ताहिक फोटो</span><div class="go">›</div></div>
+    </button>
+
+    <details>
+      <summary>🔒 ADMIN</summary>
+      <div class="adm">
+        <button data-app="chkadm">Checklist Admin (Dashboard · Review · TL · Bike)</button>
+        <button data-app="dispadm">Display Admin (Photo review)</button>
+      </div>
+    </details>
+    <div class="ver">BIG MART App · v1</div>
+  </div>
+</div>
+
+<div id="viewer">
+  <div id="vbar">
+    <button id="bHome" aria-label="Home">← HOME</button>
+    <div id="vtitle"></div>
+    <button id="bReload" aria-label="Reload">⟳</button>
+  </div>
+  <div id="vbody">
+    <div id="ld"><div class="sp"></div><div>खुल रहा है…</div>
+      <div id="help">काफी देर लग रही है?<br>नेट चेक करें, फिर <b>⟳</b> दबाएँ।<br><button id="bExt">Chrome में खोलें ↗</button></div>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var C = window.CFG || {};
+  var APPS = {
+    checklist: { title: 'CHECKLIST', url: C.CHECKLIST_URL },
+    display:   { title: 'DISPLAY PHOTO', url: C.DISPLAY_URL },
+    chkadm:    { title: 'CHECKLIST ADMIN', url: C.CHECKLIST_ADMIN_URL || (C.CHECKLIST_URL ? C.CHECKLIST_URL + '?page=admin' : '') },
+    dispadm:   { title: 'DISPLAY ADMIN', url: C.DISPLAY_ADMIN_URL || (C.DISPLAY_URL ? C.DISPLAY_URL + '?page=admin' : '') }
+  };
+  var $ = function(id){ return document.getElementById(id); };
+  var frames = {}, cur = null, hideT = null, helpT = null;
+
+  function toast(t){ var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(function(){ e.style.display = 'none'; }, 3200); }
+
+  function showLoader(on){
+    $('ld').style.display = on ? 'flex' : 'none'; $('help').style.display = 'none';
+    clearTimeout(helpT);
+    if (on) helpT = setTimeout(function(){ $('help').style.display = 'block'; }, 12000);
+  }
+  function mkFrame(key){
+    var f = document.createElement('iframe');
+    f.setAttribute('allow', 'camera *; microphone *; geolocation *; clipboard-write *; fullscreen *');
+    f.setAttribute('title', APPS[key].title);
+    f.addEventListener('load', function(){ if (cur === key) showLoader(false); });
+    $('vbody').appendChild(f); frames[key] = f; f.src = APPS[key].url;
+    return f;
+  }
+  function openApp(key, fromPop){
+    var a = APPS[key];
+    if (!a || !a.url) { toast('इस ऐप का URL अभी config.js में नहीं डाला गया'); return; }
+    if (!navigator.onLine) { toast('नेट नहीं है — नेट चालू करके दोबारा खोलें'); return; }
+    cur = key;
+    $('vtitle').textContent = a.title;
+    $('viewer').style.display = 'flex';
+    Object.keys(frames).forEach(function(k){ frames[k].style.display = 'none'; });
+    var f = frames[key];
+    if (!f) { showLoader(true); f = mkFrame(key); } else showLoader(false);
+    f.style.display = 'block';
+    if (!fromPop) history.pushState({ app: key }, '');
+  }
+  function closeApp(fromPop){
+    $('viewer').style.display = 'none'; cur = null; showLoader(false);
+    if (!fromPop && history.state && history.state.app) history.back();
+  }
+  document.querySelectorAll('[data-app]').forEach(function(b){ b.addEventListener('click', function(){ openApp(b.getAttribute('data-app')); }); });
+  $('bHome').addEventListener('click', function(){ closeApp(false); });
+  $('bReload').addEventListener('click', function(){
+    if (!cur) return; showLoader(true); var f = frames[cur]; f.src = 'about:blank';
+    setTimeout(function(){ f.src = APPS[cur].url; }, 60);
+  });
+  $('bExt').addEventListener('click', function(){ if (cur) window.open(APPS[cur].url, '_blank'); });
+  window.addEventListener('popstate', function(){ if ($('viewer').style.display === 'flex') closeApp(true); });
+
+  // store-front photo (storefront.jpg repo me daalo to drawing ki jagah wahi dikhegi)
+  var im = new Image();
+  im.onload = function(){ var h = $('hero'), s = h.querySelector('svg'); im.alt = ''; h.insertBefore(im, s); s.style.display = 'none'; };
+  im.src = 'storefront.jpg';
+
+  // install
+  var dp = null, box = $('inst');
+  var ua = navigator.userAgent, standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); dp = e;
+    if (standalone) return;
+    box.style.display = 'block'; box.innerHTML = '📲 इसे फोन में <b>ऐप</b> की तरह लगाएँ<br><button id="bIns">INSTALL KARO</button>';
+    $('bIns').addEventListener('click', function(){ dp.prompt(); dp.userChoice.then(function(){ box.style.display = 'none'; dp = null; }); });
+  });
+  if (/iPhone|iPad|iPod/.test(ua) && !standalone) {
+    box.style.display = 'block'; box.innerHTML = '📲 iPhone में: नीचे <b>Share ⬆</b> दबाएँ → <b>Add to Home Screen</b>';
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
