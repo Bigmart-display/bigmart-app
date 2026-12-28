@@ -100,6 +100,7 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 .pc.yes{background:linear-gradient(160deg,#fff,#e8f7ee);border:3px solid #43c07a;box-shadow:0 10px 24px rgba(27,154,85,.22)}
 .pc.no{background:#fff;border:3px dashed #b8c6dd}
 .pc.full{background:#fff8e1;border:3px solid #ffca28}
+.srcn{font-size:11.5px;font-weight:800;color:var(--mute);margin-bottom:8px}.srcn.alt{color:#b26a00}
 .stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font-weight:900;letter-spacing:1.5px;font-size:16px;padding:3px 12px;border-radius:8px;transform:rotate(-8deg);animation:stamp .6s .1s both;background:#fff}
 .stamp.g{border-color:#8795ad;color:#6b7c99}
 .pc .off{position:absolute;right:14px;top:14px;background:var(--red);color:#fff;font-weight:900;border-radius:50%;width:62px;height:62px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.05;animation:swing 2.6s ease-in-out infinite;box-shadow:0 6px 14px rgba(229,57,53,.45)}
@@ -423,11 +424,17 @@ function offerCard(r,t){
   else{big='OFFER';sub=o.t;badge='🎁'}
   return '<div class="pc yes"><span class="stamp">OFFER</span><div class="off" style="font-size:'+(badge.length>4?12:15)+'px">'+esc(badge)+'<small>OFF</small></div><div class="mrp" style="text-decoration:none;color:var(--n1)">MRP '+inr(rsp)+'</div><div class="ofp" style="font-size:'+(big.length>12?26:34)+'px">'+esc(big)+'</div><span class="save">'+esc(sub)+'</span>'+det(r)+othersHtml(r[X.ic],CURUP)+'</div>';
 }
+function hasOff(r){return !!(r&&(r[X.ot]||(r[X.off]>0&&r[X.off]<r[X.rsp])))}
 function doLook(code){
   code=String(code||'').trim();if(!code)return;
-  var u=curUp(),it=u&&IT[u.id];
-  if(!it){busy('लोड हो रहा है…');loadItems(CURUP).then(function(){busy(false);doLook(code)}).catch(function(e){busy(false);toast(emsg(e))});return}
-  var r=lookup(it,code),h;
+  var cu=curUp();if(!cu)return;
+  var need=HOME.ups.filter(function(x){return !IT[x.id]});
+  if(need.length){busy('लोड हो रहा है…');Promise.all(need.map(function(x){return loadItems(x.id).catch(function(){return null})})).then(function(){busy(false);if(IT[CURUP])doLook(code);else toast('डेटा लोड नहीं हुआ — नेट चेक करें')});return}
+  // pehle chuni hui sheet, phir baaki nayi se purani — jis sheet me discount mile wahi mukhya card
+  var order=[cu].concat(HOME.ups.filter(function(x){return x.id!==cu.id})),hit=null,anyHit=null;
+  order.forEach(function(x){if(hit)return;var rr=IT[x.id]&&lookup(IT[x.id],code);if(rr){if(!anyHit)anyHit={u:x,r:rr};if(hasOff(rr))hit={u:x,r:rr}}});
+  hit=hit||anyHit;
+  var u=hit?hit.u:cu,it=IT[u.id],r=hit?hit.r:null,h;
   if(r){
     var rsp=r[X.rsp],off=r[X.off],disc=off>0&&off<rsp,ot=r[X.ot];
     if(ot){h=offerCard(r,ot)}
@@ -438,6 +445,7 @@ function doLook(code){
   }else{
     h='<div class="pc no"><span class="stamp g">NO DISCOUNT</span><div style="margin-top:12px;font-weight:800;font-size:16px">'+esc(String(code).toUpperCase())+'</div><div style="color:var(--mute);font-size:13px;margin-top:4px">यह कोड '+esc(pretty(ME.name))+' की '+esc(dshort(u.date))+' वाली डिस्काउंट शीट में नहीं मिला। पूरा MRP लगेगा — कोड दोबारा जाँच लें।</div>'+othersHtml(String(code).toUpperCase(),u.id)+'</div>';
   }
+  if(r)h=h.replace('<span class="stamp','<div class="srcn'+(u.id!==CURUP?' alt':'')+'">📅 '+esc(dshort(u.date))+' की शीट के अनुसार'+(u.id!==CURUP?' (नई/दूसरी तारीख)':'')+'</div><span class="stamp');
   $('#res').innerHTML=h;paintRec();
   var n=$('#ofn');if(n&&r){var from=r[X.rsp],to=r[X.off],t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);n.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
   var s=$('#res');if(s)s.scrollIntoView({behavior:'smooth',block:'nearest'});
