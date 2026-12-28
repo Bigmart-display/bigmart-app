@@ -141,6 +141,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 body.in .lg{display:none}body.in .me{display:flex}
 body:not(.in) .big,body:not(.in) .ver{display:none}
 .big.c2{animation-delay:.14s}
+.big.c3{animation-delay:.28s}
+.big.c3 .ph{background-size:210%;background-position:88% 40%}
+.c3 .ov{background:linear-gradient(95deg,rgba(74,10,48,.97) 0%,rgba(153,53,86,.9) 46%,rgba(194,24,91,.3) 100%)}
+.big.c3 .go{color:#993556}
+.big .nb{position:absolute;z-index:3;right:62px;bottom:20px;background:#F2B63D;color:#4a2a00;font-size:11px;font-weight:900;border-radius:12px;padding:3px 10px;animation:nbp 1.6s infinite}
+@keyframes nbp{0%{box-shadow:0 0 0 0 rgba(242,182,61,.8)}100%{box-shadow:0 0 0 12px rgba(242,182,61,0)}}
+.big.c3 .art .tw{animation:tw3 2s infinite}.big.c3 .art .sw{transform-origin:56px 12px;animation:sw3 3.2s ease-in-out infinite}
+@keyframes tw3{0%,100%{opacity:.3}50%{opacity:1}}@keyframes sw3{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 
 /* account chip + sheet */
 .brand{border:0;background:none;padding:0;text-align:left;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -207,6 +215,18 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
       </svg>
       <div class="go">›</div>
     </button>
+
+    <button class="big c3" data-app="vm" aria-label="Store Theme and VM">
+      <div class="ph"></div><div class="ov"></div>
+      <div class="tx"><div><span class="no">3</span><h2>STORE THEME<br>&amp; VM</h2><p>थीम · मैनिकिन · इम्पल्स बिन</p></div>
+        <div class="chips"><i>SEASON THEME</i><i>MANNEQUIN</i><i>IMPULSE BIN</i></div></div>
+      <svg class="art" viewBox="0 0 112 112" aria-hidden="true">
+        <g fill="#fff"><circle class="tw" cx="14" cy="20" r="3"/><circle class="tw" cx="100" cy="14" r="2.5" style="animation-delay:.6s"/><circle class="tw" cx="104" cy="78" r="2.5" style="animation-delay:1.1s"/></g>
+        <g class="sw"><circle cx="56" cy="22" r="9" fill="#fff"/><rect x="52" y="29" width="8" height="8" fill="#fff"/><path d="M38 39c5-4 10-5 18-5s13 1 18 5l-3 24H41z" fill="#F2B63D"/><path d="M41 63h30l14 42H27z" fill="#fff"/><path d="M41 63h30l5 14H36z" fill="#e0356f"/></g>
+        <g transform="translate(70 8)"><path d="M12 0l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F2B63D"/></g>
+      </svg>
+      <div class="go">›</div>
+    </button>
   </div>
 
   <div id="inst"></div>
@@ -217,6 +237,7 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
   <button class="on" id="nHome"><span class="e">🏠</span>HOME</button>
   <button data-app="checklist"><span class="e">✅</span>CHECKLIST</button>
   <button data-app="display"><span class="e">🖼️</span>DISPLAY</button>
+  <button data-app="vm"><span class="e">✨</span>VM</button>
   <button id="nAdm"><span class="e">🔒</span>ADMIN</button>
 </div>
 
@@ -361,6 +382,7 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
     checklist: { title: 'CHECKLIST', url: C.CHECKLIST_URL },
     display:   { title: 'DISPLAY PHOTO', url: bust(C.DISPLAY_URL) },
     chkadm:    { title: 'CHECKLIST ADMIN', url: C.CHECKLIST_ADMIN_URL || (C.CHECKLIST_URL ? C.CHECKLIST_URL + '?page=admin' : '') },
+    vm:        { title: 'STORE THEME & VM', url: bust('vm.html') },
     dispadm:   { title: 'DISPLAY ADMIN', url: bust(C.DISPLAY_ADMIN_URL || (C.DISPLAY_URL ? C.DISPLAY_URL + '?page=admin' : '')) }
   };
   var $ = function(id){ return document.getElementById(id); };
@@ -422,7 +444,7 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
       try { if (ME.rem) { localStorage.setItem('bms_me', JSON.stringify(ME)); sessionStorage.removeItem('bms_me'); } else { sessionStorage.setItem('bms_me', JSON.stringify(ME)); lsd('bms_me'); } } catch(e){}
       $('lgPw').value = '';
       Object.keys(frames).forEach(function(k){ try { frames[k].remove(); } catch(e){} delete frames[k]; });
-      applyMe(); acSheet(false); window.scrollTo({ top: 0 }); toast('✅ ADMIN लॉगिन — Checklist खोलें');
+      applyMe(); acSheet(false); window.scrollTo({ top: 0 }); setTimeout(vmBadge, 700); toast('✅ ADMIN लॉगिन — Checklist खोलें');
       return;
     }
     if (nm.length < 2) { er.textContent = 'अपना नाम लिखें'; return; }
@@ -446,7 +468,7 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
       $('lgPw').value = '';
       // purane khule ऐप हटाओ taaki naye login se khulein
       Object.keys(frames).forEach(function(k){ try { frames[k].remove(); } catch(e){} delete frames[k]; });
-      applyMe(); acSheet(false); window.scrollTo({ top: 0 });
+      applyMe(); acSheet(false); window.scrollTo({ top: 0 }); setTimeout(vmBadge, 700);
       toast('✅ लॉगिन हो गया — ' + String(ME.name).replace(/^BIG MART-\s*/i,''));
     }).catch(function(e){
       var m = String((e && e.message) || e);
@@ -461,7 +483,7 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
     closeApp(false);
     ['sess','home'].forEach(function(k){ try { localStorage.removeItem('bmd_'+k); sessionStorage.removeItem('bmd_'+k); } catch(e){} });
     lsd('bms_me'); try { sessionStorage.removeItem('bms_me'); } catch(e){}
-    ME = null; applyMe(); acSheet(false);
+    ME = null; applyMe(); acSheet(false); vmBadge();
     // Checklist ke andar ka "yaad rakho" bhi saaf karo
     if (APPS.checklist.url) {
       var t = document.createElement('iframe'); t.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:-9px;top:-9px';
@@ -502,7 +524,7 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
   function openApp(key, fromPop){
     sheet(false);
     var a = APPS[key];
-    if ((key === 'checklist' || key === 'display') && !ME) { toast('पहले LOGIN करें'); acSheet(true); return; }
+    if ((key === 'checklist' || key === 'display' || key === 'vm') && !ME) { toast('पहले LOGIN करें'); acSheet(true); return; }
     if (!a || !a.url) { toast('इस ऐप का URL अभी config.js में नहीं डाला गया'); return; }
     if (!navigator.onLine) { toast('नेट नहीं है — नेट चालू करके दोबारा खोलें'); return; }
     cur = key; $('vtitle').textContent = a.title; $('viewer').classList.toggle('wide', key === 'chkadm' || key === 'dispadm'); $('viewer').style.display = 'flex';
@@ -513,9 +535,20 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
     if (!fromPop) history.pushState({ app: key }, '');
   }
   function closeApp(fromPop){
-    $('viewer').style.display = 'none'; cur = null; showLoader(false);
+    $('viewer').style.display = 'none'; cur = null; showLoader(false); setTimeout(vmBadge, 400);
     if (!fromPop && history.state && history.state.app) history.back();
   }
+  function vmBadge(){
+    var b = document.querySelector('.big.c3'); if (!b) return;
+    var old = b.querySelector('.nb'); if (old) old.remove();
+    if (!ME || !C.CHECKLIST_URL) return;
+    fetch(C.CHECKLIST_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'vmBadge', args: [ME.name, ME.pw] }), redirect: 'follow' })
+      .then(function(r){ return r.json(); }).then(function(o){
+        if (o && o.ok && o.data && o.data.n > 0 && ME) { var x = b.querySelector('.nb'); if (x) x.remove(); b.insertAdjacentHTML('beforeend', '<span class="nb">' + o.data.n + ' नया</span>'); }
+      }).catch(function(){});
+  }
+  window.addEventListener('message', function(e){ if (e.data && e.data.bm === 'login') { closeApp(false); acSheet(true); } });
+  setTimeout(vmBadge, 1800);
   document.querySelectorAll('[data-app]').forEach(function(b){ b.addEventListener('click', function(){ openApp(b.getAttribute('data-app')); }); });
   $('nHome').addEventListener('click', function(){ sheet(false); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   $('nAdm').addEventListener('click', function(){ sheet(!$('sheet').classList.contains('up')); });
