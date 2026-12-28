@@ -113,6 +113,8 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 .dt div{background:rgba(21,101,192,.07);border-radius:10px;padding:6px 9px}
 .dt small{display:block;color:var(--mute);font-size:10.5px;font-weight:700;letter-spacing:.4px}
 .dt b{font-size:13.5px}
+.afc{padding-top:6px}.afh{margin:10px 0 6px;display:flex;flex-direction:column;gap:2px}.afh b{font-size:18px;color:var(--navy,#0b2a5b)}.afh span{font-size:12.5px;color:var(--mute)}
+.afr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}.afs b{font-size:14px;display:block}.afs small{font-size:11.5px;color:var(--mute)}.afo{font-weight:900;font-size:15px;color:#0a7a3b;text-align:right}.afo small{font-size:10.5px}.afr.no .afo{color:var(--mute);font-weight:700;font-size:12.5px}.afl{margin-top:10px;font-size:11.5px;font-weight:800;color:var(--mute)}
 .oth{margin-top:12px;border-top:2px dashed var(--line);padding-top:9px;font-size:12.5px}
 .oth h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.6px;color:var(--mute)}
 .oth div{display:flex;justify-content:space-between;padding:3px 0}
@@ -401,12 +403,12 @@ function recGet(){try{return JSON.parse(localStorage.getItem(RECK+ME.name)||'[]'
 function recAdd(code,off,rsp,lb){var a=recGet().filter(function(x){return x.c!==code});a.unshift({c:code,o:off,r:rsp,l:lb||'',t:Date.now()});try{localStorage.setItem(RECK+ME.name,JSON.stringify(a.slice(0,8)))}catch(e){}}
 function renderScan(){
   var u=curUp();
-  $('#v-scan').innerHTML=bar('📷 DISCOUNT SCAN')+sheetChips()+(u?camBox()+'<div class="manual"><input id="icin" placeholder="ICODE लिखें  A220587" autocomplete="off" autocapitalize="characters" enterkeyhint="search"><button class="btn p" data-a="look">देखो</button></div><div class="res" id="res"></div><div class="rec" id="rec"></div>':'<div class="empty up" style="margin-top:30px">अभी एडमिन ने डिस्काउंट शीट अपलोड नहीं की है।<br>शीट आते ही यहाँ ऑफर प्राइस दिखेगा।</div>');
+  $('#v-scan').innerHTML=bar('📷 DISCOUNT SCAN')+(ME.name==='ADMIN'?'<div class="hint" style="margin:0 0 8px">👑 ADMIN — स्कैन करो, सारे स्टोर में दिखेगा किस-किस पर डिस्काउंट है</div>':sheetChips())+(u?camBox()+'<div class="manual"><input id="icin" placeholder="ICODE लिखें  A220587" autocomplete="off" autocapitalize="characters" enterkeyhint="search"><button class="btn p" data-a="look">देखो</button></div><div class="res" id="res"></div><div class="rec" id="rec"></div>':'<div class="empty up" style="margin-top:30px">अभी एडमिन ने डिस्काउंट शीट अपलोड नहीं की है।<br>शीट आते ही यहाँ ऑफर प्राइस दिखेगा।</div>');
   view('scan');syncPill();
   if(u){paintRec();var i=$('#icin');i.addEventListener('keydown',function(e){if(e.key==='Enter')doLook(i.value)});
     Promise.all(HOME.ups.map(function(x){return loadItems(x.id).catch(function(){return null})})).then(function(){if(VIEW==='scan')hint()})}
 }
-function hint(){var u=curUp();if(u&&IT[u.id]&&!$('#res').innerHTML)$('#res').innerHTML='<div class="hint">'+IT[u.id].rows.length+' डिस्काउंट आइटम तैयार — स्कैन करें या ICODE डालें (नेट के बिना भी चलेगा)</div>'}
+function hint(){if(ME.name==='ADMIN')return;var u=curUp();if(u&&IT[u.id]&&!$('#res').innerHTML)$('#res').innerHTML='<div class="hint">'+IT[u.id].rows.length+' डिस्काउंट आइटम तैयार — स्कैन करें या ICODE डालें (नेट के बिना भी चलेगा)</div>'}
 function paintRec(){var a=recGet(),el=$('#rec');if(!el)return;el.innerHTML=a.length?'<h3>पिछले देखे हुए</h3>'+a.map(function(x){return '<button data-a="rec" data-c="'+esc(x.c)+'"><span>'+esc(x.c)+'</span><b>'+(x.o&&x.o<x.r?inr(x.o):'—')+'</b></button>'}).join(''):''}
 function parseOffer(t){
   t=String(t||'');var m=t.match(/SHOP\s*(?:FOR)?\s*(?:₹|RS\.?)?\s*([\d,]+)[^\d]*?GET\s*(?:₹|RS\.?)?\s*([\d,]+)\s*(%|OFF)?/i);
@@ -427,6 +429,7 @@ function offerCard(r,t){
 function hasOff(r){return !!(r&&(r[X.ot]||(r[X.off]>0&&r[X.off]<r[X.rsp])))}
 function doLook(code){
   code=String(code||'').trim();if(!code)return;
+  if(ME&&ME.name==='ADMIN'){adminFind(code);return}
   var cu=curUp();if(!cu)return;
   var need=HOME.ups.filter(function(x){return !IT[x.id]});
   if(need.length){busy('लोड हो रहा है…');Promise.all(need.map(function(x){return loadItems(x.id).catch(function(){return null})})).then(function(){busy(false);if(IT[CURUP])doLook(code);else toast('डेटा लोड नहीं हुआ — नेट चेक करें')});return}
@@ -449,6 +452,26 @@ function doLook(code){
   $('#res').innerHTML=h;paintRec();
   var n=$('#ofn');if(n&&r){var from=r[X.rsp],to=r[X.off],t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);n.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
   var s=$('#res');if(s)s.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ---------- ADMIN: sab stores me dhundho ---------- */
+function adminFind(code){
+  busy('सब स्टोर में ढूँढ रहे हैं…');
+  call('discFindAll',ME.name,ME.pw,code).then(function(d){
+    busy(false);var by={},names=[];
+    d.hits.forEach(function(h){var k=h.store;if(!by[k]){by[k]=[];names.push(k)}by[k].push(h)});
+    var disc=[],none=[];
+    names.forEach(function(k){var l=by[k],best=null;l.forEach(function(h){if(!best&&hasOff(h.row))best=h});var h=best||l[0];(best?disc:none).push({k:k,h:h,n:l.length})});
+    disc.sort(function(a,b){return a.h.date<b.h.date?1:-1});
+    var f=(disc[0]||none[0]||{}).h,hd='';
+    if(f){var r=f.row;hd='<div class="afh"><b>'+esc(r[X.ic])+'</b><span>'+esc([r[X.dep],r[X.brand],r[X.design]].filter(Boolean).join(' · '))+'</span><span>MRP '+inr(r[X.rsp])+(r[X.size]?' · साइज़ '+esc(r[X.size]):'')+(r[X.col]?' · '+esc(r[X.col]):'')+'</span></div>'}
+    var rowH=function(o,ok){var h=o.h,r=h.row,ot=r[X.ot],off=r[X.off];
+      var tag=ot?esc(offShort(ot)):(off>0&&off<r[X.rsp]?inr(off)+' <small>('+Math.round((r[X.rsp]-off)*100/r[X.rsp])+'% OFF)</small>':'ऑफर नहीं');
+      return '<div class="afr'+(ok?'':' no')+'"><div class="afs"><b>'+esc(pretty(o.k))+'</b><small>📍 '+esc(r[X.sect]||'')+(h.got?' · मिला '+h.got+' pcs':h.nf?' · ❌ स्टोर पर नहीं मिला':'')+' · '+esc(dshort(h.date))+' की शीट · स्टॉक '+(r[X.qty]||0)+'</small></div><div class="afo">'+tag+'</div></div>'};
+    var h='<div class="pc afc">'+(disc.length?'<span class="stamp">'+disc.length+' STORE PAR DISCOUNT</span>':'<span class="stamp g">NO DISCOUNT</span>')+(f?hd:'<div style="margin-top:12px;font-weight:800;font-size:16px">'+esc(String(code).toUpperCase())+'</div><div style="color:var(--mute);font-size:13px;margin-top:4px">किसी भी स्टोर की चालू शीट में यह कोड नहीं मिला।</div>')+disc.map(function(o){return rowH(o,1)}).join('')+(none.length?'<div class="afl">इन स्टोर पर कोड है, पर ऑफर नहीं</div>'+none.map(function(o){return rowH(o,0)}).join(''):'')+'</div>';
+    $('#res').innerHTML=h;recAdd(String(code).toUpperCase(),0,0,disc.length+' स्टोर');paintRec();
+    var s=$('#res');if(s)s.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }).catch(function(e){busy(false);toast(emsg(e))});
 }
 function det(r){return '<div class="dt"><div><small>ICODE</small><b>'+esc(r[X.ic])+'</b></div><div><small>साइज़</small><b>'+esc(r[X.size]||'-')+'</b></div><div><small>कलर</small><b>'+esc(r[X.col]||'-')+'</b></div><div><small>ब्रांड · डिज़ाइन</small><b>'+esc(r[X.brand]||'-')+' · '+esc(r[X.design]||'-')+'</b></div><div><small>डिपार्टमेंट</small><b>'+esc(r[X.dep]||'-')+'</b></div><div><small>स्टोर में स्टॉक</small><b>'+r[X.qty]+' pcs</b></div></div>'}
 function othersHtml(ic,exceptId){
