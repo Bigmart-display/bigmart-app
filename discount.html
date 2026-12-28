@@ -225,7 +225,7 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 var CFG=window.CFG||{},API=CFG.CHECKLIST_URL||'';
 var $=function(s){return document.querySelector(s)};
 var ME=null,HOME=null,SALE=null,CURUP='',IT={},VIEW='menu';
-var X={ic:0,div:1,sect:2,dep:3,brand:4,design:5,size:6,lot:7,des1:8,col:9,fab:10,rsp:11,off:12,qty:13,bc:14};
+var X={ic:0,div:1,sect:2,dep:3,brand:4,design:5,size:6,lot:7,des1:8,col:9,fab:10,rsp:11,off:12,qty:13,bc:14,ot:15};
 function me(){try{return JSON.parse(localStorage.getItem('bms_me')||sessionStorage.getItem('bms_me')||'null')}catch(e){return null}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function pretty(n){return String(n||'').replace(/^BIG MART-\s*/i,'')}
@@ -397,7 +397,7 @@ function camBox(id){return '<div class="cam" id="'+(id||'cam')+'"><video playsin
 /* ---------- 1. SCAN ---------- */
 var RECK='bmdisc_rec_';
 function recGet(){try{return JSON.parse(localStorage.getItem(RECK+ME.name)||'[]')}catch(e){return[]}}
-function recAdd(code,off,rsp){var a=recGet().filter(function(x){return x.c!==code});a.unshift({c:code,o:off,r:rsp,t:Date.now()});try{localStorage.setItem(RECK+ME.name,JSON.stringify(a.slice(0,8)))}catch(e){}}
+function recAdd(code,off,rsp,lb){var a=recGet().filter(function(x){return x.c!==code});a.unshift({c:code,o:off,r:rsp,l:lb||'',t:Date.now()});try{localStorage.setItem(RECK+ME.name,JSON.stringify(a.slice(0,8)))}catch(e){}}
 function renderScan(){
   var u=curUp();
   $('#v-scan').innerHTML=bar('📷 DISCOUNT SCAN')+sheetChips()+(u?camBox()+'<div class="manual"><input id="icin" placeholder="ICODE लिखें  A220587" autocomplete="off" autocapitalize="characters" enterkeyhint="search"><button class="btn p" data-a="look">देखो</button></div><div class="res" id="res"></div><div class="rec" id="rec"></div>':'<div class="empty up" style="margin-top:30px">अभी एडमिन ने डिस्काउंट शीट अपलोड नहीं की है।<br>शीट आते ही यहाँ ऑफर प्राइस दिखेगा।</div>');
@@ -407,17 +407,34 @@ function renderScan(){
 }
 function hint(){var u=curUp();if(u&&IT[u.id]&&!$('#res').innerHTML)$('#res').innerHTML='<div class="hint">'+IT[u.id].rows.length+' डिस्काउंट आइटम तैयार — स्कैन करें या ICODE डालें (नेट के बिना भी चलेगा)</div>'}
 function paintRec(){var a=recGet(),el=$('#rec');if(!el)return;el.innerHTML=a.length?'<h3>पिछले देखे हुए</h3>'+a.map(function(x){return '<button data-a="rec" data-c="'+esc(x.c)+'"><span>'+esc(x.c)+'</span><b>'+(x.o&&x.o<x.r?inr(x.o):'—')+'</b></button>'}).join(''):''}
+function parseOffer(t){
+  t=String(t||'');var m=t.match(/SHOP\s*(?:FOR)?\s*(?:₹|RS\.?)?\s*([\d,]+)[^\d]*?GET\s*(?:₹|RS\.?)?\s*([\d,]+)\s*(%|OFF)?/i);
+  if(m)return{k:'slab',min:+m[1].replace(/,/g,''),off:+m[2].replace(/,/g,''),pc:m[3]==='%'};
+  m=t.match(/BUY\s*(\d+)\s*GET\s*(?:₹|RS\.?)?\s*([\d,]+)\s*(%)?\s*(OFF)?/i);
+  if(m)return{k:'buy',n:+m[1],off:+m[2].replace(/,/g,''),pc:!!m[3],free:!m[3]&&!m[4]};
+  return{k:'txt',t:t};
+}
+function offAmt(o){return o.pc?o.off+'%':inr(o.off)}
+function offShort(t){var o=parseOffer(t);return o.k==='slab'?inr(o.min)+' पर '+offAmt(o)+' OFF':o.k==='buy'?(o.free?'BUY '+o.n+' GET '+o.off+' FREE':'BUY '+o.n+' · '+offAmt(o)+' OFF'):String(t).slice(0,26)}
+function offerCard(r,t){
+  var o=parseOffer(t),rsp=r[X.rsp],big,sub,badge='';
+  if(o.k==='slab'){big=offAmt(o)+' OFF';sub=inr(o.min)+' की खरीद पर (बिल पर ऑफर)';badge=o.pc?o.off+'%':'₹'+o.off}
+  else if(o.k==='buy'){big=o.free?('BUY '+o.n+' GET '+o.off+' FREE'):offAmt(o)+' OFF';sub=o.n+' आइटम लेने पर (बिल पर ऑफर)';badge=o.free?'FREE':(o.pc?o.off+'%':'₹'+o.off)}
+  else{big='OFFER';sub=o.t;badge='🎁'}
+  return '<div class="pc yes"><span class="stamp">OFFER</span><div class="off" style="font-size:'+(badge.length>4?12:15)+'px">'+esc(badge)+'<small>OFF</small></div><div class="mrp" style="text-decoration:none;color:var(--n1)">MRP '+inr(rsp)+'</div><div class="ofp" style="font-size:'+(big.length>12?26:34)+'px">'+esc(big)+'</div><span class="save">'+esc(sub)+'</span>'+det(r)+othersHtml(r[X.ic],CURUP)+'</div>';
+}
 function doLook(code){
   code=String(code||'').trim();if(!code)return;
   var u=curUp(),it=u&&IT[u.id];
   if(!it){busy('लोड हो रहा है…');loadItems(CURUP).then(function(){busy(false);doLook(code)}).catch(function(e){busy(false);toast(emsg(e))});return}
   var r=lookup(it,code),h;
   if(r){
-    var rsp=r[X.rsp],off=r[X.off],disc=off>0&&off<rsp;
-    if(disc){var pc=Math.round((rsp-off)*100/rsp);
+    var rsp=r[X.rsp],off=r[X.off],disc=off>0&&off<rsp,ot=r[X.ot];
+    if(ot){h=offerCard(r,ot)}
+    else if(disc){var pc=Math.round((rsp-off)*100/rsp);
       h='<div class="pc yes"><span class="stamp">DISCOUNTED</span><div class="off">'+pc+'%<small>OFF</small></div><div class="mrp">MRP '+inr(rsp)+'</div><div class="ofp"><i>₹</i><span id="ofn">'+Math.round(rsp)+'</span></div><span class="save">आपकी बचत '+inr(rsp-off)+'</span>'+det(r)+othersHtml(r[X.ic],u.id)+'</div>';
     }else h='<div class="pc full"><span class="stamp g">NO DISCOUNT</span><div class="mrp" style="text-decoration:none;margin-top:12px">इस आइटम पर ऑफर नहीं है</div><div class="ofp" style="color:var(--n1)"><i>₹</i>'+Math.round(rsp)+'</div><span class="save">पूरा MRP</span>'+det(r)+othersHtml(r[X.ic],u.id)+'</div>';
-    recAdd(r[X.ic],disc?off:0,rsp);
+    recAdd(r[X.ic],disc?off:0,rsp,ot?offShort(ot):'');
   }else{
     h='<div class="pc no"><span class="stamp g">NO DISCOUNT</span><div style="margin-top:12px;font-weight:800;font-size:16px">'+esc(String(code).toUpperCase())+'</div><div style="color:var(--mute);font-size:13px;margin-top:4px">यह कोड '+esc(pretty(ME.name))+' की '+esc(dshort(u.date))+' वाली डिस्काउंट शीट में नहीं मिला। पूरा MRP लगेगा — कोड दोबारा जाँच लें।</div>'+othersHtml(String(code).toUpperCase(),u.id)+'</div>';
   }
@@ -428,7 +445,7 @@ function doLook(code){
 function det(r){return '<div class="dt"><div><small>ICODE</small><b>'+esc(r[X.ic])+'</b></div><div><small>साइज़</small><b>'+esc(r[X.size]||'-')+'</b></div><div><small>कलर</small><b>'+esc(r[X.col]||'-')+'</b></div><div><small>ब्रांड · डिज़ाइन</small><b>'+esc(r[X.brand]||'-')+' · '+esc(r[X.design]||'-')+'</b></div><div><small>डिपार्टमेंट</small><b>'+esc(r[X.dep]||'-')+'</b></div><div><small>स्टोर में स्टॉक</small><b>'+r[X.qty]+' pcs</b></div></div>'}
 function othersHtml(ic,exceptId){
   var o=HOME.ups.filter(function(u){return u.id!==exceptId});if(!o.length)return '';
-  var rows=o.map(function(u){var it=IT[u.id],r=it&&it.byIc[ic];return '<div><span>'+esc(dshort(u.date))+' की शीट</span><b>'+(!it?'…':r?(r[X.off]>0&&r[X.off]<r[X.rsp]?inr(r[X.off])+' <s style="color:#8a99b3;font-weight:600">'+inr(r[X.rsp])+'</s>':'ऑफर नहीं'):'लिस्ट में नहीं')+'</b></div>'}).join('');
+  var rows=o.map(function(u){var it=IT[u.id],r=it&&it.byIc[ic];return '<div><span>'+esc(dshort(u.date))+' की शीट</span><b>'+(!it?'…':r?(r[X.ot]?esc(offShort(r[X.ot])):r[X.off]>0&&r[X.off]<r[X.rsp]?inr(r[X.off])+' <s style="color:#8a99b3;font-weight:600">'+inr(r[X.rsp])+'</s>':'ऑफर नहीं'):'लिस्ट में नहीं')+'</b></div>'}).join('');
   return '<div class="oth"><h4>दूसरी तारीख की शीट में</h4>'+rows+'</div>';
 }
 /* ---------- 2. HUNT ---------- */
@@ -484,7 +501,7 @@ function paintTabs(){
   el.innerHTML=[['all','सब',c.all],['left','बाकी',c.left],['got','मिला',c.got],['nf','नहीं मिला',c.nf]].map(function(x){return '<button class="'+(HF.tab===x[0]?'on':'')+'" data-a="tab" data-t="'+x[0]+'">'+x[1]+' ('+x[2]+')</button>'}).join('');
 }
 function itemHtml(it,r){
-  var s=fstat(it,r),q=r[X.qty],cls=s.nf?' nf':(s.q>=q?' full':''),disc=r[X.off]>0&&r[X.off]<r[X.rsp];
+  var s=fstat(it,r),q=r[X.qty],cls=s.nf?' nf':(s.q>=q?' full':''),disc=r[X.off]>0&&r[X.off]<r[X.rsp],ot=r[X.ot];
   return '<div class="it'+cls+'" data-ic="'+esc(r[X.ic])+'"><div class="sz">'+esc(r[X.size]||'-')+'</div><div class="m"><b>'+esc(r[X.ic])+'</b><span>'+esc(r[X.col]||'')+(r[X.fab]?' · '+esc(r[X.fab]):'')+'</span><i>'+(disc?'<s>'+inr(r[X.rsp])+'</s><u>'+inr(r[X.off])+'</u>':inr(r[X.rsp]))+'</i></div><div class="st"><div class="stp"><button data-a="dec" aria-label="कम">−</button><div class="q">'+s.q+'<small>/ '+q+'</small></div><button data-a="inc" aria-label="ज़्यादा">+</button></div><div class="mini"><button class="a" data-a="all">मिल गया</button><button class="b'+(s.nf?' on':'')+'" data-a="nfd">नहीं</button></div></div></div>';
 }
 function paintList(){
