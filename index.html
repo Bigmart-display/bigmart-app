@@ -106,6 +106,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #viewer{position:fixed;inset:0;background:#fff;display:none;flex-direction:column;z-index:40;max-width:480px;margin:0 auto}
 #vbar{background:linear-gradient(135deg,#C62828,#8E1B1B);color:#fff;display:flex;align-items:center;gap:6px;padding:calc(4px + env(safe-area-inset-top)) 8px 4px}
 #vbar button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:9px;height:30px;min-width:38px;font-size:12px;font-weight:800;padding:0 11px;letter-spacing:.4px}
+#bOpen{background:rgba(255,255,255,.18);border:0;color:#fff;font-weight:900;font-size:16px;border-radius:10px;padding:8px 11px;margin-right:6px}
 #vtitle{flex:1;font-size:12px;font-weight:900;letter-spacing:1.2px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media (min-width:760px){#viewer.wide{max-width:none;margin:0}#viewer.wide #vbar{padding-left:24px;padding-right:24px}}
 #vbody{position:relative;flex:1;background:#fff}
@@ -249,7 +250,7 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
 </div>
 
 <div id="viewer">
-  <div id="vbar"><button id="bHome">← BACK</button><div id="vtitle"></div><button id="bReload" aria-label="Reload">⟳</button></div>
+  <div id="vbar"><button id="bHome">← BACK</button><div id="vtitle"></div><button id="bOpen" aria-label="Open in browser" title="Chrome में खोलें">↗</button><button id="bReload" aria-label="Reload">⟳</button></div>
   <div id="vbody">
     <div id="ld"><div class="sp"></div><div>खुल रहा है…</div>
       <div id="help">काफी देर लग रही है?<br>नेट चेक करें, फिर <b>⟳</b> दबाएँ।<br><button id="bExt">Chrome में खोलें ↗</button></div>
@@ -257,6 +258,99 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
   </div>
 </div>
 <div id="toast"></div>
+
+<style id="bmdlg-css">
+#bmdlg{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(20,10,10,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+#bmdlg.on{display:flex;animation:bmdf .2s both}
+@keyframes bmdf{from{opacity:0}to{opacity:1}}
+@keyframes bmdp{0%{transform:scale(.8) translateY(20px);opacity:0}70%{transform:scale(1.03)}100%{transform:none;opacity:1}}
+@keyframes bmdd{to{stroke-dashoffset:0}}
+@keyframes bmdr{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes bmds{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes bmdb{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bmdw{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes bmdt{from{width:100%}to{width:0}}
+#bmdlg .bx{position:relative;width:min(100%,340px);background:#fff;border-radius:22px;padding:26px 20px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:bmdp .38s cubic-bezier(.2,.9,.3,1.1) both;overflow:hidden;color:#222}
+#bmdlg .ic{width:72px;height:72px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:bmdr .5s .05s both}
+#bmdlg .ic svg{width:42px;height:42px;fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+#bmdlg .ic .dr{stroke-dasharray:50;stroke-dashoffset:50;animation:bmdd .45s .3s forwards}
+#bmdlg .ic.ok{background:#2e7d32}#bmdlg .ic.er{background:#c62828;animation:bmdr .5s .05s both,bmds .5s .5s}
+#bmdlg .ic.wn{background:#ef8a00;animation:bmdr .5s .05s both,bmdw 1.4s .6s infinite}
+#bmdlg .ic.qs{background:var(--dlg,#A32D2D);animation:bmdr .5s .05s both,bmdb 1.4s .6s infinite}
+#bmdlg .ic.in{background:#1565c0}
+#bmdlg h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:.3px;color:var(--dlg,#A32D2D)}
+#bmdlg p{margin:0 0 16px;font-size:15.5px;line-height:1.55;color:#4a3f3f;white-space:pre-line;word-break:break-word;max-height:46vh;overflow:auto}
+#bmdlg input{width:100%;box-sizing:border-box;padding:12px;font-size:17px;border:1.5px solid #d9cfcd;border-radius:12px;margin:0 0 14px;text-align:center;font-family:inherit}
+#bmdlg input:focus{outline:0;border-color:var(--dlg,#A32D2D);box-shadow:0 0 0 3px rgba(163,45,45,.15)}
+#bmdlg .bt{display:flex;gap:10px}
+#bmdlg button{flex:1;border:0;border-radius:13px;padding:13px 8px;font-size:15.5px;font-weight:800;letter-spacing:.4px;font-family:inherit;cursor:pointer;transition:transform .12s}
+#bmdlg button:active{transform:scale(.95)}
+#bmdlg .y{background:linear-gradient(135deg,var(--dlg2,#d93a3a),var(--dlg,#A32D2D));color:#fff;box-shadow:0 6px 16px rgba(163,45,45,.35)}
+#bmdlg .n{background:#f1ebea;color:#5b4a4a}
+#bmdlg .tm{position:absolute;left:0;bottom:0;height:4px;background:#2e7d32;animation:bmdt 2.4s linear forwards}
+@media (prefers-reduced-motion:reduce){#bmdlg *{animation:none!important}#bmdlg .ic .dr{stroke-dashoffset:0}}
+</style>
+<script id="bmdlg-js">
+(function(){
+ if (window.__bmdlg) return; window.__bmdlg = 1;
+ var Q = [], busy = false, root = null, cur = null, tmr = null;
+ function mk(){
+  if (root) return;
+  root = document.createElement('div'); root.id = 'bmdlg'; root.setAttribute('role', 'alertdialog'); root.setAttribute('aria-modal', 'true');
+  root.innerHTML = '<div class="bx"><div class="ic" id="bmdI"></div><h3 id="bmdT"></h3><p id="bmdM"></p><input id="bmdN" style="display:none"><div class="bt" id="bmdB"></div><i class="tm" id="bmdX" style="display:none"></i></div>';
+  document.body.appendChild(root);
+  document.addEventListener('keydown', function(e){
+   if (!cur) return;
+   if (e.key === 'Escape') { e.preventDefault(); fin(cur.cancel); }
+   else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); fin(cur.ok); }
+  });
+ }
+ var SV = {
+  ok: '<svg viewBox="0 0 48 48"><path class="dr" d="M11 25l9 9 18-19"/></svg>',
+  er: '<svg viewBox="0 0 48 48"><path class="dr" d="M13 13l22 22M35 13L13 35"/></svg>',
+  wn: '<svg viewBox="0 0 48 48"><path d="M24 11v17"/><path d="M24 36v.5"/></svg>',
+  qs: '<svg viewBox="0 0 48 48"><path d="M17 18c0-4 3-7 7-7s7 3 7 7c0 5-7 5-7 11"/><path d="M24 37v.5"/></svg>',
+  'in': '<svg viewBox="0 0 48 48"><path d="M24 22v15"/><path d="M24 12v.5"/></svg>'
+ };
+ var TT = { ok: 'हो गया', er: 'समस्या', wn: 'ध्यान दें', qs: 'पक्का?', 'in': 'सूचना' };
+ function kind(m){
+  m = String(m == null ? '' : m);
+  if (/^\s*(✅|✔|🎉)/.test(m) || /सेव हो गई|सेव हो गया|हो गया\b|सफल|saved|done\b/i.test(m)) return 'ok';
+  if (/^\s*(⚠|❗)/.test(m)) return 'wn';
+  if (/error|network|नहीं|गलत|fail|invalid|दोबारा|समस्या|अधिकतम|बाहर|mobile|MOBILE|चुनें|लिखें|भरें/i.test(m)) return 'er';
+  return 'in';
+ }
+ function clean(m){ return String(m == null ? '' : m).replace(/^\s*(✅|✔️?|🎉|⚠️?|❗|❌|🛑|ℹ️?)\s*/, ''); }
+ function fin(fn){
+  if (!cur) return; var c = cur; cur = null; clearTimeout(tmr);
+  var v = c.input ? document.getElementById('bmdN').value : undefined;
+  root.classList.remove('on'); busy = false;
+  try { if (fn) fn(v); } catch (e) { try { console.error(e); } catch (x) {} }
+  setTimeout(next, 60);
+ }
+ function next(){
+  if (busy || !Q.length) return;
+  mk(); var o = Q.shift(); busy = true; cur = o;
+  var t = o.type;
+  document.getElementById('bmdI').className = 'ic ' + t; document.getElementById('bmdI').innerHTML = SV[t];
+  document.getElementById('bmdT').textContent = o.title || TT[t];
+  document.getElementById('bmdM').textContent = o.msg;
+  var inp = document.getElementById('bmdN'); inp.style.display = o.input ? 'block' : 'none'; inp.value = o.def == null ? '' : o.def;
+  var b = document.getElementById('bmdB'); b.innerHTML = '';
+  function btn(txt, cls, fn){ var x = document.createElement('button'); x.type = 'button'; x.className = cls; x.textContent = txt; x.onclick = function(){ fin(fn); }; b.appendChild(x); return x; }
+  if (o.cancel !== undefined) btn(o.noT || 'रद्द', 'n', o.cancel);
+  var okb = btn(o.yesT || 'ठीक है', 'y', o.ok);
+  var tm = document.getElementById('bmdX'); tm.style.display = 'none';
+  if (o.auto) { tm.style.display = 'block'; tm.style.animation = 'none'; void tm.offsetWidth; tm.style.animation = ''; tmr = setTimeout(function(){ fin(o.ok); }, 2400); }
+  root.classList.add('on');
+  setTimeout(function(){ try { (o.input ? inp : okb).focus(); if (o.input) inp.select(); } catch (e) {} }, 80);
+ }
+ function push(o){ Q.push(o); next(); }
+ window.alert = function(m){ var t = kind(m); push({ msg: clean(m), type: t, auto: t === 'ok' }); };
+ window.bmConfirm = function(m, yes, no, o){ o = o || {}; push({ msg: clean(m), type: 'qs', ok: yes, cancel: no || function(){}, yesT: o.yes || 'हाँ', noT: o.no || 'नहीं', title: o.title }); };
+ window.bmPrompt = function(m, def, cb){ push({ msg: clean(m), type: 'qs', input: true, def: def, ok: function(v){ cb(v); }, cancel: function(){ cb(null); }, yesT: 'ठीक है', noT: 'रद्द', title: 'लिखें' }); };
+})();
+</script>
 
 <script src="config.js"></script>
 <script>
@@ -360,7 +454,9 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
     }).then(function(){ b.disabled = false; b.textContent = 'LOGIN / लॉगिन'; });
   }
   function doLogout(){
-    if (!confirm('लॉगआउट करें?')) return;
+    bmConfirm('लॉगआउट करें?', doLogoutGo, null, { yes: 'लॉगआउट', no: 'नहीं', title: 'लॉगआउट?' });
+  }
+  function doLogoutGo(){
     Object.keys(frames).forEach(function(k){ try { frames[k].remove(); } catch(e){} delete frames[k]; });
     closeApp(false);
     ['sess','home'].forEach(function(k){ try { localStorage.removeItem('bmd_'+k); sessionStorage.removeItem('bmd_'+k); } catch(e){} });
@@ -429,7 +525,8 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
     if (!cur) return; showLoader(true); var f = frames[cur]; f.src = 'about:blank';
     setTimeout(function(){ f.src = (cur === 'checklist' ? chkUrl() : APPS[cur].url); }, 60);
   });
-  $('bExt').addEventListener('click', function(){ if (cur) window.open(APPS[cur].url, '_blank'); });
+  function openExt(){ if (cur) window.open(cur === 'checklist' ? chkUrl() : APPS[cur].url, '_blank'); }
+  $('bExt').addEventListener('click', openExt); $('bOpen').addEventListener('click', openExt);
   window.addEventListener('popstate', function(){ if ($('viewer').style.display === 'flex') closeApp(true); });
 
   // snow
