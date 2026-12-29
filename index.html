@@ -571,7 +571,7 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
       try { if (ME.rem) { localStorage.setItem('bms_me', JSON.stringify(ME)); sessionStorage.removeItem('bms_me'); } else { sessionStorage.setItem('bms_me', JSON.stringify(ME)); lsd('bms_me'); } } catch(e){}
       $('lgPw').value = '';
       Object.keys(frames).forEach(function(k){ try { frames[k].remove(); } catch(e){} delete frames[k]; });
-      applyMe(); acSheet(false); window.scrollTo({ top: 0 }); setTimeout(vmBadge, 700); toast('✅ ADMIN लॉगिन — Checklist खोलें');
+      applyMe(); acSheet(false); window.scrollTo({ top: 0 }); setTimeout(vmBadge, 700); preloadSoon(500); toast('✅ ADMIN लॉगिन — Checklist खोलें');
       return;
     }
     if (nm.length < 2) { er.textContent = 'अपना नाम लिखें'; return; }
@@ -595,7 +595,7 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
       $('lgPw').value = '';
       // purane khule ऐप हटाओ taaki naye login se khulein
       Object.keys(frames).forEach(function(k){ try { frames[k].remove(); } catch(e){} delete frames[k]; });
-      applyMe(); acSheet(false); window.scrollTo({ top: 0 }); setTimeout(vmBadge, 700);
+      applyMe(); acSheet(false); window.scrollTo({ top: 0 }); setTimeout(vmBadge, 700); preloadSoon(500);
       toast('✅ लॉगिन हो गया — ' + String(ME.name).replace(/^BIG MART-\s*/i,''));
     }).catch(function(e){
       var m = String((e && e.message) || e);
@@ -657,9 +657,18 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
     var f = document.createElement('iframe');
     f.setAttribute('allow', 'camera *; microphone *; geolocation *; clipboard-write *; fullscreen *');
     f.setAttribute('title', APPS[key].title);
-    f.addEventListener('load', function(){ if (cur === key) showLoader(false); });
+    f.addEventListener('load', function(){ f._ok = 1; if (cur === key) showLoader(false); });
     $('vbody').appendChild(f); frames[key] = f; f.src = (key === 'checklist' ? chkUrl() : APPS[key].url); return f;
   }
+  // v3.19 SPEED: Checklist (Apps Script) dheere khulta hai — login hote hi peeche chupke load kar lo, tab dabate hi ready
+  function preload(){
+    try {
+      if (!ME || !APPS.checklist.url || frames.checklist || !navigator.onLine) return;
+      if (navigator.connection && navigator.connection.saveData) return;
+      mkFrame('checklist');
+    } catch(e){}
+  }
+  function preloadSoon(ms){ setTimeout(preload, ms || 900); }
   function openApp(key, fromPop){
     sheet(false);
     var a = APPS[key];
@@ -669,7 +678,7 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
     cur = key; $('vtitle').textContent = a.title; $('viewer').classList.toggle('wide', key === 'chkadm' || key === 'dispadm'); $('viewer').style.display = 'flex';
     Object.keys(frames).forEach(function(k){ frames[k].style.display = 'none'; });
     var f = frames[key];
-    if (!f) { showLoader(true); f = mkFrame(key); } else showLoader(false);
+    if (!f) { showLoader(true); f = mkFrame(key); } else showLoader(!f._ok);
     f.style.display = 'block';
     if (!fromPop) history.pushState({ app: key }, '');
   }
@@ -695,6 +704,7 @@ body.in #acIn{display:none}body:not(.in) #acOut{display:none}
   }
   window.addEventListener('message', function(e){ if (e.data && e.data.bm === 'login') { closeApp(false); acSheet(true); } });
   setTimeout(vmBadge, 1800);
+  preloadSoon(1500);
   document.querySelectorAll('[data-app]').forEach(function(b){ b.addEventListener('click', function(){ openApp(b.getAttribute('data-app')); }); });
   $('nHome').addEventListener('click', function(){ sheet(false); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   $('nAdm').addEventListener('click', function(){ sheet(!$('sheet').classList.contains('up')); });
